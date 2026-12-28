@@ -1,10 +1,17 @@
 name: Deploy JOD X SHOP to Cloudflare Workers
 
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: cloudflare-production
+  cancel-in-progress: true
 
 jobs:
   deploy:
