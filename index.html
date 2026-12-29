@@ -1511,6 +1511,9 @@ body.jod-neon-admin .admin-wrap #jodNeonAdminGate{display:none!important}
    const neon=await import('https://esm.sh/@neon/neon-js');
    client=neon.createClient({auth:{url:AUTH_URL},dataApi:{url:DATA_API_PROXY}});
    window.jodNeonClient=client;
+   const oldPanelSave=window.savePanelAdmin;
+   window.savePanelAdmin=function(){if(typeof oldPanelSave==='function')oldPanelSave();if(admin&&currentUser)saveSetting('panelStatus',panelStatus);};
+   window.saveShopAdmin=function(data){try{localStorage.setItem('jodx_shop_package_admin_v1',JSON.stringify(data));}catch(e){say('Local cache save হয়নি।');}if(admin&&currentUser)saveSetting('shopPackages',data);};
    const result=await client.auth.getSession();
    setUser(result?.data?.user||result?.data?.session?.user||null);
    say(currentUser?(admin?'Admin login সফল। Neon Database সংযুক্ত।':'Neon account সংযুক্ত।'):'Neon Authentication প্রস্তুত। Google দিয়ে Login করুন।');
