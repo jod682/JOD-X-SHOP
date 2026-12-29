@@ -1014,7 +1014,7 @@ const valid=['home','shop','settings','add-money','diamonds','likes','passes','g
 function route(){
  let key=(location.hash||'#home').slice(1);if(key==='')key='home';
  if(key==='freefire-panel'){location.replace('#panel-nonroot');return;}
- if(key.startsWith('panel-detail-')){const id=key.slice(13);if(!panelProducts[id])key='panel-nonroot';else{renderPanelDetail(id);key='panel-product-detail';}}
+ if(key.startsWith('panel-detail-')){const id=key.slice(13);if(!panelProducts[id])key='panel-nonroot';else{renderPanelDetail(id);const p=panelProducts[id];key='panel-'+(p.cat==='universal'?'nonroot':p.cat);const page=document.getElementById(key);const content=document.getElementById('panel-detail-content');if(page&&content){let host=page.querySelector('.jod-panel-inline-detail');if(!host){host=document.createElement('div');host.className='jod-panel-inline-detail';const grid=page.querySelector('.grid');if(grid&&grid.parentNode)grid.parentNode.insertBefore(host,grid.nextSibling);else page.appendChild(host);}host.appendChild(content);host.style.display='block';content.style.display='block';}}}
  if(!valid.includes(key))key='home';
  document.body.className=document.body.className.replace(/\broute-[\w-]+/g,'').trim();
  document.body.classList.add('route-'+key);
@@ -2726,4 +2726,98 @@ body.jod-customer-authenticated #jodSettingsPanel>.jod-settings-auth-only{displa
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',markPrivateSettings,{once:true});else markPrivateSettings();
 })();
 </script>
+
+<style id="jod-premium-inline-final">
+/* Premium, consistent controls — Neon and Goldish remain separate */
+.btn,button.btn,.payment-choice,.panel-tab,.category-chip,.gravity-toggle,.jod-identity-item button{
+ border-radius:14px!important;font-weight:850;letter-spacing:.2px;
+ transition:transform .22s ease,box-shadow .22s ease,filter .22s ease,border-color .22s ease!important;
+}
+html[data-jod-theme="neon"] .btn,html[data-jod-theme="neon"] button.btn{
+ background:linear-gradient(115deg,#073b52 0%,#087f98 42%,#174a83 100%)!important;
+ color:#eaffff!important;border:1px solid #38eaff!important;
+ box-shadow:0 0 0 1px #35eaff22,0 5px 18px #00dfff25,inset 0 1px 0 #ffffff22!important;
+}
+html[data-jod-theme="neon"] .btn.secondary{
+ background:linear-gradient(120deg,#121c34,#20143b)!important;color:#dffaff!important;border-color:#8d7aff!important;
+ box-shadow:0 0 15px #8d63ff22!important;
+}
+html[data-jod-theme="neon"] .btn:hover,html[data-jod-theme="neon"] button.btn:hover{
+ transform:translateY(-2px);filter:brightness(1.13);
+ box-shadow:0 0 18px #35eaff66,0 8px 24px #0007!important;
+}
+html[data-jod-theme="neon"] #likes .btn,html[data-jod-theme="neon"] .custom-likes-box .btn{
+ background:linear-gradient(115deg,#70244f,#b83d83 48%,#642b79)!important;
+ border-color:#ff83d5!important;color:#fff5fc!important;
+ box-shadow:0 0 16px #ff65ce44,0 5px 18px #0006!important;
+}
+html[data-jod-theme="neon"] #likes .category-icon{filter:drop-shadow(0 0 8px #ff75d7) drop-shadow(0 0 17px #ff75d788)!important}
+html[data-jod-theme="goldish"] .btn,html[data-jod-theme="goldish"] button.btn{border-radius:14px!important}
+.bottom-nav .nav-ico{font-size:20px!important}
+@media(max-width:600px){.bottom-nav .nav-ico{font-size:20px!important}}
+/* Inline checkout: keep purchase details in the current section, never as a full-screen popup */
+#jodCheckout.open{
+ position:relative!important;inset:auto!important;z-index:2!important;
+ display:block!important;align-items:stretch!important;justify-content:stretch!important;
+ width:100%!important;min-height:0!important;height:auto!important;
+ padding:14px 0 6px!important;margin:18px 0 12px!important;
+ background:transparent!important;backdrop-filter:none!important;overflow:visible!important;
+}
+#jodCheckout .jod-modal-panel{
+ position:relative!important;inset:auto!important;width:100%!important;max-width:none!important;
+ max-height:none!important;overflow:visible!important;margin:0!important;
+ border-radius:18px!important;
+}
+#levelUpModal.open{
+ position:relative!important;inset:auto!important;z-index:2!important;
+ display:block!important;width:100%!important;height:auto!important;min-height:0!important;
+ padding:12px 0!important;margin:12px 0!important;background:transparent!important;
+}
+#levelUpModal.open>*{position:relative!important;inset:auto!important;transform:none!important;width:100%!important;max-width:none!important;max-height:none!important}
+.jod-panel-inline-detail{margin-top:20px;padding-top:20px;border-top:1px solid #35eaff55;scroll-margin-top:105px}
+html[data-jod-theme="goldish"] .jod-panel-inline-detail{border-color:#d5a52e88}
+.cinematic-intro{transition:opacity 1.15s cubic-bezier(.22,.8,.22,1),visibility 1.15s ease!important}
+.cinematic-intro.hide{opacity:0!important;visibility:hidden!important}
+.intro-content{animation:introReveal 4.2s cubic-bezier(.16,1,.3,1) both!important}
+@media(prefers-reduced-motion:reduce){.cinematic-intro,.intro-content,.btn,button{animation:none!important;transition:none!important}}
+</style>
+<script id="jod-inline-purchase-final">
+(function(){
+ let activeBuyButton=null,activeLevelButton=null;
+ document.addEventListener('click',function(e){
+  const b=e.target.closest('button');
+  if(!b)return;
+  if((b.getAttribute('onclick')||'').includes('openJodCheckout')||(b.getAttribute('onclick')||'').includes('choose(')||(b.getAttribute('onclick')||'').includes('startPanelOrder'))activeBuyButton=b;
+  if((b.getAttribute('onclick')||'').includes('openLevelUpPicker'))activeLevelButton=b;
+ },true);
+ function mountInline(el,button,kind){
+  if(!el||!button)return;
+  const card=button.closest('article,.card');
+  const section=button.closest('.product-group,.panel-detail-content,.jod-panel-inline-detail,.section,.panel-inner')||card?.parentElement;
+  if(!section)return;
+  let anchor=card||button;
+  const grid=anchor.closest('.grid');
+  if(grid&&grid.parentNode===section)anchor=grid;
+  if(el.parentElement!==section||el.previousElementSibling!==anchor)section.insertBefore(el,anchor.nextSibling);
+  el.style.setProperty('position','relative','important');
+  el.scrollIntoView({behavior:'smooth',block:'nearest'});
+ }
+ window.openJodCheckout=function(product,details,price){
+  window.jodSelectedProduct=product+(details?' — '+details:'');
+  window.jodSelectedPrice=price||'দাম নিশ্চিত করুন';
+  const p=document.getElementById('jodCheckoutProduct'),v=document.getElementById('jodCheckoutPrice'),m=document.getElementById('jodCheckout');
+  if(p)p.textContent=window.jodSelectedProduct;if(v)v.textContent=window.jodSelectedPrice;
+  if(m){m.classList.add('open');m.style.setProperty('display','block','important');mountInline(m,activeBuyButton,'checkout');}
+  document.body.style.overflow='';
+ };
+ window.closeJodCheckout=function(){const m=document.getElementById('jodCheckout');if(m){m.classList.remove('open');m.style.removeProperty('display');}document.body.style.overflow='';};
+ window.openLevelUpPicker=function(){const m=document.getElementById('levelUpModal');if(!m)return;m.classList.add('open');m.setAttribute('aria-hidden','false');m.style.setProperty('display','block','important');mountInline(m,activeLevelButton,'level');};
+ window.closeLevelUpPicker=function(){const m=document.getElementById('levelUpModal');if(m){m.classList.remove('open');m.setAttribute('aria-hidden','true');m.style.removeProperty('display');}};
+ window.addEventListener('hashchange',function(){
+  const key=(location.hash||'').slice(1);
+  if(!key.startsWith('panel-detail-'))document.querySelectorAll('.jod-panel-inline-detail').forEach(x=>{x.style.display='none';});
+ });
+})();
+</script>
+
 </body></html>
