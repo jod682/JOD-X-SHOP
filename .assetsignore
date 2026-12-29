@@ -1,4 +1,8 @@
 worker.js
 wrangler.jsonc
-node_modules/**
-.git/**
+node_modules/
+.git/
+.wrangler/
+package.json
+package-lock.json
+*.map
