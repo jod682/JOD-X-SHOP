@@ -1305,14 +1305,14 @@ body.jod-neon-admin .admin-wrap #jodNeonAdminGate{display:none!important}
  }
  async function saveSetting(key,data){
   if(!client||!admin||!currentUser){say('Admin login ছাড়া Neon Cloud-এ সেভ করা যাবে না।');return false;}
-  const {error}=await client.schema('jod_app').from('site_settings').upsert({setting_key:key,data:data,updated_by:currentUser.id},{onConflict:'setting_key'});
+  const {error}=await client.from('site_settings').upsert({setting_key:key,data:data,updated_by:currentUser.id},{onConflict:'setting_key'});
   if(error){console.error('Neon setting save failed:',error);say('Neon Cloud save হয়নি: '+error.message);return false;}
   say('পরিবর্তন Neon Cloud-এ সংরক্ষিত হয়েছে।');return true;
  }
  async function loadCloud(){
   if(!client)return;
   try{
-   const {data,error}=await client.schema('jod_app').from('site_settings').select('setting_key,data').in('setting_key',['panelStatus','shopPackages']);
+   const {data,error}=await client.from('site_settings').select('setting_key,data').in('setting_key',['panelStatus','shopPackages']);
    if(error)throw error;
    let hasPanel=false,hasShop=false;
    for(const row of (data||[])){
@@ -1329,15 +1329,15 @@ body.jod-neon-admin .admin-wrap #jodNeonAdminGate{display:none!important}
  async function loadCustomerProfile(user){
   currentProfile=null;
   try{
-   const {data,error}=await client.schema('jod_app').from('customer_profiles').select('*').eq('user_id',user.id).maybeSingle();
+   const {data,error}=await client.from('customer_profiles').select('*').eq('user_id',user.id).maybeSingle();
    if(error)throw error;
    currentProfile=data||null;
    if(!currentProfile){
     const payload={user_id:user.id,display_name:user.name||null,avatar_url:user.image||null};
-    const inserted=await client.schema('jod_app').from('customer_profiles').insert(payload).select().maybeSingle();
+    const inserted=await client.from('customer_profiles').insert(payload).select().maybeSingle();
     if(!inserted.error)currentProfile=inserted.data;
    }else{
-    await client.schema('jod_app').from('customer_profiles').update({display_name:user.name||null,avatar_url:user.image||null,updated_at:new Date().toISOString()}).eq('user_id',user.id);
+    await client.from('customer_profiles').update({display_name:user.name||null,avatar_url:user.image||null,updated_at:new Date().toISOString()}).eq('user_id',user.id);
    }
   }catch(error){console.warn('Customer profile sync:',error);}
  }
