@@ -934,7 +934,7 @@ html[data-jod-theme="neon"] .guest-settings-note{background:#0b1c29;border-color
 <a class="admin-orb-card orb-main" href="#admin-main"><span class="admin-orb-icon">🛡️</span><b>MAIN ADMIN</b><small>Users • Wallet • Orders</small><em>OPEN PAGE ↗</em></a>
 <a class="admin-orb-card orb-panels" href="#admin-panels"><span class="admin-orb-icon">🎮</span><b>PANEL MANAGEMENT</b><small>All panels • Duration • Price</small><em>OPEN PAGE ↗</em></a>
 <a class="admin-orb-card orb-products" href="#admin-products"><span class="admin-orb-icon">💎</span><b>LIKES &amp; DIAMONDS</b><small>Packages • Price • Add / Remove</small><em>OPEN PAGE ↗</em></a>
-<a class="admin-orb-card orb-soon" href="#admin-soon"><span class="admin-orb-icon">🚀</span><b>COMING SOON</b><small>Future admin tools</small><em>OPEN PAGE ↗</em></a>
+<a class="admin-orb-card orb-soon" href="#admin-soon"><span class="admin-orb-icon">📊</span><b>AUDIT &amp; REPORTS</b><small>Admin activity • System logs</small><em>OPEN PAGE ↗</em></a>
 </div>
 <div class="admin-tab-panel admin-full-page" id="adminTabMain"><div class="admin-page-top"><a class="btn secondary" href="#admin">← ADMIN HOME</a><span>MAIN ADMIN</span></div>
 <div class="admin-section-title"><h3>JOD X 999 · MAIN ADMIN</h3><p>Users, wallet, support, orders, stock এবং store configuration</p></div>
@@ -951,7 +951,7 @@ html[data-jod-theme="neon"] .guest-settings-note{background:#0b1c29;border-color
 <div class="admin-product-section"><h4>💎 Diamond Packages</h4><div id="adminDiamondRows"></div><button class="btn" onclick="addShopPackage('diamonds')" type="button">＋ ADD DIAMOND PACKAGE</button></div>
 <div class="admin-product-section"><h4>👍 Like Packages</h4><div id="adminLikeRows"></div><button class="btn" onclick="addShopPackage('likes')" type="button">＋ ADD LIKE PACKAGE</button></div>
 </div>
-<div class="admin-tab-panel admin-full-page" id="adminTabSoon"><div class="admin-page-top"><a class="btn secondary" href="#admin">← ADMIN HOME</a><span>COMING SOON</span></div><div class="coming-admin"><div class="eyebrow">NEXT UPDATE</div><h3>COMING SOON</h3><p>নতুন Admin tools এখানে পরে যোগ করা হবে।</p><span>04</span></div></div>
+<div class="admin-tab-panel admin-full-page" id="adminTabSoon"><div class="admin-page-top"><a class="btn secondary" href="#admin">← ADMIN HOME</a><span>AUDIT &amp; REPORTS</span></div><div class="admin-section-title"><h3>Admin Activity Log</h3><p>Admin-এর গুরুত্বপূর্ণ পরিবর্তন ও system activity-এর রেকর্ড।</p></div><div id="jodAdminAuditData" class="admin-feature" style="padding:14px;margin-top:14px">Admin login হলে activity log দেখা যাবে।</div></div>
 </div></section><footer id="contact">© 2026 JOD X SHOP · WhatsApp: 01959765094<br/>This is an independent fan-made storefront and is not affiliated with or endorsed by Garena or Free Fire.</footer><nav aria-label="Main navigation" class="bottom-nav"><a data-route="home" href="#home"><span class="nav-ico">⌂</span>Home</a><a data-route="leaderboard" href="#leaderboard"><span class="nav-ico">🏆</span>Leaderboard</a><a class="add-money" data-route="add-money" href="#add-money"><span class="nav-ico">＋</span>Add Money</a><a data-route="order-vault" href="#order-vault"><span class="nav-ico">📦</span>Orders</a><a data-route="account" href="#account"><span class="nav-ico">👤</span>Account</a></nav><script>
 function requestMoney(){location.hash='add-money';}
 let depositMethod='bKash';
@@ -1433,13 +1433,15 @@ body.jod-neon-admin .admin-wrap #jodNeonAdminGate{display:none!important}
  async function jodAdminLoad(){
   if(!admin||!client)return;const host=document.getElementById('jodNeonAdminData');if(!host)return;host.textContent='Neon Admin data লোড হচ্ছে…';
   try{
-   const [orders,tx,support,users,wallets]=await Promise.all([
+   const [orders,tx,support,users,wallets,audit]=await Promise.all([
     client.from('orders').select('*').order('created_at',{ascending:false}).limit(40),
     client.from('wallet_transactions').select('*').order('created_at',{ascending:false}).limit(40),
     client.from('support_messages').select('*').order('created_at',{ascending:false}).limit(40),
     client.from('customer_profiles').select('user_id,display_name,support_uid,is_banned,ban_reason,created_at').order('created_at',{ascending:false}).limit(500),
-    client.from('wallet_accounts').select('user_id,balance').limit(500)
-   ]);for(const q of [orders,tx,support,users,wallets])if(q.error)throw q.error;
+    client.from('wallet_accounts').select('user_id,balance').limit(500),
+    client.from('audit_log').select('id,actor_user_id,action,setting_key,created_at').order('created_at',{ascending:false}).limit(100)
+   ]);for(const q of [orders,tx,support,users,wallets,audit])if(q.error)throw q.error;
+   const auditHost=document.getElementById('jodAdminAuditData');if(auditHost){auditHost.textContent='';if(!audit.data?.length){auditHost.textContent='এখনো কোনো audit activity নেই।';}else audit.data.forEach(entry=>{const line=document.createElement('div');line.style.cssText='padding:10px;border-bottom:1px solid #77889944';const title=document.createElement('b');title.textContent=entry.action||'Admin activity';const meta=document.createElement('small');meta.style.cssText='display:block;color:#aab3c5;word-break:break-word';meta.textContent=(entry.setting_key||'General')+' • '+new Date(entry.created_at).toLocaleString()+' • '+(entry.actor_user_id||'System');line.append(title,meta);auditHost.append(line);});}
    host.textContent='';
    const heading=t=>{const h=document.createElement('h3');h.textContent=t;host.append(h);};
    heading('Customer Accounts');
