@@ -1394,7 +1394,7 @@ body.jod-neon-admin .admin-wrap #jodNeonAdminGate{display:none!important}
   }
  }
 
- function jodMoney(v){const m=String(v||'').match(/৳\\s*([\\d,]+(?:\\.\\d+)?)/i)||String(v||'').match(/(?:BDT|TK)\\s*([\\d,]+(?:\\.\\d+)?)/i);return m?Number(m[1].replace(/,/g,'')):0;}
+ function jodMoney(v){const m=String(v||'').match(/৳\s*([\d,]+(?:\.\d+)?)/i)||String(v||'').match(/(?:BDT|TK)\s*([\d,]+(?:\.\d+)?)/i);return m?Number(m[1].replace(/,/g,'')):0;}
  function jodFmt(v){return '৳'+Number(v||0).toLocaleString('en-BD',{minimumFractionDigits:2,maximumFractionDigits:2});}
  async function jodLoadAccountData(){
   if(!client||!currentUser)return;
@@ -1449,7 +1449,7 @@ body.jod-neon-admin .admin-wrap #jodNeonAdminGate{display:none!important}
  document.addEventListener('submit',async e=>{
   const form=e.target;if(!form||!['orderForm','jodCheckoutForm'].includes(form.id)||!currentUser)return;e.preventDefault();e.stopImmediatePropagation();
   try{const val=id=>document.getElementById(id)?.value.trim()||'';let payload,wa;
-   if(form.id==='jodCheckoutForm'){const amount=jodMoney(jodSelectedPrice);payload={user_id:currentUser.id,order_type:'shop',service_name:jodSelectedProduct,package_name:jodSelectedPrice,player_uid:val('jodUid')||null,amount,status:'pending',customer_note:'Customer '+val('jodCustomer')+'; WhatsApp '+val('jodPhone')+'; Method '+jodSelectedMethod+'; Sender '+val('jodSender')+'; TrxID '+val('jodTrx')+'; '+val('jodNote')};wa='Order '+jodSelectedProduct+'; UID '+val('jodUid')+'; Price '+jodSelectedPrice+'; TrxID '+val('jodTrx');}
+   if(form.id==='jodCheckoutForm'){if(!jodSelectedMethod)throw new Error('আগে bKash, Nagad অথবা Wallet নির্বাচন করুন।');if(jodSelectedMethod==='Wallet')throw new Error('Wallet payment-এর secure debit flow এখনো চালু হয়নি; bKash অথবা Nagad ব্যবহার করুন।');const amount=jodMoney(jodSelectedPrice);payload={user_id:currentUser.id,order_type:'shop',service_name:jodSelectedProduct,package_name:jodSelectedPrice,player_uid:val('jodUid')||null,amount,status:'pending',customer_note:'Customer '+val('jodCustomer')+'; WhatsApp '+val('jodPhone')+'; Method '+jodSelectedMethod+'; Sender '+val('jodSender')+'; TrxID '+val('jodTrx')+'; '+val('jodNote')};wa='Order '+jodSelectedProduct+'; UID '+val('jodUid')+'; Price '+jodSelectedPrice+'; TrxID '+val('jodTrx');}
    else{const pkg=val('package');const amount=jodMoney(pkg)||jodMoney(val('service'));payload={user_id:currentUser.id,order_type:'shop',service_name:val('service'),package_name:pkg||null,player_uid:val('player')||null,amount,status:'pending',customer_note:'Customer '+val('customerName')+'; WhatsApp '+val('customerPhone')+'; Payment '+val('paymentMethod')+'; Sender '+val('paymentNumber')+'; TrxID '+val('transactionId')+'; '+val('note')};wa='Order '+val('service')+'; UID '+val('player')+'; Package '+pkg;}
    if(!payload.amount||payload.amount<=0)throw new Error('প্যাকেজের সঠিক ৳ দাম পাওয়া যায়নি। WhatsApp-এ দাম নিশ্চিত করুন; ভুল amount দিয়ে অর্ডার জমা হবে না।');
    const {data,error}=await client.from('orders').insert(payload).select('*').maybeSingle();if(error)throw error;await jodLoadAccountData();alert('অর্ডার Neon Database-এ সংরক্ষিত হয়েছে। Order ID: '+data.id);window.open('https://wa.me/8801959765094?text='+encodeURIComponent(wa),'_blank');
