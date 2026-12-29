@@ -20,6 +20,29 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Validate site scripts and Worker configuration
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const vm = require('node:vm');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const scripts = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script\\s*>/gi)];
+          let checked = 0;
+          for (let i = 0; i < scripts.length; i++) {
+            const attrs = scripts[i][1] || '';
+            const code = scripts[i][2] || '';
+            if (/\\bsrc\\s*=/.test(attrs) || /application\\/(ld\\+json|json)/i.test(attrs)) continue;
+            new vm.Script(code, { filename: `index-inline-${i + 1}.js` });
+            checked++;
+          }
+          if (!checked) throw new Error('No inline application scripts were validated');
+          if (/firebase|firestore|firebaseapp|firebaseio/i.test(html)) throw new Error('Legacy Firebase reference detected in index.html');
+          if (!html.includes('8801943991550')) throw new Error('Expected Support WhatsApp contact is missing');
+          const config = JSON.parse(fs.readFileSync('wrangler.jsonc', 'utf8'));
+          if (config.main !== 'worker.js' || config.name !== 'jod-x-shop') throw new Error('Unexpected Wrangler Worker configuration');
+          console.log(`Validated ${checked} inline scripts, Firebase-free frontend, Support contact and Wrangler config.`);
+          NODE
+          node --check worker.js
       - name: Deploy Worker and static assets
         uses: cloudflare/wrangler-action@v4
         with:
