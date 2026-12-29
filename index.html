@@ -1392,7 +1392,7 @@ body.jod-neon-admin .admin-wrap #jodNeonAdminGate{display:none!important}
   updateAccountUI(user||null);routeGate();
   if(user){
    say(admin?'Admin login সফল। Neon Cloud data sync হচ্ছে…':'Login সফল। Neon account প্রস্তুত।');
-   loadCustomerProfile(user).then(()=>updateAccountUI(user));
+   loadCustomerProfile(user).then(()=>{updateAccountUI(user);if(currentProfile?.is_banned)say('এই account-এ Admin restriction আছে; নতুন order, deposit ও support request অনুমোদিত নয়।');});
    jodInstallSupport();jodLoadAccountData();if(admin)jodAdminLoad();
    loadCloud();
    if(admin&&!refreshTimer)refreshTimer=setInterval(()=>{loadCloud();jodAdminLoad();},30000);
