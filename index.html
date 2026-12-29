@@ -1430,6 +1430,14 @@ body.jod-neon-admin .admin-wrap #jodNeonAdminGate{display:none!important}
   const b=document.createElement('button');b.className='btn';b.type='button';b.textContent='SEND SUPPORT MESSAGE';const st=document.createElement('p');st.id='jodNeonSupportStatus';
   b.onclick=async()=>{if(!ta.value.trim())return st.textContent='বার্তা লিখুন।';b.disabled=true;try{const {error}=await client.from('support_messages').insert({user_id:currentUser.id,subject:'Website support',message:ta.value.trim(),status:'open'});if(error)throw error;ta.value='';st.textContent='Support message Neon-এ জমা হয়েছে।';}catch(e){st.textContent='পাঠানো যায়নি: '+e.message;}finally{b.disabled=false;}};
   box.append(h,p,ta,b,st);area.append(box);
+  const wd=document.createElement('section');wd.id='jodCustomerWithdrawal';wd.className='card';wd.style.cssText='padding:16px;margin-top:14px';
+  const wh=document.createElement('h3');wh.textContent='Wallet Withdrawal Request';const wp=document.createElement('p');wp.textContent='Request জমা দিলে Admin যাচাই করে status update করবেন।';
+  const wa=document.createElement('input');wa.type='number';wa.min='1';wa.step='0.01';wa.placeholder='Amount (৳)';wa.style.cssText='width:100%;padding:11px;margin:6px 0';
+  const wm=document.createElement('select');['bKash','Nagad','Rocket','Bank'].forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;wm.append(o)});wm.style.cssText='width:100%;padding:11px;margin:6px 0';
+  const wn=document.createElement('input');wn.placeholder='Your payment account number';wn.style.cssText='width:100%;padding:11px;margin:6px 0';
+  const wb=document.createElement('button');wb.type='button';wb.className='btn';wb.textContent='SUBMIT WITHDRAWAL REQUEST';const ws=document.createElement('p');ws.setAttribute('role','status');
+  wb.onclick=async()=>{const amount=Number(wa.value),account=wn.value.trim();if(!Number.isFinite(amount)||amount<=0||!account){ws.textContent='সঠিক amount ও account number দিন।';return;}wb.disabled=true;try{const {error}=await client.from('withdrawal_requests').insert({user_id:currentUser.id,amount,method:wm.value,account_number:account,status:'pending'});if(error)throw error;ws.textContent='Withdrawal request জমা হয়েছে। Admin review-এর অপেক্ষায় আছে।';wa.value='';wn.value='';}catch(e){ws.textContent='Request জমা হয়নি: '+e.message;}finally{wb.disabled=false;}};
+  wd.append(wh,wp,wa,wm,wn,wb,ws);area.append(wd);
  }
  async function jodAdminLoad(){
   if(!admin||!client)return;const host=document.getElementById('jodNeonAdminData');if(!host)return;host.textContent='Neon Admin data লোড হচ্ছে…';
@@ -1454,7 +1462,7 @@ body.jod-neon-admin .admin-wrap #jodNeonAdminGate{display:none!important}
    const act=(label,fn)=>{const x=document.createElement('button');x.type='button';x.className='btn';x.textContent=label;x.style.margin='5px';x.onclick=fn;return x;};
    const findProfile=(key)=>(users.data||[]).find(u=>(u.support_uid||u.user_id)===String(key).trim()||u.user_id===String(key).trim());
    const control=section('User Ban / Unban');const who=field('Support UID or User UUID');const why=field('Reason (optional)');const status=document.createElement('p');status.textContent='Account ban will block new orders, deposits and support requests.';control.append(who,why,status);
-   const setBan=async banned=>{const person=findProfile(who.value);if(!person){alert('User not found. Support UID বা UUID দিন।');return;}try{const {error}=await client.from('customer_profiles').update({is_banned:banned,ban_reason:banned?(why.value.trim()||'Admin action'):null,updated_at:new Date().toISOString()}).eq('user_id',person.user_id);if(error)throw error;alert(banned?'User banned.':'User unbanned.');await jodAdminLoad();}catch(e){alert('Update failed: '+e.message);}};
+   const setBan=async banned=>{const person=findProfile(who.value);if(!person){alert('User not found. Support UID বা UUID দিন।');return;}try{const {error}=await client.rpc('admin_set_user_ban',{p_user_id:person.user_id,p_banned:banned,p_reason:why.value.trim()||'Admin action'});if(error)throw error;alert(banned?'User banned.':'User unbanned.');await jodAdminLoad();}catch(e){alert('Update failed: '+e.message);}};
    control.append(act('BAN USER',()=>setBan(true)),act('UNBAN USER',()=>setBan(false)));
    const wd=section('Withdrawal Requests');const wr=await client.from('withdrawal_requests').select('*').order('created_at',{ascending:false}).limit(50);if(wr.error)throw wr.error;
    if(!wr.data?.length){const p=document.createElement('p');p.textContent='কোনো withdrawal request নেই।';wd.append(p);}
