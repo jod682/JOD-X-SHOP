@@ -1427,6 +1427,8 @@ body.jod-neon-admin .admin-wrap #jodNeonAdminGate{display:none!important}
  async function jodLoadAccountData(){
   if(!client||!currentUser)return;
   try{
+   const walletRow=await client.from('wallet_accounts').select('user_id').eq('user_id',currentUser.id).maybeSingle();if(walletRow.error)throw walletRow.error;
+   if(!walletRow.data){const seeded=await client.from('wallet_accounts').insert({user_id:currentUser.id,balance:0});if(seeded.error&&seeded.error.code!=='23505')throw seeded.error;}
    const [orders,wallet,tx]=await Promise.all([
     client.from('orders').select('*').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(50),
     client.from('wallet_accounts').select('balance').eq('user_id',currentUser.id).maybeSingle(),
