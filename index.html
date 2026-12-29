@@ -929,6 +929,7 @@ html[data-jod-theme="neon"] .guest-settings-note{background:#0b1c29;border-color
 </div>
 <div class="admin-tab-panel admin-full-page" id="adminTabMain"><div class="admin-page-top"><a class="btn secondary" href="#admin">← ADMIN HOME</a><span>MAIN ADMIN</span></div>
 <div class="admin-section-title"><h3>JOD X 999 · MAIN ADMIN</h3><p>Users, wallet, support, orders, stock এবং store configuration</p></div>
+<div id="jodNeonAdminData" class="admin-feature" style="margin:16px 0;padding:14px"><p>Admin login হলে Neon orders, deposits এবং support messages এখানে দেখা যাবে।</p></div>
 <div class="admin-feature admin-auth-placeholder"><h4>🔐 Authorized Admin Gmail</h4><p>এই ওয়েবসাইটের একমাত্র অনুমোদিত Admin account: <strong>mojumdershahin040@gmail.com</strong>। অন্য কোনো Gmail দিয়ে Admin Panel ব্যবহার করা যাবে না।</p></div>
 <div class="admin-feature-grid">
 <div class="admin-feature"><h4>Users / Customer Search</h4><input id="admUserSearch" placeholder="Name / Email / Support PIN"/><button class="btn secondary" onclick="adminPreview('User search')" type="button">SEARCH USERS</button><p>Registered user, email, Support PIN ও account status.</p></div>
@@ -1383,14 +1384,77 @@ body.jod-neon-admin .admin-wrap #jodNeonAdminGate{display:none!important}
   if(user){
    say(admin?'Admin login সফল। Neon Cloud data sync হচ্ছে…':'Login সফল। Neon account প্রস্তুত।');
    loadCustomerProfile(user).then(()=>updateAccountUI(user));
+   jodInstallSupport();jodLoadAccountData();if(admin)jodAdminLoad();
    loadCloud();
-   if(admin&&!refreshTimer)refreshTimer=setInterval(loadCloud,30000);
+   if(admin&&!refreshTimer)refreshTimer=setInterval(()=>{loadCloud();jodAdminLoad();},30000);
   }else{
    currentProfile=null;remotePanel=null;remoteShop=null;
    if(refreshTimer){clearInterval(refreshTimer);refreshTimer=null;}
    say('Login করলে Account ও Order সুবিধা ব্যবহার করতে পারবেন। Admin Panel-এর জন্য নির্দিষ্ট Admin Gmail প্রয়োজন।');
   }
  }
+
+ function jodMoney(v){const m=String(v||'').match(/৳\\s*([\\d,]+(?:\\.\\d+)?)/i)||String(v||'').match(/(?:BDT|TK)\\s*([\\d,]+(?:\\.\\d+)?)/i);return m?Number(m[1].replace(/,/g,'')):0;}
+ function jodFmt(v){return '৳'+Number(v||0).toLocaleString('en-BD',{minimumFractionDigits:2,maximumFractionDigits:2});}
+ async function jodLoadAccountData(){
+  if(!client||!currentUser)return;
+  try{
+   const [orders,wallet,tx]=await Promise.all([
+    client.from('orders').select('*').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(50),
+    client.from('wallet_accounts').select('balance').eq('user_id',currentUser.id).maybeSingle(),
+    client.from('wallet_transactions').select('*').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(30)
+   ]);
+   for(const q of [orders,wallet,tx])if(q.error)throw q.error;
+   const list=document.getElementById('jodOrderHistoryList');if(list){list.textContent='';if(!orders.data?.length)list.textContent='এখনো কোনো অর্ডার সংরক্ষিত নেই।';(orders.data||[]).forEach(o=>{const c=document.createElement('div');c.className='card';c.style.cssText='padding:12px;margin:8px 0';const a=document.createElement('b');a.textContent=o.service_name;const b=document.createElement('p');b.textContent=(o.package_name||'')+' • '+jodFmt(o.amount)+' • '+String(o.status).toUpperCase();c.append(a,b);list.append(c);});}
+   const bal=Number(wallet.data?.balance||0);['accountWalletBalance','accountCurrentWallet'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=jodFmt(bal);});
+   const wb=document.querySelector('.wallet-balance-card strong');if(wb)wb.textContent=jodFmt(bal);
+   const txs=tx.data||[],dep=txs.filter(x=>x.transaction_type==='deposit'&&['approved','completed'].includes(x.status)).reduce((a,x)=>a+Number(x.amount),0),spend=txs.filter(x=>x.transaction_type==='purchase'&&['approved','completed'].includes(x.status)).reduce((a,x)=>a+Number(x.amount),0);
+   const stats=document.querySelectorAll('.wallet-stats b');if(stats[0])stats[0].textContent=jodFmt(dep);if(stats[1])stats[1].textContent=jodFmt(spend);if(stats[2])stats[2].textContent=String(txs.length);
+   const d=document.getElementById('accountTotalDeposit');if(d)d.textContent=jodFmt(dep);
+   const history=document.querySelector('.wallet-history p');if(history)history.textContent=txs.length?txs.slice(0,8).map(x=>x.transaction_type+' • '+jodFmt(x.amount)+' • '+x.status).join(' | '):'এখনো কোনো লেনদেন নেই।';
+  }catch(e){console.error('Neon account data:',e);say('Account data load হয়নি: '+e.message);}
+ }
+ function jodInstallSupport(){
+  const area=document.getElementById('accountPrivateArea');if(!area||document.getElementById('jodNeonSupport'))return;
+  const box=document.createElement('section');box.id='jodNeonSupport';box.className='card';box.style.cssText='padding:16px;margin-top:16px';
+  const h=document.createElement('h3');h.textContent='Support';const p=document.createElement('p');p.textContent='আপনার সমস্যা বা প্রশ্ন লিখে Support team-কে পাঠান।';
+  const ta=document.createElement('textarea');ta.id='jodNeonSupportText';ta.rows=3;ta.placeholder='বার্তা লিখুন…';ta.style.cssText='width:100%;padding:12px;margin:8px 0';
+  const b=document.createElement('button');b.className='btn';b.type='button';b.textContent='SEND SUPPORT MESSAGE';const st=document.createElement('p');st.id='jodNeonSupportStatus';
+  b.onclick=async()=>{if(!ta.value.trim())return st.textContent='বার্তা লিখুন।';b.disabled=true;try{const {error}=await client.from('support_messages').insert({user_id:currentUser.id,subject:'Website support',message:ta.value.trim(),status:'open'});if(error)throw error;ta.value='';st.textContent='Support message Neon-এ জমা হয়েছে।';}catch(e){st.textContent='পাঠানো যায়নি: '+e.message;}finally{b.disabled=false;}};
+  box.append(h,p,ta,b,st);area.append(box);
+ }
+ async function jodAdminLoad(){
+  if(!admin||!client)return;const host=document.getElementById('jodNeonAdminData');if(!host)return;host.textContent='Neon Admin data লোড হচ্ছে…';
+  try{
+   const [orders,tx,support,users]=await Promise.all([
+    client.from('orders').select('*').order('created_at',{ascending:false}).limit(40),
+    client.from('wallet_transactions').select('*').order('created_at',{ascending:false}).limit(40),
+    client.from('support_messages').select('*').order('created_at',{ascending:false}).limit(40),
+    client.from('customer_profiles').select('user_id,display_name,support_uid').limit(200)
+   ]);for(const q of [orders,tx,support,users])if(q.error)throw q.error;
+   host.textContent='';
+   const heading=t=>{const h=document.createElement('h3');h.textContent=t;host.append(h);};heading('Orders');
+   (orders.data||[]).forEach(o=>{const c=document.createElement('div');c.className='card';c.style.cssText='padding:10px;margin:8px 0';const p=document.createElement('p');p.textContent=o.service_name+' • '+jodFmt(o.amount)+' • '+o.status+' • UID '+(o.player_uid||'—');const sel=document.createElement('select');['pending','processing','completed','rejected','cancelled'].forEach(v=>{const op=document.createElement('option');op.value=v;op.textContent=v;sel.append(op)});sel.value=o.status;const b=document.createElement('button');b.className='btn';b.textContent='UPDATE';b.onclick=async()=>{b.disabled=true;try{const {error}=await client.rpc('admin_update_order_status',{p_order_id:o.id,p_status:sel.value,p_note:'Admin Panel'});if(error)throw error;await jodAdminLoad();}catch(e){alert(e.message);b.disabled=false;}};c.append(p,sel,b);host.append(c);});
+   heading('Pending Deposits');(tx.data||[]).filter(t=>t.transaction_type==='deposit'&&t.status==='pending').forEach(t=>{const c=document.createElement('div');c.className='card';c.style.cssText='padding:10px;margin:8px 0';const p=document.createElement('p');p.textContent=jodFmt(t.amount)+' • '+(t.reference||'No TrxID');c.append(p);['Approve','Reject'].forEach(v=>{const b=document.createElement('button');b.className='btn';b.textContent=v;b.style.marginRight='8px';b.onclick=async()=>{b.disabled=true;try{const {error}=await client.rpc('admin_review_wallet_transaction',{p_transaction_id:t.id,p_approve:v==='Approve',p_note:'Reviewed in Admin Panel'});if(error)throw error;await jodAdminLoad();}catch(e){alert(e.message);b.disabled=false;}};c.append(b)});host.append(c);});
+   heading('Support');(support.data||[]).forEach(m=>{const c=document.createElement('div');c.className='card';c.style.cssText='padding:10px;margin:8px 0';const p=document.createElement('p');p.textContent=m.message+' • '+m.status;const ta=document.createElement('textarea');ta.value=m.admin_reply||'';ta.placeholder='Admin reply';ta.rows=2;ta.style.cssText='width:100%;padding:8px';const sel=document.createElement('select');['open','in_progress','resolved','closed'].forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;sel.append(o)});sel.value=m.status;const b=document.createElement('button');b.className='btn';b.textContent='SAVE SUPPORT';b.onclick=async()=>{b.disabled=true;try{const {error}=await client.from('support_messages').update({admin_reply:ta.value,status:sel.value,updated_at:new Date().toISOString()}).eq('id',m.id);if(error)throw error;await jodAdminLoad();}catch(e){alert(e.message);b.disabled=false;}};c.append(p,ta,sel,b);host.append(c);});
+   heading('Wallet Adjustment');const uid=document.createElement('input');uid.placeholder='Customer Support UID';uid.style.cssText='width:100%;padding:9px;margin:5px 0';const amount=document.createElement('input');amount.type='number';amount.step='0.01';amount.placeholder='Positive = add, negative = deduct';amount.style.cssText='width:100%;padding:9px;margin:5px 0';const note=document.createElement('input');note.placeholder='Reason';note.style.cssText='width:100%;padding:9px;margin:5px 0';const b=document.createElement('button');b.className='btn';b.textContent='APPLY WALLET CHANGE';b.onclick=async()=>{const person=(users.data||[]).find(u=>(u.support_uid||u.user_id)===uid.value.trim());const n=Number(amount.value);if(!person||!n){alert('সঠিক Support UID এবং amount দিন।');return;}b.disabled=true;try{const {error}=await client.rpc('admin_adjust_wallet',{p_user_id:person.user_id,p_amount:n,p_note:note.value||'Admin adjustment'});if(error)throw error;alert('Wallet update হয়েছে।');await jodAdminLoad();}catch(e){alert(e.message);b.disabled=false;}};host.append(uid,amount,note,b);
+  }catch(e){host.textContent='Admin data load হয়নি: '+e.message;console.error(e);}
+ }
+ window.addEventListener('jod:refresh-wallet',jodLoadAccountData);
+ window.submitDepositRequest=async function(){
+  if(!window.jodRequireCustomerLogin())return;const amount=Number(document.getElementById('depositAmount')?.value),trx=document.getElementById('depositTrx')?.value.trim(),coupon=document.getElementById('depositCoupon')?.value.trim();
+  if(!Number.isFinite(amount)||amount<20||!trx){alert('কমপক্ষে ৳20 এবং Transaction ID দিন।');return;}
+  try{const {error}=await client.from('wallet_transactions').insert({user_id:currentUser.id,transaction_type:'deposit',amount,status:'pending',reference:depositMethod+' | '+trx+(coupon?' | Coupon: '+coupon:'')});if(error)throw error;alert('Deposit request Neon Database-এ জমা হয়েছে। Admin যাচাই না করা পর্যন্ত balance বাড়বে না।');window.open('https://wa.me/8801959765094?text='+encodeURIComponent('JOD X SHOP deposit request: ৳'+amount+' '+depositMethod+' TRXID '+trx),'_blank');await jodLoadAccountData();}catch(e){alert('Deposit request জমা হয়নি: '+e.message);}
+ };
+ document.addEventListener('submit',async e=>{
+  const form=e.target;if(!form||!['orderForm','jodCheckoutForm'].includes(form.id)||!currentUser)return;e.preventDefault();e.stopImmediatePropagation();
+  try{const val=id=>document.getElementById(id)?.value.trim()||'';let payload,wa;
+   if(form.id==='jodCheckoutForm'){const amount=jodMoney(jodSelectedPrice);payload={user_id:currentUser.id,order_type:'shop',service_name:jodSelectedProduct,package_name:jodSelectedPrice,player_uid:val('jodUid')||null,amount,status:'pending',customer_note:'Customer '+val('jodCustomer')+'; WhatsApp '+val('jodPhone')+'; Method '+jodSelectedMethod+'; Sender '+val('jodSender')+'; TrxID '+val('jodTrx')+'; '+val('jodNote')};wa='Order '+jodSelectedProduct+'; UID '+val('jodUid')+'; Price '+jodSelectedPrice+'; TrxID '+val('jodTrx');}
+   else{const pkg=val('package');const amount=jodMoney(pkg)||jodMoney(val('service'));payload={user_id:currentUser.id,order_type:'shop',service_name:val('service'),package_name:pkg||null,player_uid:val('player')||null,amount,status:'pending',customer_note:'Customer '+val('customerName')+'; WhatsApp '+val('customerPhone')+'; Payment '+val('paymentMethod')+'; Sender '+val('paymentNumber')+'; TrxID '+val('transactionId')+'; '+val('note')};wa='Order '+val('service')+'; UID '+val('player')+'; Package '+pkg;}
+   if(!payload.amount||payload.amount<=0)throw new Error('প্যাকেজের সঠিক ৳ দাম পাওয়া যায়নি। WhatsApp-এ দাম নিশ্চিত করুন; ভুল amount দিয়ে অর্ডার জমা হবে না।');
+   const {data,error}=await client.from('orders').insert(payload).select('*').maybeSingle();if(error)throw error;await jodLoadAccountData();alert('অর্ডার Neon Database-এ সংরক্ষিত হয়েছে। Order ID: '+data.id);window.open('https://wa.me/8801959765094?text='+encodeURIComponent(wa),'_blank');
+  }catch(err){alert('অর্ডার সংরক্ষণ হয়নি: '+err.message);}
+ },true);
  async function startGoogleLogin(){
   clearAuthError();
   if(!client){say('Neon Auth এখনো প্রস্তুত হয়নি। একটু পরে আবার চেষ্টা করুন।');return;}
