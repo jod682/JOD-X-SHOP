@@ -2802,11 +2802,10 @@ html[data-jod-theme="goldish"] .jod-panel-inline-detail{border-color:#d5a52e88}
   el.style.setProperty('position','relative','important');
   el.scrollIntoView({behavior:'smooth',block:'nearest'});
  }
+ const originalJodOpenCheckout=window.openJodCheckout;
  window.openJodCheckout=function(product,details,price){
-  window.jodSelectedProduct=product+(details?' — '+details:'');
-  window.jodSelectedPrice=price||'দাম নিশ্চিত করুন';
-  const p=document.getElementById('jodCheckoutProduct'),v=document.getElementById('jodCheckoutPrice'),m=document.getElementById('jodCheckout');
-  if(p)p.textContent=window.jodSelectedProduct;if(v)v.textContent=window.jodSelectedPrice;
+  if(typeof originalJodOpenCheckout==='function')originalJodOpenCheckout(product,details,price);
+  const m=document.getElementById('jodCheckout');
   if(m){m.classList.add('open');m.style.setProperty('display','block','important');mountInline(m,activeBuyButton,'checkout');}
   document.body.style.overflow='';
  };
