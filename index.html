@@ -1336,11 +1336,20 @@ body.jod-neon-admin .admin-wrap #jodNeonAdminGate{display:none!important}
     const payload={user_id:user.id,display_name:user.name||null,avatar_url:user.image||null};
     const inserted=await client.from('customer_profiles').insert(payload).select().maybeSingle();
     if(!inserted.error)currentProfile=inserted.data;
-   }else{
+   }else if(!currentProfile.display_name){
     await client.from('customer_profiles').update({display_name:user.name||null,avatar_url:user.image||null,updated_at:new Date().toISOString()}).eq('user_id',user.id);
+    currentProfile.display_name=user.name||null;
    }
   }catch(error){console.warn('Customer profile sync:',error);}
  }
+ window.jodNeonSaveProfile=async function(name,phone){
+  if(!client||!currentUser)throw new Error('আগে Neon account-এ Login করুন।');
+  const {error}=await client.from('customer_profiles').update({display_name:name||currentUser.name||null,phone_number:phone||null,updated_at:new Date().toISOString()}).eq('user_id',currentUser.id);
+  if(error)throw error;
+  await loadCustomerProfile(currentUser);
+  updateAccountUI(currentUser);
+  return true;
+ };
  function updateAccountUI(user){
   const loginCard=document.querySelector('.reference-account .account-login-card');
   const privateArea=document.getElementById('accountPrivateArea');
@@ -1357,7 +1366,9 @@ body.jod-neon-admin .admin-wrap #jodNeonAdminGate{display:none!important}
   const name=document.getElementById('accountUserName')||document.querySelector('.reference-account .account-user-heading h3');
   const email=document.getElementById('accountUserEmail');
   const avatar=document.getElementById('accountAvatar')||document.querySelector('.reference-account .account-avatar');
-  if(name){let savedName='';try{savedName=localStorage.getItem('jodCustomAccountName')||''}catch(e){}name.textContent=savedName||(user?.name||'JOD X Member');}
+  if(name){name.textContent=(currentProfile&&currentProfile.display_name)||(user?.name||'JOD X Member');}
+  const profileNameInput=document.getElementById('jodSecurityFullName');if(profileNameInput&&currentProfile?.display_name)profileNameInput.value=currentProfile.display_name;
+  const profilePhoneInput=document.getElementById('jodSecurityPhone');if(profilePhoneInput&&currentProfile?.phone_number)profilePhoneInput.value=currentProfile.phone_number;
   if(email)email.textContent=user?.email||'Google account';
   if(window.jodApplyAccountRankIdentity)window.jodApplyAccountRankIdentity();
   if(avatar){
@@ -1378,6 +1389,7 @@ body.jod-neon-admin .admin-wrap #jodNeonAdminGate{display:none!important}
  }
  function setUser(user){
   currentUser=user||null;
+  window.jodNeonUser=currentUser;
   admin=!!user&&!!user.email&&String(user.email).trim().toLowerCase()===ADMIN_EMAIL;
   updateAccountUI(user||null);routeGate();
   if(user){
@@ -2091,7 +2103,7 @@ function jodCopyInput(id){var e=document.getElementById(id);if(!e||!e.value)retu
 function jodShareReferral(){var e=document.getElementById('accountReferralLinkView');if(!e||!e.value){alert('Referral link is not available yet.');return;}if(navigator.share){navigator.share({title:'Join JOD X SHOP',url:e.value}).catch(()=>{});}else{jodCopyInput('accountReferralLinkView');}}
 function jodSetSound(v){try{localStorage.setItem('jodSoundEnabled',v?'1':'0');}catch(e){}document.documentElement.dataset.sound=v?'on':'off';}
 function jodSetClickSound(v){try{localStorage.setItem('jodClickSoundEnabled',v?'1':'0');}catch(e){}document.documentElement.dataset.clickSound=v?'on':'off';}
-function jodSaveProfilePreview(){var name=document.getElementById('jodSecurityFullName').value.trim();var phone=document.getElementById('jodSecurityPhone').value.trim();if(name){var n=document.getElementById('accountUserName');if(n)n.textContent=name;var d=document.getElementById('accountInfoDisplayName');if(d)d.textContent=name;}try{if(phone)localStorage.setItem('jodProfilePhoneDraft',phone);}catch(e){}alert('Profile details updated in this browser preview. Connect a secure backend to save them to your account.');}
+async function jodSaveProfilePreview(){var name=document.getElementById('jodSecurityFullName')?.value.trim()||'';var phone=document.getElementById('jodSecurityPhone')?.value.trim()||'';var btn=document.querySelector('[onclick="jodSaveProfilePreview()"]');if(!window.jodNeonUser||typeof window.jodNeonSaveProfile!=='function'){alert('আগে Google/Neon account-এ Login করুন।');return;}if(btn)btn.disabled=true;try{await window.jodNeonSaveProfile(name,phone);var d=document.getElementById('accountInfoDisplayName');if(d)d.textContent=name||window.jodNeonUser.name||'JOD X Member';alert('Profile details Neon Database-এ সংরক্ষিত হয়েছে।');}catch(e){alert('Profile save হয়নি: '+e.message);}finally{if(btn)btn.disabled=false;}}
 (function(){function fill(){var name=document.getElementById('accountUserName')?.textContent?.trim()||'—';var email=document.getElementById('accountUserEmail')?.textContent?.trim()||'—';var uid=document.getElementById('accountSupportUid')?.textContent?.trim()||'—';[['accountInfoDisplayName',name],['accountInfoEmail',email],['accountInfoSupportUid',uid],['jodSecurityFullName',name],['jodSecurityEmail',email]].forEach(([id,v])=>{var e=document.getElementById(id);if(e&&(!e.value||e.value==='—')){if('value'in e)e.value=v;else e.textContent=v;}});var sound=document.getElementById('jodSoundToggle'),click=document.getElementById('jodClickSoundToggle');try{if(sound)sound.checked=localStorage.getItem('jodSoundEnabled')!=='0';if(click)click.checked=localStorage.getItem('jodClickSoundEnabled')!=='0';}catch(e){}var since=document.getElementById('accountMemberSince');if(since&&!since.textContent.trim())since.textContent='—';}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fill);else fill();window.addEventListener('jod:account-updated',fill);setTimeout(fill,900);setTimeout(fill,2200);
 })();
