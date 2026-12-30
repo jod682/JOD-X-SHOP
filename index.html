@@ -810,7 +810,7 @@ html[data-jod-theme="goldish"] .admin-kpi strong,html[data-jod-theme="goldish"] 
 @media(max-width:700px){.admin-shell{grid-template-columns:1fr}.admin-sidebar{position:sticky;top:0;height:auto;padding:8px 10px;display:flex;flex-direction:row;align-items:center;overflow-x:auto;border-right:0;border-bottom:1px solid #26384d;gap:5px}.admin-brand{padding:0 8px 0 0;border:0;flex:0 0 auto}.admin-brand-mark{width:32px;height:32px}.admin-brand b{font-size:10px}.admin-brand small{font-size:7px}.admin-side-label,.admin-sidebar-foot{display:none}.admin-side-link{white-space:nowrap;padding:9px;font-size:10px;gap:6px;flex:0 0 auto}.admin-side-link>span{font-size:13px}.admin-workspace{padding:16px 12px 36px}.admin-topbar{margin-bottom:18px}.admin-topbar h2{font-size:20px}.admin-session-pill{display:none}.admin-welcome{align-items:flex-start;flex-direction:column}.admin-overview-grid{grid-template-columns:1fr}.admin-module-grid{gap:8px}.admin-module-grid a{padding:12px}.admin-module-grid b{font-size:10px}.admin-product-row{grid-template-columns:1fr!important}.admin-row{grid-template-columns:1fr!important}.admin-top-actions .btn{padding:9px 11px;font-size:10px}}
 @media(max-width:390px){.admin-brand small{display:none}.admin-brand b{font-size:9px}.admin-side-link{padding:8px;font-size:9px}.admin-kpi{padding:12px}.admin-kpi strong{font-size:20px}}
 </style><style id="jod-admin-console-v2">
-.jod-theme-switch{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:5px 9px;border:1px solid #3b627a;border-radius:999px;background:#0c1724;color:#d9efff;font-size:10px;font-weight:900;letter-spacing:.8px;white-space:nowrap}
+.nav.neon-header{position:relative}.nav.neon-header>.jod-theme-switch{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}.jod-theme-switch{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:5px 9px;border:1px solid #3b627a;border-radius:999px;background:#0c1724;color:#d9efff;font-size:10px;font-weight:900;letter-spacing:.8px;white-space:nowrap}
 .jod-theme-switch button{border:0;background:transparent;color:#8498ad;padding:5px 3px;font:inherit;cursor:pointer}
 .jod-theme-switch button.active{color:#5deaff;text-shadow:0 0 10px #25dfff}.jod-theme-switch span{color:#63798e}
 html[data-jod-theme="goldish"] .jod-theme-switch{background:#fffaf0;border-color:#c9a85e;color:#75541b}
@@ -1476,11 +1476,11 @@ html[data-jod-theme="goldish"] #jodNeonAdminGate:after{
  }
  async function saveSetting(key,data){
   if(!client||!admin||!currentUser){say('Admin login ছাড়া Neon Cloud-এ সেভ করা যাবে না।');return false;}
-  window.jodAdminSaveSetting=saveSetting;
   const {error}=await client.from('site_settings').upsert({setting_key:key,data:data,updated_by:currentUser.id},{onConflict:'setting_key'});
   if(error){console.error('Neon setting save failed:',error);say('Neon Cloud save হয়নি: '+error.message);return false;}
   say('পরিবর্তন Neon Cloud-এ সংরক্ষিত হয়েছে।');return true;
  }
+ window.jodAdminSaveSetting=saveSetting;
  async function loadCloud(){
   if(!client)return;
   try{
@@ -1649,7 +1649,7 @@ html[data-jod-theme="goldish"] #jodNeonAdminGate:after{
     const routeKey=location.hash.replace('#','')||'admin';
     document.querySelectorAll('[data-admin-link]').forEach(a=>a.classList.toggle('is-active',a.dataset.adminLink===routeKey));
     const pageHeading=document.getElementById('adminPageHeading');
-    if(pageHeading)pageHeading.textContent=({admin:'Overview','admin-main':'Store operations','admin-panels':'Panel catalogue','admin-products':'Diamonds & Likes','admin-soon':'Reports & audit'})[routeKey]||'Admin Console';
+    if(pageHeading)pageHeading.textContent=({admin:'Overview','admin-main':'Store operations','admin-panels':'Panel catalogue','admin-products':'Store catalogue','admin-diamonds':'Diamond packages','admin-likes':'Like packages','admin-guild':'Guild services','admin-soon':'Reports & audit'})[routeKey]||'Admin Console';
    const auditHost=document.getElementById('jodAdminAuditData');if(auditHost){auditHost.textContent='';if(!audit.data?.length){auditHost.textContent='এখনো কোনো audit activity নেই।';}else audit.data.forEach(entry=>{const line=document.createElement('div');line.style.cssText='padding:10px;border-bottom:1px solid #77889944';const title=document.createElement('b');title.textContent=entry.action||'Admin activity';const meta=document.createElement('small');meta.style.cssText='display:block;color:#aab3c5;word-break:break-word';meta.textContent=(entry.setting_key||'General')+' • '+new Date(entry.created_at).toLocaleString()+' • '+(entry.actor_user_id||'System');line.append(title,meta);auditHost.append(line);});}
    host.textContent='';
    const adminOnline=document.createElement('div');adminOnline.className='jod-admin-online-badge';adminOnline.innerHTML='<i></i> ADMIN ONLINE';host.append(adminOnline);
@@ -1696,7 +1696,7 @@ html[data-jod-theme="goldish"] #jodNeonAdminGate:after{
   const key=location.hash.replace('#','')||'admin';
   document.querySelectorAll('[data-admin-link]').forEach(a=>a.classList.toggle('is-active',a.dataset.adminLink===key));
   const title=document.getElementById('adminPageHeading');
-  if(title)title.textContent=({admin:'Overview','admin-main':'Store operations','admin-panels':'Panel catalogue','admin-products':'Diamonds & Likes','admin-soon':'Reports & audit'})[key]||'Admin Console';
+  if(title)title.textContent=({admin:'Overview','admin-main':'Store operations','admin-panels':'Panel catalogue','admin-products':'Store catalogue','admin-diamonds':'Diamond packages','admin-likes':'Like packages','admin-guild':'Guild services','admin-soon':'Reports & audit'})[key]||'Admin Console';
  });
  window.addEventListener('jod:refresh-wallet',jodLoadAccountData);
  window.submitDepositRequest=async function(){
@@ -3167,6 +3167,7 @@ footer#contact a{display:inline-block!important;max-width:100%!important;overflo
     const desc=document.createElement('p');desc.textContent=item.description||'';
     const price=document.createElement('div');price.className='price';price.textContent=money(item.price);
     card.append(icon,tag,title,desc,price);
+    if(Number(item.stock)>=0){const stock=document.createElement('small');stock.className='catalog-stock-label';stock.textContent='Stock: '+Number(item.stock);stock.style.cssText='display:block;margin:5px 0;color:var(--muted);font-size:10px';card.append(stock);}
     if(item.status==='active'&&(Number(item.stock)<0||Number(item.stock)>0)){
      const buy=document.createElement('button');buy.className='btn';buy.type='button';buy.textContent='BUY NOW';buy.addEventListener('click',()=>choose(item.name,buy));card.append(buy);
     }else{
@@ -3183,7 +3184,7 @@ footer#contact a{display:inline-block!important;max-width:100%!important;overflo
   const price=make('PRICE (৳)','catalog-price',item.price,'number');price.querySelector('input').min='0';price.querySelector('input').step='0.01';
   const stock=make('STOCK (−1 = UNLIMITED)','catalog-stock',item.stock??-1,'number');stock.querySelector('input').step='1';
   const statusBox=document.createElement('label');statusBox.textContent='VISIBILITY / STATUS';const status=document.createElement('select');status.className='catalog-status';[['active','Active'],['paused','Paused'],['disabled','Off / Hidden']].forEach(([v,t])=>{const o=new Option(t,v);status.append(o)});status.value=item.status||'active';statusBox.append(status);
-  const actions=document.createElement('div');actions.className='admin-catalog-actions';const save=document.createElement('button');save.className='btn';save.type='button';save.textContent='SAVE';save.onclick=()=>{const arr=catalog[key]||[],x=arr[index];x.name=name.querySelector('input').value.trim();x.price=Number(price.querySelector('input').value);x.stock=Number(stock.querySelector('input').value);x.status=status.value;if(!x.name||!Number.isFinite(x.price)||x.price<0||!Number.isInteger(x.stock)||x.stock< -1){alert('নাম, সঠিক দাম এবং stock দিন। Stock -1 হলে unlimited.');return;}persist();};const del=document.createElement('button');del.className='btn secondary';del.type='button';del.textContent='DELETE';del.onclick=()=>{if(!confirm('এই package/service মুছে ফেলবেন?'))return;catalog[key].splice(index,1);persist();};actions.append(save,del);
+  const actions=document.createElement('div');actions.className='admin-catalog-actions';const save=document.createElement('button');save.className='btn';save.type='button';save.textContent='SAVE';save.onclick=()=>{const arr=catalog[key]||[],x=arr[index];x.name=name.querySelector('input').value.trim();x.price=Number(price.querySelector('input').value);x.stock=Number(stock.querySelector('input').value);x.status=status.value;x.description=desc.querySelector('input').value.trim();x.icon=icon.querySelector('input').value.trim()||'💎';x.tag=tag.querySelector('input').value.trim();if(!x.name||!Number.isFinite(x.price)||x.price<0||!Number.isInteger(x.stock)||x.stock< -1){alert('নাম, সঠিক দাম এবং stock দিন। Stock -1 হলে unlimited.');return;}persist();};const del=document.createElement('button');del.className='btn secondary';del.type='button';del.textContent='DELETE';del.onclick=()=>{if(!confirm('এই package/service মুছে ফেলবেন?'))return;catalog[key].splice(index,1);persist();};actions.append(save,del);
   wrap.append(name,price,stock,statusBox,actions);
   const desc=make('DESCRIPTION','catalog-description',item.description);desc.style.gridColumn='1/-1';wrap.append(desc);
   const icon=make('ICON / EMOJI','catalog-icon',item.icon||'💎');wrap.append(icon);
@@ -3192,6 +3193,7 @@ footer#contact a{display:inline-block!important;max-width:100%!important;overflo
  }
  function renderAdmin(){
   if(!catalog)return;
+  ['adminCatalogDiamonds','adminCatalogLikes','adminCatalogGuild'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent='';});
   Object.keys(groups).forEach(key=>{
    const host=document.getElementById(groups[key].host);if(!host)return;
    if(key==='passes'&&host.dataset.membershipRendered)return;
