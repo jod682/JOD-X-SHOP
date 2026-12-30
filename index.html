@@ -867,11 +867,21 @@ html[data-jod-theme="goldish"] body[class*="route-admin"] .admin-side-link.is-ac
 function init(){
  const b=document.getElementById('jodAdminMenuToggle');if(!b)return;
  function close(){document.body.classList.remove('jod-admin-menu-open');b.setAttribute('aria-expanded','false');b.textContent='⋮';}
- b.addEventListener('click',()=>{const on=document.body.classList.toggle('jod-admin-menu-open');b.setAttribute('aria-expanded',String(on));b.textContent=on?'×':'⋮';});
+ b.textContent='⋮';
+ b.addEventListener('click',()=>{const on=document.body.classList.toggle('jod-admin-menu-open');b.setAttribute('aria-expanded',String(on));b.textContent='⋮';});
  document.addEventListener('click',e=>{if(!document.body.classList.contains('jod-admin-menu-open'))return;if(e.target.closest('.admin-sidebar')||e.target.closest('#jodAdminMenuToggle'))return;close();});
  window.addEventListener('hashchange',close);
  document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
- document.querySelectorAll('.admin-sidebar a').forEach(a=>a.addEventListener('click',e=>{if(a.hasAttribute('data-admin-view')){e.preventDefault();window.jodAdminCurrentView=a.dataset.adminView;if(location.hash!=='#admin-main')location.hash='admin-main';window.jodAdminShowView?.(a.dataset.adminView);}close();}));
+ document.querySelectorAll('.admin-sidebar a').forEach(a=>a.addEventListener('click',async e=>{
+  if(!a.hasAttribute('data-admin-view')){close();return;}
+  e.preventDefault();const view=a.dataset.adminView;window.jodAdminCurrentView=view;close();
+  try{
+   if(typeof window.jodAdminShowView!=='function'&&typeof window.jodAdminRefresh==='function')await window.jodAdminRefresh();
+   if(location.hash!=='#admin-main')location.hash='admin-main';
+   if(typeof window.jodAdminShowView==='function')window.jodAdminShowView(view);
+   else {const host=document.getElementById('jodNeonAdminData');if(host)host.textContent='Admin data initialize হয়নি। Refresh করে আবার চেষ্টা করুন।';}
+  }catch(err){console.error('Admin view navigation:',err);}
+ }));
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();</script>
