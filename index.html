@@ -1246,6 +1246,43 @@ body:not(.jod-neon-admin) a[href="#admin"],body:not(.jod-neon-admin) a[href^="#a
 body.jod-neon-admin-route .admin-wrap #jodNeonAdminGate{display:block}
 body.jod-neon-admin .admin-wrap #jodNeonAdminGate{display:none!important}
 
+/* Admin dashboard polish: keep the existing JOD X SHOP neon/gold palette. */
+.admin-wrap{max-width:1240px!important;padding:clamp(12px,2.5vw,28px)!important}
+.admin-box{border-radius:24px!important;background:linear-gradient(145deg,rgba(10,22,37,.98),rgba(5,10,20,.98))!important;border-color:rgba(54,222,255,.28)!important;box-shadow:0 18px 55px rgba(0,0,0,.35),0 0 32px rgba(0,220,255,.08)!important}
+.admin-head{padding:clamp(16px,2.4vw,26px)!important;margin-bottom:16px;border:1px solid rgba(63,224,255,.22);border-radius:20px;background:radial-gradient(ellipse at 12% 0%,rgba(0,213,255,.14),transparent 48%),linear-gradient(120deg,rgba(12,30,48,.96),rgba(13,12,35,.92))}
+.admin-head h2{font-size:clamp(24px,4vw,36px)!important;letter-spacing:1.4px;text-shadow:0 0 18px rgba(40,220,255,.28)}
+.admin-help{max-width:650px;font-size:13px!important}
+.admin-notice{border-radius:14px!important;padding:12px 15px!important;margin:14px 0 20px!important;border:1px solid rgba(68,225,255,.22)!important;background:rgba(15,47,65,.48)!important;line-height:1.55}
+.admin-home-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px!important;margin:18px 0 8px}
+.admin-orb-card{min-height:190px!important;border-radius:20px!important;padding:22px!important;display:flex!important;align-items:center;justify-content:center;text-align:center;gap:10px!important;background:linear-gradient(145deg,rgba(15,34,53,.98),rgba(8,14,28,.98))!important;backdrop-filter:blur(12px);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease!important}
+.admin-orb-card:hover{transform:translateY(-4px)!important}
+.admin-orb-icon{width:66px!important;height:66px!important;font-size:30px!important}
+.admin-orb-card b{font-size:clamp(13px,1.7vw,17px)!important}
+.admin-orb-card small{font-size:12px!important}
+.admin-orb-card em{font-size:10px!important;margin-top:3px}
+.admin-page-top{position:relative;min-height:60px;padding:10px 0 16px 60px!important;justify-content:flex-end!important;flex-wrap:wrap}
+.admin-page-top:before{position:absolute;left:0;top:2px}
+.admin-page-top:after{left:17px;top:-1px}
+.admin-page-top span{margin-left:auto}
+.admin-section-title{padding:18px!important;margin:12px 0 18px!important;border:1px solid rgba(67,221,255,.18);border-radius:16px;background:linear-gradient(120deg,rgba(12,39,56,.72),rgba(23,17,48,.5))}
+.admin-section-title h3{font-size:clamp(17px,2.4vw,23px)!important;margin:0 0 7px!important}
+.admin-section-title p{line-height:1.6!important;color:#b9ccdc!important;margin:0}
+.admin-feature,.admin-product-section{border-radius:16px!important;border:1px solid rgba(67,221,255,.2)!important;background:linear-gradient(145deg,rgba(13,29,45,.9),rgba(8,14,26,.94))!important;box-shadow:0 8px 24px rgba(0,0,0,.16)}
+.admin-feature h4,.admin-product-section h4{letter-spacing:.4px}
+.admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.admin-actions input{flex:1;min-width:180px}
+#jodNeonAdminData input,#jodNeonAdminData select,#jodNeonAdminData textarea{box-sizing:border-box;max-width:100%;border-radius:10px;border:1px solid rgba(100,180,210,.35);background:#091522;color:#eefaff;padding:11px}
+#jodNeonAdminData .card{border-radius:14px!important;border:1px solid rgba(90,174,205,.2)!important;background:linear-gradient(145deg,#101f31,#0a1422)!important}
+#jodNeonAdminData button,#jodNeonAdminData .btn{border-radius:10px}
+html[data-jod-theme="goldish"] .admin-box{background:linear-gradient(145deg,#fffdf7,#f5edda)!important;border-color:#d8b65f!important;box-shadow:0 18px 50px #8e6b2522,0 0 28px #d6b45b22!important}
+html[data-jod-theme="goldish"] .admin-head{background:radial-gradient(ellipse at 12% 0%,#fff5cf,transparent 50%),linear-gradient(120deg,#fffdf5,#f2e4bf)!important;border-color:#d8b65f!important}
+html[data-jod-theme="goldish"] .admin-head h2{color:#79551a!important;text-shadow:0 1px 0 #fff,0 0 15px #d9b85b55}
+html[data-jod-theme="goldish"] .admin-notice,html[data-jod-theme="goldish"] .admin-section-title,html[data-jod-theme="goldish"] .admin-feature,html[data-jod-theme="goldish"] .admin-product-section{background:linear-gradient(145deg,#fffdf7,#f4ead0)!important;border-color:#d8bd7c!important;color:#57431d!important}
+html[data-jod-theme="goldish"] .admin-section-title p,html[data-jod-theme="goldish"] .admin-help{color:#75613c!important}
+html[data-jod-theme="goldish"] #jodNeonAdminData .card{background:linear-gradient(145deg,#fffdf7,#f4ead0)!important;color:#4f3c1b!important;border-color:#dfca96!important}
+html[data-jod-theme="goldish"] #jodNeonAdminData input,html[data-jod-theme="goldish"] #jodNeonAdminData select,html[data-jod-theme="goldish"] #jodNeonAdminData textarea{background:#fffefa;color:#493715;border-color:#d6bd80}
+@media(max-width:650px){.admin-home-grid{grid-template-columns:1fr!important;gap:11px!important}.admin-orb-card{min-height:145px!important;padding:16px!important}.admin-page-top{padding-left:52px!important}.admin-page-top .btn{font-size:11px!important}.admin-wrap{margin:8px auto 22px!important}.admin-box{padding:12px!important}}
+
 /* JOD X SHOP Admin brand: reuse the intro's circular J + centered star identity. */
 .admin-head,.admin-page-top,#jodNeonAdminGate{position:relative}
 .admin-head,.admin-page-top{display:flex;align-items:center;gap:14px}
