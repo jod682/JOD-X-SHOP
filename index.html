@@ -3620,124 +3620,50 @@ html[data-jod-theme="goldish"] .admin-experience-foot{border-color:#e4d3ac!impor
 })();
 </script>
 <style id="jod-reference-five-icons-neon-finish">
-/* Five service shortcuts: match the uploaded reference's icon scale, card proportions and luminous neon treatment. */
-html[data-jod-theme="neon"] .category-shortcuts{
-  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
-  gap:14px!important;align-items:stretch!important;margin:24px 0 34px!important;
+/* Reference-only adjustment: keep all five existing category cards and layout unchanged; tune only their icon appearance. */
+html[data-jod-theme="neon"] .category-shortcuts .category-icon,
+html[data-jod-theme="neon"] .panel-wide-chip .category-icon{
+  display:inline-grid!important;place-items:center!important;
+  width:58px!important;height:58px!important;flex:0 0 58px!important;
+  font-size:44px!important;line-height:1!important;
+  filter:drop-shadow(0 0 7px #43eaffbb) drop-shadow(0 0 15px #8c70ff77)!important;
+  animation:jodRefIconFloat 3s ease-in-out infinite!important;
 }
-html[data-jod-theme="neon"] .category-shortcuts .category-chip{
-  min-height:132px!important;aspect-ratio:1.12/1!important;flex-direction:column!important;
-  justify-content:center!important;align-items:center!important;gap:10px!important;
-  padding:15px 10px!important;border:1px solid #35dff0a8!important;border-radius:18px!important;
-  color:#eaffff!important;text-align:center!important;
-  background:radial-gradient(ellipse at 50% 0%,#16445b 0%,transparent 64%),linear-gradient(145deg,#0d263b,#101329 78%)!important;
-  box-shadow:inset 0 0 18px #16c9e817,0 7px 22px #0008,0 0 14px #20dfff20!important;
-  position:relative!important;overflow:hidden!important;isolation:isolate!important;
-  animation:jodFiveChipPulse 4.2s ease-in-out infinite alternate!important;
+html[data-jod-theme="neon"] .category-shortcuts .category-chip:nth-child(2) .category-icon{
+  filter:drop-shadow(0 0 8px #ff5b9fbb) drop-shadow(0 0 15px #ff5b9f66)!important;
 }
-html[data-jod-theme="neon"] .category-shortcuts .category-chip:before{
-  content:""!important;position:absolute!important;inset:-60% -35%!important;z-index:-1!important;
-  background:linear-gradient(115deg,transparent 42%,#62f5ff20 49%,#9b7bff20 53%,transparent 61%)!important;
-  transform:translateX(-55%)!important;animation:jodFiveChipSweep 5.8s ease-in-out infinite!important;
+html[data-jod-theme="neon"] .category-shortcuts .category-chip:nth-child(3) .category-icon{
+  filter:drop-shadow(0 0 8px #ffd45fbb) drop-shadow(0 0 15px #ffd45f66)!important;
 }
-html[data-jod-theme="neon"] .category-shortcuts .category-chip:hover{
-  transform:translateY(-4px)!important;border-color:#9affff!important;color:#fff!important;
-  box-shadow:inset 0 0 22px #16dfff20,0 10px 28px #0009,0 0 24px #22dfff66!important;
+html[data-jod-theme="neon"] .category-shortcuts .category-chip:nth-child(4) .category-icon{
+  filter:drop-shadow(0 0 8px #b68cffbb) drop-shadow(0 0 15px #8e69ff66)!important;
 }
-html[data-jod-theme="neon"] .category-shortcuts .category-icon{
-  display:grid!important;place-items:center!important;width:58px!important;height:58px!important;
-  flex:0 0 58px!important;font-size:40px!important;line-height:1!important;
-  filter:drop-shadow(0 0 8px #42eaffaa) drop-shadow(0 0 17px #8b7bff55)!important;
-  animation:jodFiveIconFloat 3s ease-in-out infinite!important;
+@keyframes jodRefIconFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.045)}}
+@media(max-width:760px){
+ html[data-jod-theme="neon"] .category-shortcuts .category-icon,
+ html[data-jod-theme="neon"] .panel-wide-chip .category-icon{
+  width:52px!important;height:52px!important;flex-basis:52px!important;font-size:40px!important;
+ }
 }
-html[data-jod-theme="neon"] .category-shortcuts .category-copy{display:grid!important;gap:5px!important;min-width:0!important}
-html[data-jod-theme="neon"] .category-shortcuts .category-label{
-  color:#aaf7ff!important;font-size:clamp(11px,1.15vw,14px)!important;
-  line-height:1.25!important;letter-spacing:.8px!important;font-weight:1000!important;
-  text-shadow:0 0 9px #35eaff66!important;
-}
-html[data-jod-theme="neon"] .category-shortcuts .category-desc{
-  color:#b8cddd!important;font-size:10px!important;line-height:1.35!important;
-}
-@keyframes jodFiveChipPulse{from{border-color:#27718a;box-shadow:inset 0 0 14px #16c9e812,0 7px 22px #0008,0 0 9px #20dfff18}to{border-color:#53eaff;box-shadow:inset 0 0 20px #16c9e81f,0 7px 22px #0008,0 0 18px #20dfff35}}
-@keyframes jodFiveChipSweep{0%,25%{transform:translateX(-60%)}75%,100%{transform:translateX(60%)}}
-@keyframes jodFiveIconFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-/* Keep the fifth shortcut centred on its own row on desktop; use two balanced columns on phones. */
-@media(min-width:761px){html[data-jod-theme="neon"] .category-shortcuts .category-chip:nth-child(5){grid-column:2/span 2;aspect-ratio:auto;min-height:112px!important;flex-direction:row!important;gap:16px!important}}
-@media(max-width:760px){html[data-jod-theme="neon"] .category-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important;margin:20px 0 28px!important}html[data-jod-theme="neon"] .category-shortcuts .category-chip{min-height:116px!important;aspect-ratio:auto!important;padding:12px 8px!important}html[data-jod-theme="neon"] .category-shortcuts .category-icon{width:48px!important;height:48px!important;flex-basis:48px!important;font-size:35px!important}}
-/* The panel's selectable/binary tabs use the same neon palette as the five service cards. */
-html[data-jod-theme="neon"] .panel-tabs .panel-tab,
-html[data-jod-theme="neon"] .panel-option,
-html[data-jod-theme="neon"] .package-coming{
-  border-color:#287b98!important;color:#eaffff!important;
-  background:linear-gradient(135deg,#0b2a3c,#141632)!important;
-  box-shadow:inset 0 0 14px #20dfff10,0 0 12px #20dfff20!important;
-}
-html[data-jod-theme="neon"] .panel-tabs .panel-tab:hover,
-html[data-jod-theme="neon"] .panel-tabs .panel-tab.active,
-html[data-jod-theme="neon"] .panel-option:hover,
-html[data-jod-theme="neon"] .panel-option.active{
-  color:#06131d!important;border-color:#b5ffff!important;
-  background:linear-gradient(110deg,#35eaff,#69ffd0)!important;
-  box-shadow:0 0 15px #35eaff88,0 0 28px #258dff44!important;
-}
-/* Admin pages inherit one consistent neon-cyan system; Goldish theme rules remain untouched. */
-html[data-jod-theme="neon"] body[class*="route-admin"] .admin-box,
-html[data-jod-theme="neon"] body[class*="route-admin"] .admin-main,
-html[data-jod-theme="neon"] body[class*="route-admin"] .admin-content,
-html[data-jod-theme="neon"] body[class*="route-admin"] .admin-experience-card{
-  border-color:#28718a!important;
-  background:radial-gradient(ellipse at 5% 0%,#12384c 0%,transparent 52%),linear-gradient(145deg,#0d1d2d,#090f1b)!important;
-  box-shadow:0 8px 26px #0007,0 0 15px #20dfff18!important;
-}
+/* Neon accents for Admin only; no card sizing, spacing, or page-layout changes. */
 html[data-jod-theme="neon"] body[class*="route-admin"] .admin-sidebar{
-  background:linear-gradient(180deg,#0b1d2d,#080e19)!important;
-  border-color:#24566b!important;box-shadow:12px 0 34px #0009,0 0 18px #00dfff16!important;
-}
-html[data-jod-theme="neon"] body[class*="route-admin"] .admin-side-link{
-  border:1px solid transparent!important;border-radius:11px!important;color:#b9d5e5!important;
-  transition:background .2s,border-color .2s,color .2s,box-shadow .2s!important;
+ border-color:#24566b!important;background:linear-gradient(180deg,#0b1d2d,#080e19)!important;
 }
 html[data-jod-theme="neon"] body[class*="route-admin"] .admin-side-link:hover,
 html[data-jod-theme="neon"] body[class*="route-admin"] .admin-side-link.active{
-  color:#aaf8ff!important;border-color:#287b98!important;
-  background:linear-gradient(110deg,#0c3042,#171632)!important;
-  box-shadow:inset 0 0 14px #20dfff14,0 0 13px #20dfff20!important;
-}
-html[data-jod-theme="neon"] body[class*="route-admin"] .admin-orb-card{
-  border-color:#35dff099!important;
-  background:radial-gradient(circle at 50% 34%,#17445b,#11172d 58%,#080e19)!important;
-  box-shadow:0 0 22px #00dfff25,inset 0 0 24px #00dfff12!important;
+ color:#aaf8ff!important;border-color:#287b98!important;
+ background:linear-gradient(110deg,#0c3042,#171632)!important;
+ box-shadow:0 0 13px #20dfff20!important;
 }
 html[data-jod-theme="neon"] body[class*="route-admin"] .admin-orb-icon{
-  color:#dffcff!important;border-color:#55edff!important;
-  background:radial-gradient(circle,#16445d,#081522)!important;
-  box-shadow:0 0 18px #00dfff66,inset 0 0 18px #00dfff22!important;
+ color:#dffcff!important;border-color:#55edff!important;
+ box-shadow:0 0 18px #00dfff66!important;
 }
-html[data-jod-theme="neon"] body[class*="route-admin"] .admin-orb-card em,
 html[data-jod-theme="neon"] body[class*="route-admin"] .admin-page-top span,
 html[data-jod-theme="neon"] body[class*="route-admin"] .jod-admin-view-title{
-  color:#72efff!important;text-shadow:0 0 10px #20dfff33!important;
+ color:#72efff!important;text-shadow:0 0 10px #20dfff33!important;
 }
-html[data-jod-theme="neon"] body[class*="route-admin"] .admin-orb-card:hover{
-  border-color:#aaffff!important;box-shadow:0 0 30px #00dfff55!important;
-}
-html[data-jod-theme="neon"] body[class*="route-admin"] .admin-icon-editor,
-html[data-jod-theme="neon"] body[class*="route-admin"] .admin-icon-library{
-  border-color:#287b98!important;background:linear-gradient(145deg,#10283a,#0b1422)!important;
-}
-html[data-jod-theme="neon"] body[class*="route-admin"] .admin-icon-grid button{
-  border-color:#287b98!important;background:linear-gradient(145deg,#0d2a3b,#12152b)!important;
-  color:#eaffff!important;box-shadow:0 0 10px #20dfff16!important;
-}
-html[data-jod-theme="neon"] body[class*="route-admin"] .admin-icon-grid button:hover,
-html[data-jod-theme="neon"] body[class*="route-admin"] .admin-icon-grid button:focus-visible{
-  border-color:#aaffff!important;box-shadow:0 0 15px #35eaff66!important;
-}
-html[data-jod-theme="neon"] body[class*="route-admin"] .admin-topbar{
-  border-color:#24566b!important;background:linear-gradient(110deg,#0d2638,#11152b)!important;
-}
-@media(prefers-reduced-motion:reduce){html[data-jod-theme="neon"] .category-shortcuts .category-chip,html[data-jod-theme="neon"] .category-shortcuts .category-icon{animation:none!important}}
+@media(prefers-reduced-motion:reduce){html[data-jod-theme="neon"] .category-shortcuts .category-icon,html[data-jod-theme="neon"] .panel-wide-chip .category-icon{animation:none!important}}
 </style>
 
 </body></html>
