@@ -976,24 +976,32 @@ html[data-jod-theme="goldish"] .jod-guest-rank-prompt span{color:#735a31}
 </style></head><body><div aria-label="JOD X SHOP cinematic introduction" class="cinematic-intro" id="cinematicIntro"><div class="intro-vignette"></div><div class="intro-light intro-light-a"></div><div class="intro-light intro-light-b"></div><div class="intro-content"><div class="intro-mark">J<span>✦</span></div><div class="intro-kicker">WELCOME TO THE ELITE ARENA</div><div class="intro-title">JOD <span>X SHOP</span></div><div class="intro-line"></div><div class="intro-sub">YOUR GAME. YOUR LEGACY.</div></div><button class="intro-skip" id="skipIntro" type="button">SKIP INTRO <span>↗</span></button><div class="intro-progress"><i></i></div></div><script id="jod-intro-single-safe-controller">
 (function(){
   var intro=document.getElementById('cinematicIntro');
-  function enabled(){try{return localStorage.getItem('jodAdminIntroEnabled')==='1';}catch(e){return false;}}
-  function isAdminRoute(){return (location.hash||'')==='#admin';}
+  var PREF='jodAdminIntroPreferenceV2';
+  try{
+    if(localStorage.getItem(PREF)===null){
+      localStorage.setItem(PREF,'0');
+      localStorage.setItem('jodAdminIntroEnabled','0');
+    }
+  }catch(e){}
+  function enabled(){try{return localStorage.getItem(PREF)==='1';}catch(e){return false;}}
+  function isAdminHome(){return (location.hash||'')===''||(location.hash||'')==='#admin';}
   function closeIntro(){
     document.documentElement.classList.remove('jod-admin-intro-on');
-    if(intro){intro.classList.add('hide');intro.style.setProperty('pointer-events','none','important');intro.style.setProperty('opacity','0','important');intro.style.setProperty('visibility','hidden','important');}
+    if(intro){intro.classList.add('hide');intro.style.setProperty('display','none','important');intro.style.setProperty('pointer-events','none','important');intro.style.setProperty('opacity','0','important');intro.style.setProperty('visibility','hidden','important');}
   }
   function showIntro(){
-    if(!intro)return;
+    if(!intro||!isAdminHome()||!enabled()){closeIntro();return;}
     document.documentElement.classList.add('jod-admin-intro-on');
     intro.classList.remove('hide');
+    intro.style.setProperty('display','grid','important');
     intro.style.removeProperty('pointer-events');intro.style.removeProperty('opacity');intro.style.removeProperty('visibility');
   }
-  function sync(){if(isAdminRoute()&&enabled())showIntro();else closeIntro();}
+  function sync(){if(isAdminHome()&&enabled())showIntro();else closeIntro();}
   sync();
   var skip=document.getElementById('skipIntro');if(skip)skip.addEventListener('click',closeIntro);
   window.addEventListener('keydown',function(e){if(e.key==='Escape')closeIntro();});
   window.addEventListener('hashchange',sync);
-  window.jodAdminIntroPreview=function(on){if(on)showIntro();else closeIntro();};
+  window.jodAdminIntroPreview=function(){sync();};
 })();
 </script>
 <header><div class="nav neon-header">
@@ -3697,13 +3705,13 @@ html[data-jod-theme="goldish"] .admin-experience-foot{border-color:#e4d3ac!impor
  function init(){
   var toggle=document.getElementById('jodAdminIntroToggle'),status=document.getElementById('jodAdminIntroStatus');
   if(!toggle)return;
-  var enabled=false;try{enabled=localStorage.getItem('jodAdminIntroEnabled')==='1';}catch(e){}
+  var enabled=false;try{enabled=localStorage.getItem('jodAdminIntroPreferenceV2')==='1';}catch(e){}
   toggle.checked=enabled;
-  function paint(){if(status)status.textContent=toggle.checked?'Intro animation is on. It will play when Admin Panel opens.':'Intro animation is off. Admin opens directly.';}
+  function paint(){if(status)status.textContent=toggle.checked?'Intro animation is on. It will play the next time Admin Panel opens.':'Intro animation is off. Admin opens directly.';}
   toggle.addEventListener('change',function(){
-   try{localStorage.setItem('jodAdminIntroEnabled',toggle.checked?'1':'0');}catch(e){}
+   try{localStorage.setItem('jodAdminIntroPreferenceV2',toggle.checked?'1':'0');localStorage.setItem('jodAdminIntroEnabled',toggle.checked?'1':'0');}catch(e){}
    paint();
-   if(window.jodAdminIntroPreview)window.jodAdminIntroPreview(toggle.checked);
+   if(window.jodAdminIntroPreview)window.jodAdminIntroPreview();
   });
   paint();
   document.querySelectorAll('[data-admin-intro-link]').forEach(function(a){a.addEventListener('click',function(){setTimeout(function(){document.getElementById('adminExperienceSettings')?.scrollIntoView({behavior:'smooth',block:'center'});},80);});});
