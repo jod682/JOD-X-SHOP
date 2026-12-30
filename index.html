@@ -977,7 +977,7 @@ html[data-jod-theme="goldish"] .jod-guest-rank-prompt span{color:#735a31}
 (function(){
   var intro=document.getElementById('cinematicIntro');
   function enabled(){try{return localStorage.getItem('jodAdminIntroEnabled')==='1';}catch(e){return false;}}
-  function isAdminRoute(){return /^#admin(?:-|$)/.test(location.hash||'');}
+  function isAdminRoute(){return (location.hash||'')==='#admin';}
   function closeIntro(){
     document.documentElement.classList.remove('jod-admin-intro-on');
     if(intro){intro.classList.add('hide');intro.style.setProperty('pointer-events','none','important');intro.style.setProperty('opacity','0','important');intro.style.setProperty('visibility','hidden','important');}
@@ -990,6 +990,7 @@ html[data-jod-theme="goldish"] .jod-guest-rank-prompt span{color:#735a31}
   }
   function sync(){if(isAdminRoute()&&enabled())showIntro();else closeIntro();}
   sync();
+  var skip=document.getElementById('skipIntro');if(skip)skip.addEventListener('click',closeIntro);
   window.addEventListener('keydown',function(e){if(e.key==='Escape')closeIntro();});
   window.addEventListener('hashchange',sync);
   window.jodAdminIntroPreview=function(on){if(on)showIntro();else closeIntro();};
