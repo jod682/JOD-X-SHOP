@@ -84,6 +84,39 @@ export default {
       });
     }
 
+    // Server-side Free Fire UID lookup. The provider token stays in a Cloudflare secret.
+    if (url.pathname === "/api/ff/uid") {
+      if (request.method !== "GET") {
+        return Response.json({ error: "method_not_allowed" }, { status: 405, headers: cors });
+      }
+      const uid = (url.searchParams.get("uid") || "").trim();
+      const region = (url.searchParams.get("region") || "BD").trim().toUpperCase();
+      if (!/^[0-9]{6,13}$/.test(uid) || region !== "BD") {
+        return Response.json({ status: "failed", message: "৬–১৩ সংখ্যার Bangladesh UID দিন।" }, { status: 400, headers: cors });
+      }
+      if (!env.UPBOT_API_TOKEN) {
+        return Response.json({ status: "failed", error: "uid_lookup_not_configured", message: "UID lookup service is not configured yet." }, { status: 503, headers: cors });
+      }
+      try {
+        const lookupUrl = new URL("https://api.upbot.top/getinfo");
+        lookupUrl.search = new URLSearchParams({ uid, region });
+        const lookup = await fetch(lookupUrl, {
+          method: "GET",
+          headers: { Authorization: "Bearer " + env.UPBOT_API_TOKEN, Accept: "application/json" },
+          signal: AbortSignal.timeout(12000)
+        });
+        const payload = await lookup.json().catch(() => ({}));
+        if (!lookup.ok || payload.status !== "success") {
+          return Response.json({ status: "failed", message: payload.message || "এই UID যাচাই করা যায়নি।" }, { status: lookup.status === 401 || lookup.status === 403 ? 502 : 404, headers: cors });
+        }
+        const nickname = String(payload.nickname || payload.player_name || payload.name || "").trim();
+        if (!nickname) return Response.json({ status: "failed", message: "Provider থেকে Player Name পাওয়া যায়নি।" }, { status: 502, headers: cors });
+        return Response.json({ status: "success", uid, region, nickname }, { headers: { ...Object.fromEntries(cors), "Cache-Control": "no-store" } });
+      } catch {
+        return Response.json({ status: "failed", message: "UID lookup service সাময়িকভাবে পাওয়া যাচ্ছে না।" }, { status: 502, headers: cors });
+      }
+    }
+
     // Authenticated PostgREST-compatible Neon Data API.
     if (url.pathname === "/api/db" || url.pathname.startsWith("/api/db/")) {
       const suffix = url.pathname.slice("/api/db".length) || "/";
