@@ -1023,7 +1023,7 @@ html[data-jod-theme="goldish"] .jod-guest-rank-prompt span{color:#735a31}
 <div class="jod-order-live-section">
  <div class="jod-order-section-heading"><h3>Live Orders</h3><span class="jod-orders-live"><i></i> LIVE</span></div>
  <p class="jod-order-help">যেসব অর্ডার এখনো প্রসেস হচ্ছে, সেগুলোর সর্বশেষ অবস্থা এখানে দেখা যাবে।</p>
- <div id="jodLiveOrdersList" class="order-history-list" aria-live="polite"><div class="jod-orders-empty"><strong>No active orders</strong><span>এখন কোনো চলমান অর্ডার নেই।</span></div></div>
+ <div id="jodLiveOrdersList" class="order-history-list" aria-live="polite"><div class="jod-orders-empty"><strong>No active orders</strong><span>এখন কোনো চলমান অর্ডার নেই।</span></div><div class="jod-demo-feed" aria-label="Clearly labelled sample live order cards"><div class="jod-demo-feed-label">DEMO PREVIEW · SAMPLE MEMBERS (NOT REAL ORDERS)</div><article class="jod-live-order-card jod-demo-order"><div class="jod-live-order-top"><b>Demo Member • Diamond Top Up</b><span class="jod-order-status">SAMPLE</span></div><p>Weekly Diamond Package • ৳450.00</p><small>Sample UID: 123456789</small><small>Example status: Processing</small></article><article class="jod-live-order-card jod-demo-order"><div class="jod-live-order-top"><b>Demo Member • Likes Subscription</b><span class="jod-order-status">SAMPLE</span></div><p>Daily Likes Plan • ৳299.00</p><small>Sample UID: 987654321</small><small>Example status: Active subscription</small></article><article class="jod-live-order-card jod-demo-order"><div class="jod-live-order-top"><b>Demo Member • Guild Service</b><span class="jod-order-status">SAMPLE</span></div><p>Guild Service • ৳150.00</p><small>Example status: Pending</small></article></div></div>
 </div>
 <div class="jod-order-section-heading"><h3>Daily Likes Delivery</h3></div>
 <div id="jodDailyLikesTracker" class="jod-daily-likes-tracker"><span>❤️</span><div><strong>Likes subscription updates</strong><p>লাইক সাবস্ক্রিপশনের দৈনিক ডেলিভারি, মোট লাইক ও বাকি লাইক দেখাতে supplier delivery log/API সংযোগ প্রয়োজন। সংযোগ হলে শুধু Likes অর্ডারের জন্য এখানে দৈনিক আপডেট দেখা যাবে।</p></div></div>
@@ -4124,5 +4124,41 @@ html[data-jod-theme="goldish"] #order-vault .jod-order-live-section{border-color
 html[data-jod-theme="neon"] #order-vault .panel-inner{background:linear-gradient(145deg,#101a2b,#0b111d)!important;border-color:#2b3b54!important;color:#edfaff!important}
 html[data-jod-theme="neon"] #order-vault .jod-order-vault-heading h2,
 html[data-jod-theme="neon"] #order-vault .jod-order-section-heading h3{color:#eafaff!important}
+</style>
+
+<style id="jod-global-theme-footer-and-demo-review">
+/* Demo cards are explicitly labelled and never represented as customer orders. */
+#order-vault .jod-demo-feed{margin-top:14px}
+#order-vault .jod-demo-feed-label{font-size:10px;font-weight:950;letter-spacing:1px;margin:8px 0 10px;padding:9px 11px;border-radius:9px}
+#order-vault .jod-demo-order{opacity:.92}
+html[data-jod-theme="neon"] #order-vault .jod-demo-feed-label{background:#0c2634;border:1px solid #2bcfe0;color:#8ff8ff}
+html[data-jod-theme="goldish"] #order-vault .jod-demo-feed-label{background:#fff3d4;border:1px solid #d5b66f;color:#76551b}
+/* Goldish palette coverage for previously missed nested cards, admin notices, purchase prompts and wallet popups. */
+html[data-jod-theme="goldish"] body :where(.admin-box,.admin-notice,.admin-row,.admin-home-card,.admin-stat-card,.admin-metric,.admin-widget,.admin-section,.admin-content,.admin-main,.admin-sidebar,.admin-side-link,.admin-brand,.admin-table-wrap,.admin-table,.admin-toolbar,.admin-filter,.admin-search,.admin-modal,.admin-dialog,.admin-popup,.admin-toast,.admin-form-card,.admin-user-card,.admin-order-card,.admin-product-card,.admin-panel-card,.admin-action-card,.buy-gate,.buy-gate-card,.buy-gate-modal,.buy-free-card,.buy-confirm-card,.purchase-gate,.purchase-modal,.panel-buy-card,.panel-buy-box,.wallet-popup,.wallet-modal,.wallet-toast,.wallet-add-box,.wallet-history,.addmoney-hero,.addmoney-form-card,.merchant-number,.payment-choices,.payment-choice,.amount-presets,.checkout-overlay,.checkout-panel,.checkout-summary,.checkout-card,.checkout-wallet-balance,.jod-payment-security,.jod-payment-method,.jod-payment-option,.jod-payment-box,.jod-payment-card,.jod-modal-panel,.modal-content,.popup-card,.setting-row,.special-feature-strip){background:linear-gradient(145deg,#fffefa 0%,#f1e3c2 100%)!important;color:#493719!important;border-color:#d8bd7b!important;box-shadow:0 6px 20px #98712a17!important}
+html[data-jod-theme="goldish"] body :where(.admin-box h1,.admin-box h2,.admin-box h3,.admin-notice strong,.admin-home-card h3,.admin-stat-card b,.admin-section h3,.admin-popup h3,.buy-gate h2,.buy-gate-card h3,.buy-free-card h3,.purchase-gate h3,.wallet-popup h3,.wallet-modal h3,.addmoney-hero h2,.addmoney-form-card h2,.checkout-panel h2,.checkout-card h3){color:#624719!important;text-shadow:none!important}
+html[data-jod-theme="goldish"] body :where(.admin-help,.admin-notice,.admin-row label,.admin-row small,.buy-gate p,.buy-free-card p,.wallet-popup p,.wallet-modal p,.addmoney-hero p,.addmoney-note,.checkout-hint,.jod-payment-security){color:#806a43!important}
+html[data-jod-theme="goldish"] body :where(.admin-side-link){background:linear-gradient(145deg,#fffdf6,#eee0bd)!important;color:#684d1c!important;border-color:#d6bd82!important;box-shadow:none!important}
+html[data-jod-theme="goldish"] body :where(.admin-side-link.active,.admin-side-link:hover){background:linear-gradient(110deg,#d7b45f,#fff0c8,#d5b15d)!important;color:#4b3511!important;border-color:#b78d39!important;box-shadow:0 4px 13px #b8872e25!important}
+html[data-jod-theme="goldish"] body :where(.admin-brand,.admin-brand b,.admin-brand small){color:#624719!important}
+html[data-jod-theme="goldish"] body :where(.admin-notice){border:1px solid #d6b96f!important}
+html[data-jod-theme="goldish"] body :where(.buy-gate button,.buy-gate .btn,.buy-free-card button,.purchase-gate button,.wallet-popup button,.wallet-modal button,.checkout-panel .btn,.addmoney-form-card .btn){background:linear-gradient(110deg,#d7b45f,#f8e9bd 55%,#c69a3d)!important;color:#49330e!important;border-color:#c49a45!important;box-shadow:0 4px 14px #a77b2922!important}
+html[data-jod-theme="goldish"] body :where(.merchant-number,.payment-choice,.amount-presets button){background:linear-gradient(145deg,#fffdf7,#f0e3c5)!important;color:#624719!important;border-color:#d5b66f!important}
+html[data-jod-theme="goldish"] body :where(.payment-choice.active,.amount-presets button.active){background:linear-gradient(110deg,#d7b45f,#fff0c8)!important;color:#49330e!important;border-color:#b78d39!important}
+html[data-jod-theme="goldish"] body :where(.admin-box,.admin-panel,.admin-card,.admin-wrap,.admin-shell){color:#493719!important}
+html[data-jod-theme="goldish"] body :where(.admin-box input,.admin-box select,.admin-box textarea,.addmoney-form-card input,.checkout-panel input,.checkout-panel select){background:#fffdf7!important;color:#493719!important;border-color:#d6bd82!important}
+html[data-jod-theme="neon"] body :where(.admin-box,.admin-notice,.buy-gate,.buy-gate-card,.buy-free-card,.purchase-gate,.wallet-popup,.wallet-modal,.addmoney-hero,.addmoney-form-card,.checkout-panel,.checkout-card){background:linear-gradient(145deg,#101d2a,#111329 58%,#17132a)!important;color:#f3f7ff!important;border-color:#26d9cf88!important}
+html[data-jod-theme="neon"] body :where(.admin-box h1,.admin-box h2,.admin-box h3,.buy-gate h2,.buy-free-card h3,.wallet-popup h3,.wallet-modal h3,.addmoney-hero h2,.checkout-panel h2){color:#f5fbff!important;text-shadow:0 0 10px #23e6d944!important}
+/* Footer is the real bottom of each page; remove the blank white scroll tail. */
+html,body{min-height:100%;background-color:var(--page-bg,#080d18)}
+body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+body>main{flex:1 0 auto;min-height:0}
+body>footer{flex:0 0 auto;margin-top:auto;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))!important}
+body>footer:empty{display:none!important}
+body[class*="route-admin"]{min-height:100vh;min-height:100svh}
+body[class*="route-admin"] .admin-wrap{flex:1 0 auto}
+html[data-jod-theme="goldish"],html[data-jod-theme="goldish"] body{background-color:#f7f1e4!important}
+html[data-jod-theme="goldish"] body>footer{background:#f7f1e4!important;color:#806a43!important;border-color:#ddc58f!important}
+html[data-jod-theme="neon"],html[data-jod-theme="neon"] body{background-color:#080d18!important}
+html[data-jod-theme="neon"] body>footer{background:#080d18!important;color:#8299ae!important;border-color:#17364a!important}
 </style>
 </body></html>
