@@ -1881,6 +1881,9 @@ html[data-jod-theme="goldish"] #jodNeonAdminGate:after{
     client.from('wallet_accounts').select('user_id,balance').limit(1000),
     client.from('audit_log').select('id,actor_user_id,action,setting_key,created_at').order('created_at',{ascending:false}).limit(100)
    ]);for(const q of [orders,tx,support,users,wallets,audit])if(q.error)throw q.error;
+   const currentOrderIds=new Set((orders.data||[]).map(o=>String(o.id)));
+   const newlyCreatedOrders=window.jodAdminKnownOrderIds instanceof Set?(orders.data||[]).filter(o=>!window.jodAdminKnownOrderIds.has(String(o.id))):[];
+   window.jodAdminKnownOrderIds=currentOrderIds;
    const todayStart=new Date();todayStart.setHours(0,0,0,0);const yesterdayStart=new Date(todayStart);yesterdayStart.setDate(yesterdayStart.getDate()-1);
    const [allOrdersCount,todayOrdersCount,yesterdayOrdersCount,allCustomersCount,pendingDepositsCount]=await Promise.all([
     client.from('orders').select('id',{count:'exact',head:true}),
@@ -1913,6 +1916,7 @@ html[data-jod-theme="goldish"] #jodNeonAdminGate:after{
     if(pageHeading)pageHeading.textContent=({admin:'Overview','admin-main':'Store operations','admin-panels':'Panel catalogue','admin-products':'Store catalogue','admin-diamonds':'Diamond packages','admin-likes':'Like packages','admin-guild':'Guild services','admin-icons':'Icons','admin-soon':'Reports & audit'})[routeKey]||'Admin Console';
    const auditHost=document.getElementById('jodAdminAuditData');if(auditHost){auditHost.textContent='';if(!audit.data?.length){auditHost.textContent='এখনো কোনো audit activity নেই।';}else audit.data.forEach(entry=>{const line=document.createElement('div');line.style.cssText='padding:10px;border-bottom:1px solid #77889944';const title=document.createElement('b');title.textContent=entry.action||'Admin activity';const meta=document.createElement('small');meta.style.cssText='display:block;color:#aab3c5;word-break:break-word';meta.textContent=(entry.setting_key||'General')+' • '+new Date(entry.created_at).toLocaleString()+' • '+(entry.actor_user_id||'System');line.append(title,meta);auditHost.append(line);});}
    host.textContent='';
+   if(newlyCreatedOrders.length){const notice=document.createElement('div');notice.className='card';notice.style.cssText='padding:14px;margin:8px 0;border:1px solid #4ce8a5;background:linear-gradient(120deg,#0c2c2a,#102438);color:#dffff2';notice.textContent='🔔 নতুন '+newlyCreatedOrders.length+'টি অর্ডার এসেছে। Orders সেকশনে দেখুন।';host.append(notice);}
    const adminOnline=document.createElement('div');adminOnline.className='jod-admin-online-badge';adminOnline.innerHTML='<i></i> ADMIN ONLINE';host.append(adminOnline);
    let presenceByUser=new Map();try{const pr=await client.from('user_presence').select('user_id,last_seen_at').limit(1000);if(pr.error)throw pr.error;(pr.data||[]).forEach(x=>{if(Date.now()-new Date(x.last_seen_at).getTime()<90000)presenceByUser.set(x.user_id,true);});}catch(presenceError){console.warn('Admin presence list unavailable:',presenceError);}
    const heading=t=>{const h=document.createElement('h3');h.textContent=t;host.append(h);};
