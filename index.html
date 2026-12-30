@@ -3717,4 +3717,100 @@ html[data-jod-theme="goldish"] .admin-side-link.active,html[data-jod-theme="gold
 @media(prefers-reduced-motion:reduce){.category-icon,.intro-content,.intro-mark{animation:none!important}}
 </style>
 
+
+<style id="jod-original-cinematic-intro-restore">
+/* Restore the original full-screen cinematic intro from the user's reference HTML. */
+#cinematicIntro{
+ position:fixed!important;inset:0!important;z-index:99999!important;
+ display:grid!important;place-items:center!important;overflow:hidden!important;
+ isolation:isolate!important;padding:0!important;
+ border:0!important;border-radius:0!important;
+ animation:none!important;
+}
+#cinematicIntro:after{content:none!important;display:none!important}
+#cinematicIntro:not(.hide){pointer-events:auto!important}
+#cinematicIntro.hide{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+#cinematicIntro .intro-vignette{
+ position:absolute!important;inset:0!important;
+ background:radial-gradient(ellipse at center,#07334b 0,#10182a 34%,#050810 75%)!important;
+ animation:introVignette 4.2s ease both!important;
+}
+#cinematicIntro .intro-light{
+ position:absolute!important;width:65vw!important;height:65vw!important;
+ border-radius:50%!important;filter:blur(75px)!important;opacity:.25!important;
+ mix-blend-mode:screen!important;
+}
+#cinematicIntro .intro-light-a{background:#22dfff!important;left:-35%!important;top:-35%!important;animation:introLightA 5s ease-in-out infinite alternate!important}
+#cinematicIntro .intro-light-b{background:#8b7cff!important;right:-42%!important;bottom:-48%!important;animation:introLightB 5.5s ease-in-out infinite alternate!important}
+#cinematicIntro .intro-content{
+ position:relative!important;width:auto!important;min-width:0!important;max-width:none!important;
+ margin:0!important;padding:24px!important;text-align:center!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ backdrop-filter:none!important;box-shadow:none!important;
+ animation:introReveal 3.8s cubic-bezier(.2,.8,.2,1) both!important;
+}
+#cinematicIntro .intro-mark{
+ width:76px!important;height:76px!important;margin:0 auto 24px!important;
+ border:1px solid #39eaff!important;border-radius:50%!important;
+ display:grid!important;place-items:center!important;position:relative!important;
+ font:900 34px Georgia,serif!important;color:#eaffff!important;
+ background:transparent!important;box-shadow:0 0 35px #20dfff44,inset 0 0 24px #20dfff22!important;
+}
+#cinematicIntro .intro-mark span{
+ position:static!important;left:auto!important;top:auto!important;transform:none!important;
+ display:inline!important;font-size:14px!important;color:#bafaff!important;
+}
+#cinematicIntro .intro-kicker{font-size:10px!important;letter-spacing:5px!important;color:#6eeaff!important;font-weight:800!important;margin:0!important}
+#cinematicIntro .intro-title{
+ display:block!important;white-space:nowrap!important;
+ font-size:clamp(42px,10vw,92px)!important;font-weight:1000!important;
+ letter-spacing:clamp(3px,1vw,10px)!important;color:#f2fbff!important;
+ margin:17px 0 12px!important;text-shadow:0 5px 35px #000,0 0 25px #24dfff55!important;
+}
+#cinematicIntro .intro-title span{
+ background:linear-gradient(100deg,#efffff,#34dcff,#a5a0ff)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;
+ color:transparent!important;-webkit-text-fill-color:transparent!important;
+}
+#cinematicIntro .intro-line{
+ height:1px!important;width:min(260px,65vw)!important;margin:20px auto!important;
+ background:linear-gradient(90deg,transparent,#4ceaff,transparent)!important;
+ transform-origin:center!important;animation:introLine 2.5s 1s both!important;
+}
+#cinematicIntro .intro-sub{font-size:11px!important;letter-spacing:4px!important;color:#a8eaff!important}
+#cinematicIntro .intro-skip{
+ position:absolute!important;right:24px!important;bottom:28px!important;
+ border:1px solid #2e9db8!important;background:#071321!important;color:#c9faff!important;
+ padding:10px 15px!important;border-radius:999px!important;font-size:10px!important;
+ letter-spacing:1.5px!important;font-weight:900!important;cursor:pointer!important;
+}
+#cinematicIntro .intro-progress{position:absolute!important;bottom:0!important;left:0!important;width:100%!important;height:2px!important;background:#102638!important}
+#cinematicIntro .intro-progress i{
+ display:block!important;height:100%!important;width:0!important;
+ background:linear-gradient(90deg,#087da8,#47eaff,#b0a0ff)!important;
+ animation:introProgress 4.6s linear forwards!important;
+}
+/* Goldish keeps its gold palette but uses the same original full-screen composition. */
+html[data-jod-theme="goldish"] #cinematicIntro .intro-vignette{background:radial-gradient(ellipse at center,#fff9e9 0,#f3e2b5 52%,#e8d39c 100%)!important}
+html[data-jod-theme="goldish"] #cinematicIntro .intro-light-a{background:#e8bd58!important;opacity:.23!important}
+html[data-jod-theme="goldish"] #cinematicIntro .intro-light-b{background:#fff4d4!important;opacity:.32!important}
+html[data-jod-theme="goldish"] #cinematicIntro .intro-mark{background:radial-gradient(circle,#fffdf5,#f2dfad)!important;border-color:#c49b45!important;color:#795719!important}
+html[data-jod-theme="goldish"] #cinematicIntro .intro-mark span{color:#8c6825!important}
+html[data-jod-theme="goldish"] #cinematicIntro .intro-kicker,html[data-jod-theme="goldish"] #cinematicIntro .intro-sub{color:#80632b!important}
+html[data-jod-theme="goldish"] #cinematicIntro .intro-title{color:#493516!important;text-shadow:none!important}
+html[data-jod-theme="goldish"] #cinematicIntro .intro-title span{background:linear-gradient(100deg,#8c6115,#d8b45b,#fff0b8,#a9781e)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
+@media(max-width:600px){
+ #cinematicIntro .intro-kicker{letter-spacing:3px!important;font-size:9px!important}
+ #cinematicIntro .intro-sub{letter-spacing:2.5px!important}
+ #cinematicIntro .intro-skip{right:15px!important;bottom:20px!important}
+}
+@media(max-width:480px){
+ #cinematicIntro .intro-content{padding:18px 12px!important}
+ #cinematicIntro .intro-title{font-size:clamp(38px,10vw,62px)!important;letter-spacing:3px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #cinematicIntro,#cinematicIntro *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+
 </body></html>
