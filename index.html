@@ -871,8 +871,7 @@ function init(){
  document.addEventListener('click',e=>{if(!document.body.classList.contains('jod-admin-menu-open'))return;if(e.target.closest('.admin-sidebar')||e.target.closest('#jodAdminMenuToggle'))return;close();});
  window.addEventListener('hashchange',close);
  document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
- document.querySelectorAll('.admin-sidebar a').forEach(a=>a.addEventListener('click',()=>{if(a.hasAttribute('data-admin-view')){ePrevent(a);window.jodAdminShowView?.(a.dataset.adminView);}close();}));
- function ePrevent(e){e.preventDefault();}
+ document.querySelectorAll('.admin-sidebar a').forEach(a=>a.addEventListener('click',e=>{if(a.hasAttribute('data-admin-view')){e.preventDefault();window.jodAdminCurrentView=a.dataset.adminView;if(location.hash!=='#admin-main')location.hash='admin-main';window.jodAdminShowView?.(a.dataset.adminView);}close();}));
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();</script>
@@ -1877,7 +1876,7 @@ html[data-jod-theme="goldish"] #jodNeonAdminGate:after{
    });
    const extrasHost=document.getElementById('jodNeonAdminExtras');
    if(extrasHost){
-    const extraMap={'User Ban / Unban':'customers','Reseller Accounts':'resellers','Coupon Management':'coupons','Panel Stock':'stock'};
+    const extraMap={'User Ban / Unban':'customers','Support UID & Chat ID':'support-uid','Reseller Accounts':'resellers','Coupon Management':'coupons','Panel Stock':'stock'};
     [...extrasHost.children].forEach(card=>{
      const heading=card.querySelector('h3');const key=extraMap[heading?.textContent?.trim()];
      if(key){const page=document.querySelector('.jod-admin-view-page[data-admin-view-page="'+key+'"]')||(()=>{const p=document.createElement('section');p.className='jod-admin-view-page';p.dataset.adminViewPage=key;const t=document.createElement('h2');t.className='jod-admin-view-title';t.textContent=heading.textContent;p.append(t);host.append(p);return p;})();page.append(card);}
