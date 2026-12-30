@@ -911,7 +911,7 @@ body.jod-neon-admin-route .admin-workspace :where(table){width:100%;max-width:10
   let meta=document.querySelector('meta[name="robots"]');
   if(onAdmin){
    if(!meta){meta=document.createElement('meta');meta.name='robots';document.head.appendChild(meta);}
-   meta.content='noindex, nofollow, noarchive';
+   meta.content='noindex, nofollow, noarchive';meta.dataset.jodAdminOwned='1';
   }else if(meta&&meta.dataset.jodAdminOwned==='1'){meta.remove();}
  }
  document.addEventListener('DOMContentLoaded',syncAdminRobots);
