@@ -33,7 +33,7 @@ BEGIN
     RAISE EXCEPTION 'invalid_order';
   END IF;
   IF p_player_uid IS NULL OR p_player_uid !~ '^[0-9]{6,13}$' THEN RAISE EXCEPTION 'invalid_player_uid'; END IF;
-  IF p_payment_method NOT IN ('Wallet','bKash','Nagad') THEN RAISE EXCEPTION 'invalid_payment_method'; END IF;
+  IF p_payment_method IS NULL OR p_payment_method NOT IN ('Wallet','bKash','Nagad') THEN RAISE EXCEPTION 'invalid_payment_method'; END IF;
   IF p_payment_method IN ('bKash','Nagad') THEN
     IF p_customer_note IS NULL OR p_customer_note !~* '^Payment method: (bKash|Nagad); Sender number: 01[3-9][0-9]{8}; Transaction ID: [A-Z0-9]{8,16}$' THEN
       RAISE EXCEPTION 'invalid_payment_details';
