@@ -919,70 +919,69 @@ body.jod-neon-admin-route .admin-workspace :where(table){width:100%;max-width:10
  syncAdminRobots();
 })();
 </script>
-<style id="jod-clean-theme-switch-and-intro-replay">
-.nav.neon-header>.jod-theme-switch{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;gap:13px;font-size:12px;letter-spacing:1.5px}
-.jod-theme-switch button{padding:8px 2px;color:#93a7ba;font-size:inherit;letter-spacing:inherit;transition:color .2s,text-shadow .2s}
-.jod-theme-switch button.active{color:#63edff;text-shadow:0 0 10px #35eaff66}
-.jod-theme-switch span{color:#6b8298;font-size:13px}
-.jod-intro-replay{position:absolute;left:50%;top:calc(50% + 23px);transform:translateX(-50%);border:0;background:transparent;padding:2px 4px;color:#a7bacd;font:800 8px/1.2 system-ui;letter-spacing:1.25px;cursor:pointer;white-space:nowrap}
-.jod-intro-replay:hover{color:var(--cyan);text-shadow:0 0 9px currentColor}
-html[data-jod-theme="goldish"] .jod-theme-switch button{color:#9b7b43}
-html[data-jod-theme="goldish"] .jod-theme-switch button.active{color:#b88628;text-shadow:0 0 8px #e4c36d99}
-html[data-jod-theme="goldish"] .jod-theme-switch span{color:#c5a65f}
-html[data-jod-theme="goldish"] .jod-intro-replay{color:#9b742c}
-html[data-jod-theme="goldish"] .jod-intro-replay:hover{color:#c08d2e}
-@media(max-width:760px){
- .nav.neon-header>.jod-theme-switch{left:50%;top:50%;gap:8px;font-size:10px}
- .jod-intro-replay{top:calc(50% + 21px);font-size:7px}
- .nav.neon-header .header-actions{gap:5px}
+<style id="jod-theme-header-rank-checkout-fixes">
+/* Theme switch is the only centered header control; the redundant header login is intentionally removed. */
+.nav.neon-header{position:relative;min-height:66px}
+.nav.neon-header>.jod-theme-switch{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,20px);padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;z-index:4}
+#jodHeaderLogin{display:none!important}
+.jod-theme-switch button{border:0!important;background:transparent!important;padding:9px 3px!important;font:900 clamp(10px,1.2vw,13px)/1 system-ui!important;letter-spacing:1.7px!important;cursor:pointer;transition:color .2s,text-shadow .2s,transform .2s}
+.jod-theme-switch button[data-theme-choice="neon"]{color:#6d8a9d!important;text-shadow:none!important}
+.jod-theme-switch button[data-theme-choice="neon"].active{color:#59eaff!important;text-shadow:0 0 7px #21dfff,0 0 17px #21dfff99!important}
+.jod-theme-switch button[data-theme-choice="goldish"]{color:#9d7a39!important;text-shadow:none!important}
+.jod-theme-switch button[data-theme-choice="goldish"].active{color:#d5a83f!important;text-shadow:0 0 7px #d8b04c,0 0 17px #e7c56d99!important}
+.jod-theme-switch span{color:#8292a0!important;font-size:16px!important;font-weight:400}
+html[data-jod-theme="goldish"] .jod-theme-switch span{color:#c39c4d!important}
+@media(max-width:600px){
+ .nav.neon-header{min-height:76px;padding-top:36px!important;align-items:center}
+ .nav.neon-header>.jod-theme-switch{top:8px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;gap:13px}
+ .nav.neon-header .header-actions{margin:0!important;gap:6px}
+ .nav.neon-header .header-wallet{margin-left:0!important}
 }
-@media(max-width:520px){
- .nav.neon-header>.jod-theme-switch{top:8px;left:auto;right:10px;transform:none}
- .jod-intro-replay{top:30px;left:auto;right:10px;transform:none}
- .nav.neon-header .header-actions{margin-top:24px}
-}
+@media(max-width:390px){.nav.neon-header>.jod-theme-switch{top:7px!important}.nav.neon-header{padding-left:10px!important;padding-right:10px!important}.jod-theme-switch button{font-size:10px!important}}
+/* Guest rank card remains visible and clearly explains why login is needed. */
+body:not(.jod-customer-authenticated).route-leaderboard #leaderboardMyRank,
+body:not(.jod-customer-authenticated).route-rank-system #rankSystemMyRank{display:flex!important;bottom:calc(92px + env(safe-area-inset-bottom))!important;z-index:45!important}
+body.jod-customer-authenticated.route-leaderboard #leaderboardMyRank{display:flex!important}
+body.jod-customer-authenticated.route-rank-system #rankSystemMyRank{display:flex!important}
+.jod-guest-rank-prompt{display:none;flex:1;min-width:0;flex-direction:column;gap:4px}
+body:not(.jod-customer-authenticated) .jod-guest-rank-prompt{display:flex}
+body:not(.jod-customer-authenticated) .leaderboard-my-rank-float .float-rank-medal{background:#122638;color:#71eaff}
+body:not(.jod-customer-authenticated) .leaderboard-my-rank-float .float-rank-copy{display:none}
+.jod-guest-rank-prompt strong{font-size:12px;letter-spacing:.7px;color:#75eaff}
+.jod-guest-rank-prompt span{font-size:10px;color:#b4c7d8}
+html[data-jod-theme="goldish"] .jod-guest-rank-prompt strong{color:#a87920}
+html[data-jod-theme="goldish"] .jod-guest-rank-prompt span{color:#735a31}
+/* Compact inline checkout: no full-screen modal, no nested scroll area, and it scrolls into view after Buy Now. */
+.checkout-overlay{position:relative!important;inset:auto!important;z-index:2!important;display:none;align-items:stretch!important;justify-content:center!important;padding:12px 14px 22px!important;background:transparent!important;backdrop-filter:none!important;overflow:visible!important}
+.checkout-overlay.open{display:flex!important}
+.checkout-panel{width:min(100%,650px)!important;max-height:none!important;overflow:visible!important;padding:16px!important;border-radius:16px!important;box-shadow:0 10px 35px #0004!important}
+.checkout-panel h2{font-size:clamp(18px,3vw,23px)!important;margin:3px 34px 5px 0!important}
+.checkout-panel>p{font-size:11px!important;margin:5px 0 8px!important}
+.checkout-summary{margin:8px 0!important;padding:10px 12px!important}
+.checkout-summary strong{font-size:13px!important}
+.checkout-wallet-balance{margin:8px 0!important;padding:9px 12px!important}
+.checkout-fields{grid-template-columns:1fr!important;gap:4px!important}
+.checkout-fields label{margin:5px 0 4px!important;font-size:11px!important}
+.checkout-fields input{padding:10px!important;font-size:13px!important}
+.checkout-hint{margin:7px 0!important;font-size:10px!important}
+.checkout-submit{margin-top:8px!important;padding:11px 15px!important}
+#jodCheckout .checkout-wallet-balance a{display:none!important}
+@media(max-width:520px){.checkout-overlay{padding:8px 10px 18px!important}.checkout-panel{padding:13px!important}.checkout-summary{margin:7px 0!important}}
 </style></head><body><div aria-label="JOD X SHOP cinematic introduction" class="cinematic-intro" id="cinematicIntro"><div class="intro-vignette"></div><div class="intro-light intro-light-a"></div><div class="intro-light intro-light-b"></div><div class="intro-content"><div class="intro-mark">J<span>✦</span></div><div class="intro-kicker">WELCOME TO THE ELITE ARENA</div><div class="intro-title">JOD <span>X SHOP</span></div><div class="intro-line"></div><div class="intro-sub">YOUR GAME. YOUR LEGACY.</div></div><button class="intro-skip" id="skipIntro" type="button">SKIP INTRO <span>↗</span></button><div class="intro-progress"><i></i></div></div><script id="jod-intro-single-safe-controller">
 (function(){
   var intro=document.getElementById('cinematicIntro');
   if(!intro)return;
-  var closed=false, timer=null;
-  function closeIntro(){
-    if(closed)return;closed=true;
-    intro.classList.add('hide');
-    intro.style.setProperty('pointer-events','none','important');
-    intro.style.setProperty('opacity','0','important');
-    intro.style.setProperty('visibility','hidden','important');
-    if(timer)clearTimeout(timer);
-  }
-  function replayIntro(){
-    closed=false;
-    if(timer)clearTimeout(timer);
-    intro.classList.remove('hide');
-    intro.style.removeProperty('pointer-events');
-    intro.style.removeProperty('opacity');
-    intro.style.removeProperty('visibility');
-    var content=intro.querySelector('.intro-content'),progress=intro.querySelector('.intro-progress i');
-    [content,progress].forEach(function(el){
-      if(!el)return;
-      el.style.animation='none';
-      void el.offsetWidth;
-      el.style.removeProperty('animation');
-    });
-    var skip=document.getElementById('skipIntro');
-    if(skip)skip.onclick=closeIntro;
-    timer=setTimeout(closeIntro,4700);
-  }
-  window.jodReplayIntro=replayIntro;
+  function closeIntro(){intro.classList.add('hide');intro.style.setProperty('pointer-events','none','important');intro.style.setProperty('opacity','0','important');intro.style.setProperty('visibility','hidden','important');}
   var skip=document.getElementById('skipIntro');
   if(skip)skip.addEventListener('click',closeIntro);
   window.addEventListener('keydown',function(e){if(e.key==='Escape')closeIntro();});
-  timer=setTimeout(closeIntro,4700);
+  window.setTimeout(closeIntro,4700);
 })();
 </script>
 <header><div class="nav neon-header">
 <div class="logo">JOD <span>X SHOP</span></div>
-<div class="jod-theme-switch" role="group" aria-label="Website theme"><button type="button" data-theme-choice="neon" onclick="jodSetTheme('neon')">NEON</button><span>/</span><button type="button" data-theme-choice="goldish" onclick="jodSetTheme('goldish')">GOLDISH</button></div><button class="jod-intro-replay" type="button" onclick="window.jodReplayIntro&&window.jodReplayIntro()">REPLAY INTRO</button><div class="header-actions">
-<a class="header-login" id="jodHeaderLogin" href="#account" aria-label="Login">LOGIN</a>
+<div class="jod-theme-switch" role="group" aria-label="Website theme"><button type="button" data-theme-choice="neon" onclick="jodSetTheme('neon')">NEON</button><span>/</span><button type="button" data-theme-choice="goldish" onclick="jodSetTheme('goldish')">GOLDISH</button></div><div class="header-actions">
+
 <a class="header-wallet" data-route="wallet" href="#wallet"><span class="wallet-icon">◈</span><span class="wallet-text"><b>MY WALLET</b><small>৳ 0.00</small></span></a>
 <button aria-pressed="false" class="gravity-toggle" id="gravityToggle" type="button"><span class="dot"></span><span id="gravityLabel">GRAVITY: OFF</span></button>
 </div>
@@ -998,9 +997,9 @@ html[data-jod-theme="goldish"] .jod-intro-replay:hover{color:#c08d2e}
 <p style="color:var(--muted);line-height:1.6">সর্বোচ্চ মোট কেনাকাটা / টপ-আপ অনুযায়ী সদস্যদের র‍্যাঙ্ক। নিচের তালিকাটি ডেমো; আসল সদস্য ও লাইভ র‍্যাঙ্কিংয়ের জন্য নিরাপদ ডাটাবেস সংযোগ করতে হবে।</p>
 <div class="leader-podium"><div class="rank-card second"><div class="rank-num">🥈 #2</div><strong>Member #002</strong><small>Silver / Demo</small></div><div class="rank-card first"><div class="rank-num">👑 #1</div><strong>Member #001</strong><small>Gold / Demo</small></div><div class="rank-card third"><div class="rank-num">🥉 #3</div><strong>Member #003</strong><small>Gold / Demo</small></div></div>
 <div class="rank-list" id="top200List"></div>
-<a aria-label="Your rank details — view ranking system" class="leaderboard-my-rank-float" href="#rank-system" id="leaderboardMyRank"><div class="float-rank-medal" id="myRankMedal">🥉</div><div class="float-rank-copy"><small>YOUR RANK · TAP TO VIEW DETAILS</small><strong id="myRankLabel">BRONZE</strong><span id="myRankSpend">Total eligible spend: ৳0</span></div><strong class="float-rank-position" id="myRankPosition">#200+</strong></a>
+<a aria-label="Login to unlock your rank" class="leaderboard-my-rank-float" href="#account" id="leaderboardMyRank"><div class="float-rank-medal" id="myRankMedal">🥉</div><div class="jod-guest-rank-prompt"><strong>LOGIN TO UNLOCK YOUR RANK</strong><span>Sign in to view your rank and ranking progress.</span></div><div class="float-rank-copy"><small>YOUR RANK · TAP TO VIEW DETAILS</small><strong id="myRankLabel">BRONZE</strong><span id="myRankSpend">Total eligible spend: ৳0</span></div><strong class="float-rank-position" id="myRankPosition">#200+</strong></a>
 <p class="muted-note">র‍্যাঙ্কের টাকার সীমা আপাতত প্রাথমিক উদাহরণ হিসেবে রাখা হয়েছে—Admin backend তৈরি হলে এগুলো পরিবর্তনযোগ্য হবে। ডেমো নাম/তথ্য বাস্তব কাস্টমার নয়।</p>
-</div></section><section class="extra-panel rank-detail-page" id="rank-system"><div class="panel-inner"><a class="btn secondary" href="#leaderboard">← BACK TO LEADERBOARD</a><div class="eyebrow" style="margin-top:22px">JOD X SHOP • RANKING SYSTEM</div><h2>VIEW RANKING SYSTEM</h2><p style="color:var(--muted);line-height:1.7">মোট সফল টপ-আপ ও কেনাকাটার পরিমাণ অনুযায়ী আপনার Rank উন্নত হবে। প্রতিটি ধাপে আরও প্রিমিয়াম Rank Design আনলক হবে।</p><div class="rank-system-list"><div class="rank-tier tier-bronze"><span class="tier-medal">🥉</span><div><b>BRONZE</b><small>৳0 – ৳99</small></div><em>STARTER</em></div><div class="rank-tier tier-silver"><span class="tier-medal">🥈</span><div><b>SILVER</b><small>৳100 – ৳500</small></div></div><div class="rank-tier tier-gold"><span class="tier-medal">🥇</span><div><b>GOLD</b><small>৳501 – ৳1,200</small></div></div><div class="rank-tier tier-platinum"><span class="tier-medal">💠</span><div><b>PLATINUM</b><small>৳1,201 – ৳2,000</small></div></div><div class="rank-tier tier-diamond"><span class="tier-medal">💎</span><div><b>DIAMOND</b><small>৳2,001 – ৳3,500</small></div></div><div class="rank-tier tier-heroic"><span class="tier-medal">🔥</span><div><b>HEROIC</b><small>৳3,501 – ৳6,000</small></div></div><div class="rank-tier tier-master"><span class="tier-medal">⚔️</span><div><b>MASTER</b><small>৳6,001 – ৳19,999</small></div></div><div class="rank-tier tier-grandmaster"><span class="tier-medal">👑</span><div><b>GRANDMASTER</b><small>৳20,000+</small></div><em>ELITE</em></div></div><p class="muted-note">Rank মোট সফল কেনাকাটা / টপ-আপের ভিত্তিতে গণনা হবে। লাইভ Rank ও সদস্যের তথ্য চালু করতে নিরাপদ account ও database সংযোগ প্রয়োজন।</p><a aria-label="Your current rank and amount needed for next rank" class="leaderboard-my-rank-float rank-system-my-rank" href="#rank-system" id="rankSystemMyRank"><div class="float-rank-medal" id="rankSystemMedal">🥉</div><div class="float-rank-copy"><small>YOUR RANK · NEXT RANK PROGRESS</small><strong id="rankSystemLabel">BRONZE</strong><span id="rankSystemProgress">You need ৳100 more to reach Silver.</span></div><strong class="float-rank-position" id="rankSystemSpend">৳0</strong></a></div></section><section class="extra-panel" id="order-vault"><div class="panel-inner"><div class="eyebrow">JOD X SHOP • ORDER VAULT</div><div class="jod-order-vault-heading"><h2>Order Vault</h2><span class="jod-orders-live"><i></i> LIVE</span></div><p>আপনার অর্ডারগুলো এখানে Neon database থেকে লাইভ আপডেট হবে।</p><div class="jod-order-summary"><span>YOUR ORDERS</span><strong id="jodOrderCount">0</strong><button class="btn secondary" type="button" onclick="window.jodRefreshOrders&amp;&amp;window.jodRefreshOrders()">↻ REFRESH</button></div><div class="order-history-list" id="jodOrderHistoryList" aria-live="polite"><div class="jod-orders-empty"><strong>0 Orders</strong><span>আপনার কোনো অর্ডার এখনো নেই।</span></div></div><a class="btn secondary" href="#account">Back to Account</a></div></section><section class="extra-panel" id="coming-soon"><div class="panel-inner coming-soon-page"><div class="eyebrow">JOD X SHOP • NEXT FEATURE</div><div class="symbol">✨</div><h2>COMING SOON</h2><p>এই জায়গায় শিগগিরই নতুন একটি ফিচার যোগ করা হবে।</p><a class="btn secondary" href="#home">BACK HOME</a></div></section><section class="extra-panel" id="add-money"><div class="panel-inner addmoney-page">
+</div></section><section class="extra-panel rank-detail-page" id="rank-system"><div class="panel-inner"><a class="btn secondary" href="#leaderboard">← BACK TO LEADERBOARD</a><div class="eyebrow" style="margin-top:22px">JOD X SHOP • RANKING SYSTEM</div><h2>VIEW RANKING SYSTEM</h2><p style="color:var(--muted);line-height:1.7">মোট সফল টপ-আপ ও কেনাকাটার পরিমাণ অনুযায়ী আপনার Rank উন্নত হবে। প্রতিটি ধাপে আরও প্রিমিয়াম Rank Design আনলক হবে।</p><div class="rank-system-list"><div class="rank-tier tier-bronze"><span class="tier-medal">🥉</span><div><b>BRONZE</b><small>৳0 – ৳99</small></div><em>STARTER</em></div><div class="rank-tier tier-silver"><span class="tier-medal">🥈</span><div><b>SILVER</b><small>৳100 – ৳500</small></div></div><div class="rank-tier tier-gold"><span class="tier-medal">🥇</span><div><b>GOLD</b><small>৳501 – ৳1,200</small></div></div><div class="rank-tier tier-platinum"><span class="tier-medal">💠</span><div><b>PLATINUM</b><small>৳1,201 – ৳2,000</small></div></div><div class="rank-tier tier-diamond"><span class="tier-medal">💎</span><div><b>DIAMOND</b><small>৳2,001 – ৳3,500</small></div></div><div class="rank-tier tier-heroic"><span class="tier-medal">🔥</span><div><b>HEROIC</b><small>৳3,501 – ৳6,000</small></div></div><div class="rank-tier tier-master"><span class="tier-medal">⚔️</span><div><b>MASTER</b><small>৳6,001 – ৳19,999</small></div></div><div class="rank-tier tier-grandmaster"><span class="tier-medal">👑</span><div><b>GRANDMASTER</b><small>৳20,000+</small></div><em>ELITE</em></div></div><p class="muted-note">Rank মোট সফল কেনাকাটা / টপ-আপের ভিত্তিতে গণনা হবে। লাইভ Rank ও সদস্যের তথ্য চালু করতে নিরাপদ account ও database সংযোগ প্রয়োজন।</p><a aria-label="Login to unlock your rank" class="leaderboard-my-rank-float rank-system-my-rank" href="#account" id="rankSystemMyRank"><div class="float-rank-medal" id="rankSystemMedal">🥉</div><div class="jod-guest-rank-prompt"><strong>LOGIN TO UNLOCK YOUR RANK</strong><span>Sign in to view your rank and ranking progress.</span></div><div class="float-rank-copy"><small>YOUR RANK · NEXT RANK PROGRESS</small><strong id="rankSystemLabel">BRONZE</strong><span id="rankSystemProgress">You need ৳100 more to reach Silver.</span></div><strong class="float-rank-position" id="rankSystemSpend">৳0</strong></a></div></section><section class="extra-panel" id="order-vault"><div class="panel-inner"><div class="eyebrow">JOD X SHOP • ORDER VAULT</div><div class="jod-order-vault-heading"><h2>Order Vault</h2><span class="jod-orders-live"><i></i> LIVE</span></div><p>আপনার অর্ডারগুলো এখানে Neon database থেকে লাইভ আপডেট হবে।</p><div class="jod-order-summary"><span>YOUR ORDERS</span><strong id="jodOrderCount">0</strong><button class="btn secondary" type="button" onclick="window.jodRefreshOrders&amp;&amp;window.jodRefreshOrders()">↻ REFRESH</button></div><div class="order-history-list" id="jodOrderHistoryList" aria-live="polite"><div class="jod-orders-empty"><strong>0 Orders</strong><span>আপনার কোনো অর্ডার এখনো নেই।</span></div></div><a class="btn secondary" href="#account">Back to Account</a></div></section><section class="extra-panel" id="coming-soon"><div class="panel-inner coming-soon-page"><div class="eyebrow">JOD X SHOP • NEXT FEATURE</div><div class="symbol">✨</div><h2>COMING SOON</h2><p>এই জায়গায় শিগগিরই নতুন একটি ফিচার যোগ করা হবে।</p><a class="btn secondary" href="#home">BACK HOME</a></div></section><section class="extra-panel" id="add-money"><div class="panel-inner addmoney-page">
 <div class="addmoney-hero"><div><span class="tag">⚡ INSTANT &amp; SECURE</span><h2>Add Money to JOD X SHOP</h2><p>Top up your wallet in a few simple steps.</p></div><div class="addmoney-icon">◈</div></div>
 <div class="addmoney-form-card"><h2 style="margin:0 0 12px">◈  Enter Amount</h2><label for="depositAmount">Amount (৳)</label><input class="amount-input" id="depositAmount" min="20" placeholder="Enter amount" step="1" type="number" value="100"/>
 <div class="amount-presets"><button onclick="setDepositAmount(20,this)" type="button">৳20</button><button onclick="setDepositAmount(50,this)" type="button">৳50</button><button class="active" onclick="setDepositAmount(100,this)" type="button">৳100</button><button onclick="setDepositAmount(500,this)" type="button">৳500</button><button onclick="setDepositAmount(1000,this)" type="button">৳1000</button></div>
@@ -1425,11 +1424,11 @@ if(source)source.addEventListener('click',()=>setTimeout(syncGravity,0));
 
 })();
 </script>
-<div aria-labelledby="jodCheckoutTitle" aria-modal="true" class="checkout-overlay" id="jodCheckout" role="dialog"><div class="checkout-panel"><button aria-label="Close" class="checkout-close" onclick="closeJodCheckout()" type="button">×</button><div class="eyebrow">JOD X SHOP · SECURE WEBSITE ORDER</div><h2 id="jodCheckoutTitle">Confirm Your Order</h2><p>শুধু Player UID দিন। Wallet balance থেকে পেমেন্ট হবে; অর্ডার সরাসরি Neon Database-এ জমা হবে।</p><div class="checkout-summary"><small>SELECTED PACKAGE</small><strong id="jodCheckoutProduct">—</strong><div id="jodCheckoutPrice" style="color:#71efff;font-size:20px;font-weight:800;margin-top:5px"></div></div><div class="checkout-wallet-balance"><span>MY WALLET BALANCE</span><strong id="jodCheckoutBalance">৳0.00</strong><a href="#add-money" onclick="closeJodCheckout()">+ Add Money</a></div><form id="jodCheckoutForm"><div class="checkout-fields"><div class="wide"><label for="jodUid">Free Fire Player UID *</label><input id="jodUid" inputmode="numeric" autocomplete="off" placeholder="Enter Player UID" required=""/></div></div><p class="checkout-hint" aria-live="polite">Wallet balance যথেষ্ট হলে Confirm Order চাপুন। Balance কম হলে Add Money করুন।</p><button class="btn checkout-submit" type="submit">CONFIRM ORDER</button></form></div></div>
+<div aria-labelledby="jodCheckoutTitle" aria-modal="false" class="checkout-overlay" id="jodCheckout" role="region"><div class="checkout-panel"><button aria-label="Close" class="checkout-close" onclick="closeJodCheckout()" type="button">×</button><div class="eyebrow">JOD X SHOP · SECURE WEBSITE ORDER</div><h2 id="jodCheckoutTitle">Confirm Your Order</h2><p>শুধু Player UID দিন। Wallet balance থেকে পেমেন্ট হবে; অর্ডার সরাসরি Neon Database-এ জমা হবে।</p><div class="checkout-summary"><small>SELECTED PACKAGE</small><strong id="jodCheckoutProduct">—</strong><div id="jodCheckoutPrice" style="color:#71efff;font-size:20px;font-weight:800;margin-top:5px"></div></div><div class="checkout-wallet-balance"><span>MY WALLET BALANCE</span><strong id="jodCheckoutBalance">৳0.00</strong><a href="#add-money" onclick="closeJodCheckout()">+ Add Money</a></div><form id="jodCheckoutForm"><div class="checkout-fields"><div class="wide"><label for="jodUid">Free Fire Player UID *</label><input id="jodUid" inputmode="numeric" autocomplete="off" placeholder="Enter Player UID" required=""/></div></div><p class="checkout-hint" aria-live="polite">Wallet balance যথেষ্ট হলে Confirm Order চাপুন। Balance কম হলে Add Money করুন।</p><button class="btn checkout-submit" type="submit">CONFIRM ORDER</button></form></div></div>
 <script>
 let jodSelectedMethod='Wallet';let jodSelectedProduct='';let jodSelectedPrice='';
-function openJodCheckout(product,details,price){jodSelectedMethod='Wallet';jodSelectedProduct=product+(details?' — '+details:'');jodSelectedPrice=price||'দাম নিশ্চিত করুন';document.getElementById('jodCheckoutProduct').textContent=jodSelectedProduct;document.getElementById('jodCheckoutPrice').textContent=jodSelectedPrice;const bal=document.getElementById('accountWalletBalance')?.textContent||document.querySelector('.wallet-balance-card strong')?.textContent||'৳0.00';document.getElementById('jodCheckoutBalance').textContent=bal;document.getElementById('jodCheckout').classList.add('open');document.body.style.overflow='hidden';}
-function closeJodCheckout(){document.getElementById('jodCheckout').classList.remove('open');document.body.style.overflow='';}
+function openJodCheckout(product,details,price){jodSelectedMethod='Wallet';jodSelectedProduct=product+(details?' — '+details:'');jodSelectedPrice=price||'দাম নিশ্চিত করুন';document.getElementById('jodCheckoutProduct').textContent=jodSelectedProduct;document.getElementById('jodCheckoutPrice').textContent=jodSelectedPrice;const bal=document.getElementById('accountWalletBalance')?.textContent||document.querySelector('.wallet-balance-card strong')?.textContent||'৳0.00';document.getElementById('jodCheckoutBalance').textContent=bal;const panel=document.getElementById('jodCheckout');panel.classList.add('open');panel.scrollIntoView({behavior:'smooth',block:'end'});document.getElementById('jodUid')?.focus({preventScroll:true});}
+function closeJodCheckout(){document.getElementById('jodCheckout').classList.remove('open');}
 document.getElementById('jodCheckout').addEventListener('click',e=>{if(e.target.id==='jodCheckout')closeJodCheckout();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeJodCheckout();});
 </script>
@@ -2115,7 +2114,7 @@ updateCustomLikes();
 function buyCustomLikes(){const uid=document.getElementById('customLikesUid').value.trim();if(!uid){alert('আগে Free Fire UID দিন।');document.getElementById('customLikesUid').focus();return;}if(!window.jodRequireCustomerLogin||!window.jodRequireCustomerLogin())return;const n=Number(document.getElementById('customLikesRange').value),price=document.getElementById('customLikesPrice').textContent,service='Custom Likes – '+n.toLocaleString()+' Likes – '+price;const sel=document.getElementById('service');if(sel){let op=[...sel.options].find(x=>x.value===service);if(!op){op=new Option(service,service);sel.add(op)}sel.value=service;}document.getElementById('player').value=uid;document.getElementById('package').value=n.toLocaleString()+' Likes';location.hash='order';document.getElementById('order').scrollIntoView({behavior:'smooth'});}
 function toggleJodSettings(){location.hash='settings';}
 function jodSetLanguage(v){if(!['en','bn'].includes(v))v='en';try{localStorage.setItem('jodLanguage',v);}catch(e){}var u=new URL(location.href);u.hash='';location.replace(u.pathname+u.search);}
-function jodSetTheme(v){if(!['neon','goldish'].includes(v))return;try{localStorage.setItem('jodTheme',v);}catch(e){}document.documentElement.dataset.jodTheme=v;document.querySelectorAll('.jod-theme-switch [data-theme-choice]').forEach(function(b){var on=b.dataset.themeChoice===v;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});}
+function jodSetTheme(v){if(!['neon','goldish'].includes(v))return;try{localStorage.setItem('jodTheme',v);}catch(e){}var u=location.pathname+location.search;location.assign(u);}
 (function(){const p=document.getElementById('passes');if(p)p.style.removeProperty('display');/* Account visibility is controlled by Neon onAuthStateChanged only. */updateCustomLikes();})();
 </script><style>body.route-order-vault main>.hero,body.route-order-vault main>#shop,body.route-order-vault main>#leaderboard,body.route-order-vault main>#rank-system,body.route-order-vault main>#wallet,body.route-order-vault main>#account,body.route-order-vault main>#order,body.route-order-vault main>#coming-soon,body.route-order-vault main>#freefire-panel,body.route-order-vault main>.panel-subpage{display:none!important}body.route-order-vault main>#order-vault{display:block!important}</style><script>function jodOrderVaultRoute(){document.body.classList.toggle('route-order-vault',(location.hash||'').slice(1)==='order-vault')}window.addEventListener('hashchange',jodOrderVaultRoute);jodOrderVaultRoute();</script>
 <script id="jod-theme-and-private-route">
@@ -3435,5 +3434,23 @@ html[data-jod-theme="goldish"] body.route-admin #adminOverviewMetrics .admin-kpi
 (function(){
  function sync(){const t=document.documentElement.dataset.jodTheme||localStorage.getItem('jodTheme')||'neon';document.querySelectorAll('.jod-theme-switch [data-theme-choice]').forEach(b=>{const on=b.dataset.themeChoice===t;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});}
  document.addEventListener('DOMContentLoaded',sync);sync();
+})();
+</script><script id="jod-guest-rank-link-handler">
+(function(){
+ function sync(){
+  var guest=!document.body.classList.contains('jod-customer-authenticated');
+  ['leaderboardMyRank','rankSystemMyRank'].forEach(function(id){
+   var el=document.getElementById(id);if(!el)return;
+   el.href=guest?'#account':(id==='leaderboardMyRank'?'#rank-system':'#rank-system');
+   el.setAttribute('aria-label',guest?'Login to unlock your rank':'View your rank details');
+  });
+ }
+ sync();
+ if(window.MutationObserver)new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});
+ ['leaderboardMyRank','rankSystemMyRank'].forEach(function(id){
+  var el=document.getElementById(id);if(el)el.addEventListener('click',function(e){
+   if(!document.body.classList.contains('jod-customer-authenticated')){e.preventDefault();location.hash='#account';}
+  });
+ });
 })();
 </script></body></html>
