@@ -98,6 +98,12 @@ export default {
       return proxy(request, target, cors);
     }
 
-    return env.ASSETS.fetch(request);
+    const assetResponse = await env.ASSETS.fetch(request);
+    const assetHeaders = securityHeaders(new Headers(assetResponse.headers));
+    return new Response(assetResponse.body, {
+      status: assetResponse.status,
+      statusText: assetResponse.statusText,
+      headers: assetHeaders
+    });
   }
 };
