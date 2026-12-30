@@ -979,14 +979,12 @@ html[data-jod-theme="goldish"] .jod-guest-rank-prompt span{color:#735a31}
   if(!intro)return;
   function closeIntro(){intro.classList.add('hide');intro.style.setProperty('pointer-events','none','important');intro.style.setProperty('opacity','0','important');intro.style.setProperty('visibility','hidden','important');}
   function showIntro(){intro.classList.remove('hide');intro.style.removeProperty('pointer-events');intro.style.removeProperty('opacity');intro.style.removeProperty('visibility');}
-  var isAdmin=/^#admin(?:-|$)/.test(location.hash||'');
+  function isAdminRoute(){return /^#admin(?:-|$)/.test(location.hash||'');}
   var adminIntro=false;try{adminIntro=localStorage.getItem('jodAdminIntroEnabled')==='1';}catch(e){}
-  if(isAdmin&&!adminIntro){closeIntro();return;}
-  var skip=document.getElementById('skipIntro');
-  if(skip)skip.addEventListener('click',closeIntro);
+  if(isAdminRoute()&&!adminIntro){closeIntro();}else{var skip=document.getElementById('skipIntro');if(skip)skip.addEventListener('click',closeIntro);window.setTimeout(closeIntro,5600);}
   window.addEventListener('keydown',function(e){if(e.key==='Escape')closeIntro();});
-  window.setTimeout(closeIntro,isAdmin?5600:5600);
-  window.jodAdminIntroPreview=function(enabled){if(!isAdmin)return;if(enabled){showIntro();window.setTimeout(closeIntro,5600);}else closeIntro();};
+  window.addEventListener('hashchange',function(){var enabled=false;try{enabled=localStorage.getItem('jodAdminIntroEnabled')==='1';}catch(e){}if(isAdminRoute()&&!enabled)closeIntro();});
+  window.jodAdminIntroPreview=function(enabled){if(!isAdminRoute())return;if(enabled){showIntro();window.setTimeout(closeIntro,5600);}else closeIntro();};
 })();
 </script>
 <header><div class="nav neon-header">
