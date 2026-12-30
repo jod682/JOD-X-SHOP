@@ -847,11 +847,7 @@ html[data-jod-theme="goldish"] .admin-catalog-card label,html[data-jod-theme="go
  .jod-theme-switch{font-size:9px}
 }
 </style><style id="jod-home-layout-controls">.admin-layout-sort-list{display:grid;gap:8px;margin:14px 0}.admin-layout-sort-row{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:8px;padding:9px;border:1px solid #30455d;border-radius:9px}.admin-layout-sort-row b{font-size:11px}.admin-layout-sort-row button{min-width:36px;padding:7px}.admin-layout-size{display:grid;gap:8px;margin:12px 0;font-size:11px;color:var(--muted)}.admin-layout-size input{width:100%;accent-color:#31ddec}#shop .category-shortcuts{grid-template-columns:repeat(4,minmax(0,1fr))}#shop .category-shortcuts .panel-wide-chip{margin:0;min-width:0;grid-column:2/span 2}#shop .category-shortcuts>.category-chip{min-width:0}@media(max-width:600px){#shop .category-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}#shop .category-shortcuts .panel-wide-chip{grid-column:1/-1}}</style><style id="jod-admin-clean-mobile-drawer">
-.admin-topbar{justify-content:flex-start!important}.admin-topbar>div:first-of-type{flex:1}.jod-admin-menu-toggle{display:none;flex:0 0 42px;width:42px;height:42px;border:1px solid #36516b;border-radius:12px;background:#102033;color:#8ceeff;font-size:22px;cursor:pointer}
-.jod-layout-preview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0;padding:14px;border:1px solid #31516b;border-radius:14px;background:linear-gradient(145deg,#091723,#11152a)}
-.jod-layout-preview-card{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;padding:13px 8px;border:1px solid #34516c;border-radius:13px;background:linear-gradient(145deg,#122b40,#21183b);text-align:center}
-.jod-layout-preview-art{display:grid;place-items:center;width:58px;height:58px;border-radius:16px;background:radial-gradient(circle,#2b7185,#15233e);font-size:31px;box-shadow:0 0 18px #3deaff33}
-.jod-layout-preview-card>b{font-size:11px}.jod-layout-preview-controls{display:flex;gap:8px}.jod-layout-preview-controls button{width:36px;height:34px;border:1px solid #47718b;border-radius:9px;background:#102a3a;color:#8ceeff;font-size:19px;cursor:pointer}.jod-layout-preview-controls button:disabled{opacity:.25;cursor:not-allowed}
+.admin-topbar{justify-content:flex-start!important}.admin-topbar>div:first-of-type{flex:1}.jod-admin-menu-toggle{display:none;flex:0 0 42px;width:42px;height:42px;border:1px solid #36516b;border-radius:12px;background:#102033;color:#8ceeff;font-size:22px;cursor:pointer}.jod-layout-preview-controls button{width:36px;height:34px;border:1px solid #47718b;border-radius:9px;background:#102a3a;color:#8ceeff;font-size:19px;cursor:pointer}.jod-layout-preview-controls button:disabled{opacity:.25;cursor:not-allowed}
 @media(max-width:760px){
  .admin-shell{display:block!important}.admin-sidebar{position:fixed!important;left:0;top:0;bottom:0;width:min(290px,82vw)!important;height:100dvh!important;display:flex!important;overflow-y:auto!important;transform:translateX(-105%);transition:transform .22s ease;z-index:120!important;box-shadow:18px 0 55px #0009;padding:16px!important}
  body.jod-admin-menu-open .admin-sidebar{transform:translateX(0)}
@@ -859,7 +855,6 @@ html[data-jod-theme="goldish"] .admin-catalog-card label,html[data-jod-theme="go
  .admin-brand{grid-column:auto!important;padding:3px 6px 15px!important}.admin-side-link{justify-content:flex-start!important;text-align:left!important;min-height:44px!important;padding:11px 12px!important;font-size:12px!important}.admin-side-link>span{display:inline!important}
  .admin-workspace{padding:14px 12px 34px!important}.admin-topbar{gap:10px!important;align-items:center!important}.jod-admin-menu-toggle{display:block}.admin-top-actions{width:auto!important;flex:1;justify-content:flex-end!important;gap:7px!important}.admin-top-actions>.btn{display:none!important}.admin-session-pill{display:none!important}.admin-theme-switch{padding:4px 6px!important}
  .admin-topbar h2{font-size:19px!important}.admin-topbar small{font-size:7px!important}
- .jod-layout-preview{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(min-width:761px){.admin-sidebar{position:sticky!important;display:flex!important;transform:none!important}}
 html[data-jod-theme="goldish"] body[class*="route-admin"]{background:#f6f0e3!important;color:#3c2c13!important}
@@ -868,7 +863,19 @@ html[data-jod-theme="goldish"] body[class*="route-admin"] .admin-kpi,html[data-j
 html[data-jod-theme="goldish"] body[class*="route-admin"] .admin-side-link{color:#725521!important}
 html[data-jod-theme="goldish"] body[class*="route-admin"] .admin-side-link.is-active{background:#f4e4b9!important;color:#493512!important;border-color:#cba64e!important}
 </style>
-<script id="jod-admin-drawer-controller">(function(){function init(){var b=document.getElementById('jodAdminMenuToggle');if(!b)return;b.addEventListener('click',function(){var on=document.body.classList.toggle('jod-admin-menu-open');b.setAttribute('aria-expanded',String(on));b.textContent=on?'×':'⋮';});document.addEventListener('click',function(e){if(!document.body.classList.contains('jod-admin-menu-open'))return;if(e.target.closest('.admin-sidebar')||e.target.closest('#jodAdminMenuToggle'))return;document.body.classList.remove('jod-admin-menu-open');b.setAttribute('aria-expanded','false');b.textContent='☰';});window.addEventListener('hashchange',function(){document.body.classList.remove('jod-admin-menu-open');b.setAttribute('aria-expanded','false');b.textContent='☰';});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();</script>
+<script id="jod-admin-drawer-controller">(function(){
+function init(){
+ const b=document.getElementById('jodAdminMenuToggle');if(!b)return;
+ function close(){document.body.classList.remove('jod-admin-menu-open');b.setAttribute('aria-expanded','false');b.textContent='⋮';}
+ b.addEventListener('click',()=>{const on=document.body.classList.toggle('jod-admin-menu-open');b.setAttribute('aria-expanded',String(on));b.textContent=on?'×':'⋮';});
+ document.addEventListener('click',e=>{if(!document.body.classList.contains('jod-admin-menu-open'))return;if(e.target.closest('.admin-sidebar')||e.target.closest('#jodAdminMenuToggle'))return;close();});
+ window.addEventListener('hashchange',close);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+ document.querySelectorAll('.admin-sidebar a').forEach(a=>a.addEventListener('click',()=>{if(a.hasAttribute('data-admin-view')){ePrevent(a);window.jodAdminShowView?.(a.dataset.adminView);}close();}));
+ function ePrevent(e){e.preventDefault();}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();</script>
 <style id="jod-admin-professional-layout-v2">
 /* Admin-only: calm, compact, responsive workspace; no decorative motion. */
 body.jod-neon-admin-route .admin-shell{min-height:100svh;grid-template-columns:252px minmax(0,1fr);background:#090f19}
@@ -1130,14 +1137,27 @@ html[data-jod-theme="goldish"] .jod-guest-rank-prompt span{color:#735a31}
 <div class="admin-shell">
 <aside class="admin-sidebar" aria-label="Admin navigation">
 <div class="admin-brand"><span class="admin-brand-mark"><span>✦</span>J</span><div><b>JOD X SHOP</b><small>ADMIN CONSOLE</small></div></div>
-<div class="admin-side-label">WORKSPACE</div>
-<a class="admin-side-link" data-admin-link="admin" href="#admin"><span>▦</span> Overview</a>
-<a class="admin-side-link" data-admin-link="admin-main" href="#admin-main"><span>◫</span> Store operations</a>
+<div class="admin-side-label">OVERVIEW</div>
+<a class="admin-side-link is-active" data-admin-link="admin" href="#admin"><span>▦</span> Dashboard</a>
+<div class="admin-side-label">CUSTOMERS &amp; ORDERS</div>
+<a class="admin-side-link" data-admin-view="customers" href="#admin-main"><span>👥</span> Customer accounts</a>
+<a class="admin-side-link" data-admin-view="support-uid" href="#admin-main"><span>🪪</span> Support UID tools</a>
+<a class="admin-side-link" data-admin-view="orders" href="#admin-main"><span>📦</span> Order management</a>
+<a class="admin-side-link" data-admin-view="deposits" href="#admin-main"><span>৳</span> Deposit approvals</a>
+<a class="admin-side-link" data-admin-view="support" href="#admin-main"><span>💬</span> Support inbox</a>
+<div class="admin-side-label">FINANCE &amp; BUSINESS</div>
+<a class="admin-side-link" data-admin-view="wallet" href="#admin-main"><span>💳</span> Wallet control</a>
+<a class="admin-side-link" data-admin-view="resellers" href="#admin-main"><span>🤝</span> Reseller accounts</a>
+<a class="admin-side-link" data-admin-view="coupons" href="#admin-main"><span>🎟️</span> Coupons</a>
+<a class="admin-side-link" data-admin-view="stock" href="#admin-main"><span>🗃️</span> Panel stock</a>
+<div class="admin-side-label">STORE CONFIGURATION</div>
 <a class="admin-side-link" data-admin-link="admin-panels" href="#admin-panels"><span>🎮</span> Panel catalogue</a>
-<a class="admin-side-link" data-admin-link="admin-products" href="#admin-products"><span>▦</span> Store catalogue</a><a class="admin-side-link" data-admin-link="admin-diamonds" href="#admin-diamonds"><span>💎</span> Diamond packages</a><a class="admin-side-link" data-admin-link="admin-likes" href="#admin-likes"><span>👍</span> Like packages</a><a class="admin-side-link" data-admin-link="admin-guild" href="#admin-guild"><span>🏆</span> Guild services</a>
-<a class="admin-side-link" data-admin-link="admin-icons" href="#admin-icons"><span>✦</span> Icons</a>
-<a class="admin-side-link" data-admin-link="admin-soon" href="#admin-soon"><span>▤</span> Reports &amp; audit</a>
-<div class="admin-side-label">SHORTCUTS</div>
+<a class="admin-side-link" data-admin-link="admin-diamonds" href="#admin-diamonds"><span>💎</span> Diamond &amp; membership</a>
+<a class="admin-side-link" data-admin-link="admin-likes" href="#admin-likes"><span>👍</span> Like packages</a>
+<a class="admin-side-link" data-admin-link="admin-guild" href="#admin-guild"><span>🏆</span> Guild services</a>
+<a class="admin-side-link" data-admin-link="admin-icons" href="#admin-icons"><span>✦</span> Store icons</a>
+<div class="admin-side-label">SYSTEM</div>
+<a class="admin-side-link" data-admin-link="admin-soon" href="#admin-soon"><span>📊</span> Reports &amp; audit</a>
 <a class="admin-side-link" href="#shop"><span>↗</span> View storefront</a>
 
 <div class="admin-sidebar-foot"><i></i> Secure admin session</div>
@@ -1837,6 +1857,40 @@ html[data-jod-theme="goldish"] #jodNeonAdminGate:after{
    (couponList.data||[]).forEach(c=>{const line=document.createElement('p');line.textContent=c.code+' • ৳'+c.discount_amount+' • used '+c.used_count+'/'+(c.max_uses||'∞')+' • '+(c.is_active?'active':'inactive')+' ';line.append(act(c.is_active?'DISABLE':'ENABLE',async()=>{try{const {error}=await client.from('coupons').update({is_active:!c.is_active}).eq('id',c.id);if(error)throw error;await jodAdminLoad();}catch(e){alert(e.message);}}),act('DELETE',async()=>{if(!confirm('Delete coupon '+c.code+'?'))return;try{const {error}=await client.from('coupons').delete().eq('id',c.id);if(error)throw error;await jodAdminLoad();}catch(e){alert(e.message);}}));coupons.append(line);});
    const stock=section('Panel Stock');const pk=field('Panel name / key');const pq=field('Available quantity','number');const pc=document.createElement('textarea');pc.placeholder='Optional credentials (one per line) — admin-only';pc.style.cssText='width:100%;box-sizing:border-box;padding:10px;margin:5px 0';stock.append(pk,pq,pc,act('SAVE STOCK',async()=>{const key=pk.value.trim(),quantity=Number(pq.value);if(!key||!Number.isInteger(quantity)||quantity<0){alert('Panel key এবং valid stock quantity দিন।');return;}try{const {error}=await client.from('panel_stock').upsert({panel_key:key,quantity,credentials:pc.value.trim()||null,updated_at:new Date().toISOString()},{onConflict:'panel_key'});if(error)throw error;alert('Stock saved.');await jodAdminLoad();}catch(e){alert(e.message);}}));
    const stockList=await client.from('panel_stock').select('id,panel_key,quantity,updated_at').order('panel_key');if(stockList.error)throw stockList.error;(stockList.data||[]).forEach(s=>{const line=document.createElement('div');line.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px;border-top:1px solid #8885';const p=document.createElement('p');p.textContent=s.panel_key+' • '+s.quantity+' available';const remove=act('DELETE',async()=>{if(!confirm('Delete stock record for '+s.panel_key+'?'))return;try{const {error}=await client.from('panel_stock').delete().eq('id',s.id);if(error)throw error;await jodAdminLoad();}catch(e){alert(e.message);}});remove.classList.add('secondary');line.append(p,remove);stock.append(line);});
+   /* Split live admin tools into independent sidebar pages. */
+   const viewNames={
+    'Customer Accounts':'customers',
+    'Profile Support Tools • Support UID / Chat ID':'support-uid',
+    'Orders':'orders',
+    'Pending Deposits':'deposits',
+    'Support':'support',
+    'Customer Wallet • Support UID Lookup':'wallet'
+   };
+   const direct=[...host.children];let current=null;
+   direct.forEach(node=>{
+    if(node.tagName==='H3'){
+     const key=viewNames[node.textContent.trim()];
+     if(key){current=document.createElement('section');current.className='jod-admin-view-page';current.dataset.adminViewPage=key;const heading=document.createElement('h2');heading.className='jod-admin-view-title';heading.textContent=node.textContent;current.append(heading);host.append(current);}
+     else current=null;
+     if(current)node.remove();
+    }else if(current){current.append(node);}
+   });
+   const extrasHost=document.getElementById('jodNeonAdminExtras');
+   if(extrasHost){
+    const extraMap={'User Ban / Unban':'customers','Reseller Accounts':'resellers','Coupon Management':'coupons','Panel Stock':'stock'};
+    [...extrasHost.children].forEach(card=>{
+     const heading=card.querySelector('h3');const key=extraMap[heading?.textContent?.trim()];
+     if(key){const page=document.querySelector('.jod-admin-view-page[data-admin-view-page="'+key+'"]')||(()=>{const p=document.createElement('section');p.className='jod-admin-view-page';p.dataset.adminViewPage=key;const t=document.createElement('h2');t.className='jod-admin-view-title';t.textContent=heading.textContent;p.append(t);host.append(p);return p;})();page.append(card);}
+    });
+    extrasHost.remove();
+   }
+   window.jodAdminShowView=function(view){window.jodAdminCurrentView=view;
+    document.querySelectorAll('.jod-admin-view-page').forEach(p=>p.hidden=p.dataset.adminViewPage!==view);
+    document.querySelectorAll('[data-admin-view]').forEach(a=>a.classList.toggle('is-active',a.dataset.adminView===view));
+    const titles={customers:'Customer accounts', 'support-uid':'Support UID tools',orders:'Order management',deposits:'Deposit approvals',support:'Support inbox',wallet:'Wallet control',resellers:'Reseller accounts',coupons:'Coupon management',stock:'Panel stock'};
+    const title=document.getElementById('adminPageHeading');if(title)title.textContent=titles[view]||'Store operations';
+   };
+   if(location.hash==='#admin-main')window.jodAdminShowView(window.jodAdminCurrentView||'customers');
   }catch(e){host.textContent='Admin data load হয়নি: '+e.message;console.error(e);}
  }
  window.jodAdminRefresh=jodAdminLoad;
@@ -3285,27 +3339,6 @@ footer#contact a{display:inline-block!important;max-width:100%!important;overflo
 @media(max-width:480px){.wallet-stats{grid-template-columns:repeat(3,minmax(0,1fr))!important}.wallet-stats>div{padding:12px 7px!important}.wallet-stats small{font-size:9px!important}.wallet-stats b{font-size:14px!important}.wallet-balance-card{min-height:138px!important}#order-vault .jod-order-summary button{margin-left:0!important}}
 @media(prefers-reduced-motion:reduce){#order-vault .jod-orders-live i{animation:none!important}}
 
-/* Overview polish: compact inline layout controls and a readable full-height chart */
-body.jod-neon-admin-route .admin-welcome{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:14px}
-body.jod-neon-admin-route .admin-home-layout-inline{grid-column:1/-1;width:100%;padding:12px 14px;border:1px solid #263a50;border-radius:12px;background:#0b1522}
-body.jod-neon-admin-route .admin-home-layout-inline h3{font-size:12px;margin:0 0 5px;letter-spacing:.2px}
-body.jod-neon-admin-route .admin-home-layout-inline p{font-size:10px;margin:0 0 9px;color:#91a4b8}
-body.jod-neon-admin-route .admin-home-layout-inline .jod-layout-preview{display:flex;flex-wrap:wrap;gap:7px}
-body.jod-neon-admin-route .admin-home-layout-inline .jod-layout-preview-card{display:flex;align-items:center;gap:7px;padding:6px 8px;min-width:0;border:1px solid #2a4056;border-radius:9px;background:#101d2b}
-body.jod-neon-admin-route .admin-home-layout-inline .jod-layout-preview-art{font-size:17px}
-body.jod-neon-admin-route .admin-home-layout-inline .jod-layout-preview-card b{font-size:9px}
-body.jod-neon-admin-route .admin-home-layout-inline .jod-layout-preview-controls button{min-height:24px!important;padding:2px 7px!important}
-body.jod-neon-admin-route .admin-home-layout-inline .admin-layout-size{display:flex;align-items:center;gap:12px;margin:9px 0;font-size:10px}
-body.jod-neon-admin-route .admin-home-layout-inline .admin-layout-size input{max-width:220px}
-body.jod-neon-admin-route .admin-home-layout-inline>.btn{min-height:30px!important;font-size:9px}
-body.jod-neon-admin-route .admin-bars{height:390px;min-height:350px;padding:28px 14px 10px;background:repeating-linear-gradient(to top,transparent 0,transparent calc(25% - 1px),#8aa1b51c calc(25% - 1px),#8aa1b51c 25%);border-radius:10px 10px 0 0}
-body.jod-neon-admin-route .admin-bar-track{height:290px;border-bottom:1px solid #7890a733}
-body.jod-neon-admin-route .admin-bar{min-height:2px}
-.admin-chart-empty-note{margin:10px 2px 0;color:#91a4b8;font-size:11px;line-height:1.5}
-html[data-jod-theme="goldish"] body.jod-neon-admin-route .admin-home-layout-inline{background:#fffaf0;border-color:#dfcda5;color:#493817}
-html[data-jod-theme="goldish"] body.jod-neon-admin-route .admin-home-layout-inline p{color:#81704f}
-@media(max-width:760px){body.jod-neon-admin-route .admin-welcome{grid-template-columns:1fr}body.jod-neon-admin-route .admin-welcome>.btn{justify-self:start}body.jod-neon-admin-route .admin-bars{height:320px;min-height:290px;padding:20px 5px 8px}body.jod-neon-admin-route .admin-bar-track{height:225px}body.jod-neon-admin-route .admin-home-layout-inline .admin-layout-size{align-items:flex-start;flex-direction:column;gap:5px}}
-
 /* Business overview: prominent metrics and wide analytics */
 body.route-admin #adminOverviewMetrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 22px}
 body.route-admin #adminOverviewMetrics .admin-kpi{min-height:118px;padding:20px 19px;border-radius:15px;background:linear-gradient(145deg,#142438,#0b1522);border-color:#2b435d}
@@ -3402,35 +3435,6 @@ html[data-jod-theme="goldish"] body.route-admin #adminOverviewMetrics .admin-kpi
  window.jodRenderStoreAdmin=renderAdmin;
  document.addEventListener('DOMContentLoaded',()=>{if(!catalog){catalog=readDefaults();renderStore();renderAdmin();}});
 })();
-</script><script id="jod-admin-home-layout">
-(function(){
- const defaults={order:['diamonds','likes','guild-services','freefire-tournaments','freefire-panel'],scale:100};
- const labels={'diamonds':'Diamonds','likes':'Likes','guild-services':'Guild Services','freefire-tournaments':'Tournaments','freefire-panel':'Free Fire Panel'};
- const icons={diamonds:'💎',likes:'👍','guild-services':'🏆','freefire-tournaments':'🏅','freefire-panel':'🎮'};
- let layout={order:defaults.order.slice(),scale:100};
- function apply(){
-  const grid=document.querySelector('#shop .category-shortcuts');if(!grid)return;
-  const nodes=Array.from(grid.querySelectorAll(':scope > .category-chip, :scope > .panel-wide-chip'));
-  nodes.forEach(el=>{const route=(el.getAttribute('href')||'').slice(1);el.style.order=String(Math.max(0,layout.order.indexOf(route)));el.style.transform='';});
-  grid.style.setProperty('--home-card-scale',String(Math.max(80,Math.min(130,Number(layout.scale)||100))/100));
-  grid.querySelectorAll(':scope > .category-chip,:scope > .panel-wide-chip').forEach(el=>{el.style.minHeight=(126*layout.scale/100)+'px';});
-  const panel=grid.querySelector('.panel-wide-chip');if(panel)panel.style.gridColumn=layout.order.indexOf('freefire-panel')===4?'2 / span 2':'auto';
- }
- function save(){apply();if(window.jodAdminSaveSetting)window.jodAdminSaveSetting('homeLayout',layout).then(ok=>{if(!ok)alert('Neon-এ layout save হয়নি। আবার চেষ্টা করুন।');});renderEditor();}
- function renderEditor(){
-  const host=document.getElementById('adminHomeLayout');if(!host)return;host.textContent='';
-  const title=document.createElement('h3');title.textContent='Homepage layout';
-  const desc=document.createElement('p');desc.textContent='নিচের কার্ডগুলোর পাশে ↑ ↓ চাপুন। সঙ্গে সঙ্গে প্রিভিউ বদলাবে। Save করলে হোমপেজেও একই ক্রম দেখা যাবে।';
-  const preview=document.createElement('div');preview.className='jod-layout-preview';preview.setAttribute('aria-label','Live homepage card preview');
-  layout.order.forEach((key,i)=>{const card=document.createElement('div');card.className='jod-layout-preview-card';card.style.order=String(i);const art=document.createElement('div');art.className='jod-layout-preview-art';art.textContent=icons[key]||'▣';const name=document.createElement('b');name.textContent=labels[key]||key;const controls=document.createElement('div');controls.className='jod-layout-preview-controls';const up=document.createElement('button');up.type='button';up.textContent='↑';up.disabled=i===0;up.setAttribute('aria-label','Move '+labels[key]+' up');up.onclick=()=>{[layout.order[i-1],layout.order[i]]=[layout.order[i],layout.order[i-1]];apply();renderEditor();};const down=document.createElement('button');down.type='button';down.textContent='↓';down.disabled=i===layout.order.length-1;down.setAttribute('aria-label','Move '+labels[key]+' down');down.onclick=()=>{[layout.order[i+1],layout.order[i]]=[layout.order[i],layout.order[i+1]];apply();renderEditor();};controls.append(up,down);card.append(art,name,controls);preview.append(card);});
-  const size=document.createElement('label');size.className='admin-layout-size';size.textContent='Card size: '+layout.scale+'%';const range=document.createElement('input');range.type='range';range.min='80';range.max='130';range.step='5';range.value=layout.scale;range.oninput=()=>{layout.scale=Number(range.value);size.firstChild.textContent='Card size: '+layout.scale+'%';apply();};range.onchange=()=>{apply();renderEditor();};size.append(range);
-  const button=document.createElement('button');button.className='btn';button.type='button';button.textContent='SAVE HOMEPAGE LAYOUT';button.onclick=save;
-  host.append(title,desc,preview,size,button);
- }
- window.jodSeedHomeLayout=()=>({...defaults,order:defaults.order.slice()});
- window.jodApplyHomeLayout=data=>{if(data&&Array.isArray(data.order)){layout={order:data.order.filter(k=>labels[k]),scale:Number(data.scale)||100};defaults.order.forEach(k=>{if(!layout.order.includes(k))layout.order.push(k);});}apply();renderEditor();};
- document.addEventListener('DOMContentLoaded',()=>{const welcome=document.querySelector('#adminHomeGrid .admin-welcome');if(welcome&&!document.getElementById('adminHomeLayout')){const box=document.createElement('div');box.className='admin-home-layout-inline';box.id='adminHomeLayout';welcome.append(box);renderEditor();apply();}});
-})();
 </script><script id="jod-theme-switch-active">
 (function(){
  function sync(){const t=document.documentElement.dataset.jodTheme||localStorage.getItem('jodTheme')||'neon';document.querySelectorAll('.jod-theme-switch [data-theme-choice]').forEach(b=>{const on=b.dataset.themeChoice===t;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});}
@@ -3526,4 +3530,22 @@ function sync(){const t=document.getElementById('adminIconTarget'),v=document.ge
 window.jodAdminResetIcons=function(){state={icons:defaults.slice(),size:39};save();sync();};
 function init(){load();draw('adminFreeIcons',free);draw('adminAllIcons',all);const t=document.getElementById('adminIconTarget'),v=document.getElementById('adminIconValue'),size=document.getElementById('adminIconSize');t?.addEventListener('change',sync);v?.addEventListener('input',()=>{state.icons[Number(t?.value||0)]=v.value.slice(0,8);save();});size?.addEventListener('input',()=>{state.size=Number(size.value);sync();save();});sync();apply();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();window.addEventListener('hashchange',()=>{if(location.hash==='#admin-icons')sync();});
-})();</script></body></html>
+})();</script><style id="jod-admin-cloudflare-drawer-repair">
+@media(max-width:760px){
+ body[class*="route-admin"] .admin-shell{display:block!important}
+ body[class*="route-admin"] .admin-sidebar{position:fixed!important;left:0!important;top:0!important;bottom:0!important;width:min(310px,86vw)!important;height:100dvh!important;max-height:100dvh!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;overflow-y:auto!important;overflow-x:hidden!important;transform:translateX(-110%)!important;transition:transform .22s ease!important;z-index:1200!important;padding:18px 14px!important;background:#0b1220!important;box-shadow:18px 0 55px #0009!important}
+ body[class*="route-admin"].jod-admin-menu-open .admin-sidebar{transform:translateX(0)!important}
+ body[class*="route-admin"].jod-admin-menu-open:after{content:"";position:fixed;inset:0;background:#020711aa;z-index:1190}
+ body[class*="route-admin"] .admin-side-label{display:block!important}
+ body[class*="route-admin"] .admin-side-link{display:flex!important;justify-content:flex-start!important;text-align:left!important;white-space:normal!important;min-height:42px!important;padding:10px 12px!important;font-size:12px!important}
+ body[class*="route-admin"] .admin-side-link>span{display:inline!important;width:22px!important}
+ body[class*="route-admin"] .admin-brand{grid-column:auto!important;padding:4px 8px 18px!important}
+ body[class*="route-admin"] .jod-admin-menu-toggle{display:grid!important;place-items:center!important;width:42px!important;height:42px!important;flex:0 0 42px!important;border-radius:12px!important;font-size:23px!important;z-index:1210!important}
+ body[class*="route-admin"] .admin-topbar{flex-wrap:nowrap!important;align-items:center!important}
+ body[class*="route-admin"] .admin-top-actions{width:auto!important;flex:0 0 auto!important}
+}
+.jod-admin-view-page{display:block;min-width:0}
+.jod-admin-view-page[hidden]{display:none!important}
+.jod-admin-view-title{font-size:clamp(19px,2vw,25px);margin:4px 0 16px;padding-bottom:12px;border-bottom:1px solid #294158}
+html[data-jod-theme="goldish"] .jod-admin-view-title{border-color:#ddc58f}
+</style></body></html>
