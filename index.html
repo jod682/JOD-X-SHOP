@@ -831,7 +831,7 @@ html[data-jod-theme="goldish"] .admin-kpi strong,html[data-jod-theme="goldish"] 
 </script>
 <header><div class="nav neon-header">
 <div class="logo">JOD <span>X SHOP</span></div>
-<div class="header-actions">
+<div class="jod-theme-switch" role="group" aria-label="Website theme"><button type="button" data-theme-choice="neon" onclick="jodSetTheme('neon')">NEON</button><span>/</span><button type="button" data-theme-choice="goldish" onclick="jodSetTheme('goldish')">GOLDISH</button></div><div class="header-actions">
 <a class="header-login" id="jodHeaderLogin" href="#account" aria-label="Login">LOGIN</a>
 <a class="header-wallet" data-route="wallet" href="#wallet"><span class="wallet-icon">◈</span><span class="wallet-text"><b>MY WALLET</b><small>৳ 0.00</small></span></a>
 <button aria-pressed="false" class="gravity-toggle" id="gravityToggle" type="button"><span class="dot"></span><span id="gravityLabel">GRAVITY: OFF</span></button>
@@ -985,15 +985,15 @@ html[data-jod-theme="goldish"] .admin-kpi strong,html[data-jod-theme="goldish"] 
 <a class="admin-side-link" data-admin-link="admin" href="#admin"><span>▦</span> Overview</a>
 <a class="admin-side-link" data-admin-link="admin-main" href="#admin-main"><span>◫</span> Store operations</a>
 <a class="admin-side-link" data-admin-link="admin-panels" href="#admin-panels"><span>🎮</span> Panel catalogue</a>
-<a class="admin-side-link" data-admin-link="admin-products" href="#admin-products"><span>💎</span> Diamonds &amp; Likes</a>
+<a class="admin-side-link" data-admin-link="admin-products" href="#admin-products"><span>▦</span> Store catalogue</a><a class="admin-side-link" data-admin-link="admin-diamonds" href="#admin-diamonds"><span>💎</span> Diamond packages</a><a class="admin-side-link" data-admin-link="admin-likes" href="#admin-likes"><span>👍</span> Like packages</a><a class="admin-side-link" data-admin-link="admin-guild" href="#admin-guild"><span>🏆</span> Guild services</a>
 <a class="admin-side-link" data-admin-link="admin-soon" href="#admin-soon"><span>▤</span> Reports &amp; audit</a>
 <div class="admin-side-label">SHORTCUTS</div>
 <a class="admin-side-link" href="#shop"><span>↗</span> View storefront</a>
-<button class="admin-side-link admin-refresh-link" type="button" onclick="window.jodAdminRefresh&amp;&amp;window.jodAdminRefresh()"><span>↻</span> Refresh data</button>
+
 <div class="admin-sidebar-foot"><i></i> Secure admin session</div>
 </aside>
 <div class="admin-workspace">
-<div class="admin-topbar"><div><small>JOD X SHOP / CONTROL CENTER</small><h2 id="adminPageHeading">Overview</h2></div><div class="admin-top-actions"><span class="admin-session-pill"><i></i> ADMIN SESSION</span><a class="btn secondary" href="#shop">View store ↗</a></div></div>
+<div class="admin-topbar"><div><small>JOD X SHOP / CONTROL CENTER</small><h2 id="adminPageHeading">Overview</h2></div><div class="admin-top-actions"><div class="jod-theme-switch admin-theme-switch" role="group" aria-label="Admin theme"><button type="button" data-theme-choice="neon" onclick="jodSetTheme('neon')">NEON</button><span>/</span><button type="button" data-theme-choice="goldish" onclick="jodSetTheme('goldish')">GOLDISH</button></div><span class="admin-session-pill"><i></i> ADMIN SESSION</span><a class="btn secondary" href="#shop">View store ↗</a></div></div>
 <div class="admin-home-grid" id="adminHomeGrid">
 <div class="admin-welcome"><div><span class="admin-kicker">BUSINESS OVERVIEW</span><h3>Store performance</h3><p>অর্ডার, কাস্টমার, ওয়ালেট এবং সার্ভিস ম্যানেজমেন্ট এক জায়গায়।</p></div><button class="btn secondary" type="button" onclick="window.jodAdminRefresh&amp;&amp;window.jodAdminRefresh()">↻ Refresh overview</button></div>
 <div class="admin-kpi-grid" id="adminOverviewMetrics"><div class="admin-kpi"><small>ORDERS LOADING</small><strong>—</strong><span>Recent records</span></div><div class="admin-kpi"><small>CUSTOMERS</small><strong>—</strong><span>Recent records</span></div><div class="admin-kpi"><small>PENDING DEPOSITS</small><strong>—</strong><span>Awaiting review</span></div><div class="admin-kpi"><small>WALLET BALANCE</small><strong>—</strong><span>Loaded accounts</span></div></div>
@@ -1013,11 +1013,12 @@ html[data-jod-theme="goldish"] .admin-kpi strong,html[data-jod-theme="goldish"] 
 </div>
 <div class="admin-tab-panel admin-full-page" id="adminTabProducts"><div class="admin-page-top"><a class="btn secondary" href="#admin">← ADMIN HOME</a><span>LIKES &amp; DIAMONDS</span></div>
 <div class="admin-section-title"><h3>Likes &amp; Diamonds Package Manager</h3><p>প্রতিটি বিদ্যমান ও নতুন Like/Diamond package-এর নাম, দাম ও description সম্পাদনা করুন। Remove করলে Restore করা যাবে। Save করলে Neon Cloud-এ পাঠানো হবে।</p></div>
-<div class="admin-product-section"><h4>💎 Diamond Packages</h4><div id="adminDiamondRows"></div><button class="btn" onclick="addShopPackage('diamonds')" type="button">＋ ADD DIAMOND PACKAGE</button></div>
-<div class="admin-product-section"><h4>👍 Like Packages</h4><div id="adminLikeRows"></div><button class="btn" onclick="addShopPackage('likes')" type="button">＋ ADD LIKE PACKAGE</button></div>
+<div class="admin-module-grid admin-store-shortcuts"><a href="#admin-diamonds"><span>💎</span><b>Diamond manager</b><small>Packages, price, stock and visibility</small></a><a href="#admin-likes"><span>👍</span><b>Like manager</b><small>Packages, price, stock and visibility</small></a><a href="#admin-guild"><span>🏆</span><b>Guild services</b><small>Packages, price, stock and visibility</small></a></div>
 </div>
 <div class="admin-tab-panel admin-full-page" id="adminTabSoon"><div class="admin-page-top"><a class="btn secondary" href="#admin">← ADMIN HOME</a><span>AUDIT &amp; REPORTS</span></div><div class="admin-section-title"><h3>Admin Activity Log</h3><p>Admin-এর গুরুত্বপূর্ণ পরিবর্তন ও system activity-এর রেকর্ড।</p></div><div id="jodAdminAuditData" class="admin-feature" style="padding:14px;margin-top:14px">Admin login হলে activity log দেখা যাবে।</div></div>
-</div></div></div></section><footer id="contact">© 2026 JOD X SHOP<br/><a href="https://wa.me/8801943991550" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">WhatsApp Support: 01943991550</a><br/>This is an independent fan-made storefront and is not affiliated with or endorsed by Garena or Free Fire.</footer><nav aria-label="Main navigation" class="bottom-nav"><a data-route="home" href="#home"><span class="nav-ico">⌂</span>Home</a><a data-route="leaderboard" href="#leaderboard"><span class="nav-ico">🏆</span>Leaderboard</a><a class="add-money" data-route="add-money" href="#add-money"><span class="nav-ico">＋</span>Add Money</a><a data-route="order-vault" href="#order-vault"><span class="nav-ico">📦</span>Orders</a><a data-route="account" href="#account"><span class="nav-ico">👤</span>Account</a></nav><script>
+</div><section class="admin-tab-panel admin-full-page" id="adminTabDiamonds"><div class="admin-section-title"><h3>💎 Diamond & Membership Manager</h3><p>প্যাকেজ, দাম, স্টক, বিবরণ ও Store visibility নিয়ন্ত্রণ করুন।</p></div><div id="adminCatalogDiamonds"></div></section>
+<section class="admin-tab-panel admin-full-page" id="adminTabLikes"><div class="admin-section-title"><h3>👍 Like Packages Manager</h3><p>প্যাকেজ, দাম, স্টক, বিবরণ ও Store visibility নিয়ন্ত্রণ করুন।</p></div><div id="adminCatalogLikes"></div></section>
+<section class="admin-tab-panel admin-full-page" id="adminTabGuild"><div class="admin-section-title"><h3>🏆 Guild Services Manager</h3><p>Guild-এর প্রতিটি সার্ভিস আলাদাভাবে যোগ, সম্পাদনা, Pause বা বন্ধ করুন।</p></div><div id="adminCatalogGuild"></div></section></div></div></section><footer id="contact">© 2026 JOD X SHOP<br/><a href="https://wa.me/8801943991550" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">WhatsApp Support: 01943991550</a><br/>This is an independent fan-made storefront and is not affiliated with or endorsed by Garena or Free Fire.</footer><nav aria-label="Main navigation" class="bottom-nav"><a data-route="home" href="#home"><span class="nav-ico">⌂</span>Home</a><a data-route="leaderboard" href="#leaderboard"><span class="nav-ico">🏆</span>Leaderboard</a><a class="add-money" data-route="add-money" href="#add-money"><span class="nav-ico">＋</span>Add Money</a><a data-route="order-vault" href="#order-vault"><span class="nav-ico">📦</span>Orders</a><a data-route="account" href="#account"><span class="nav-ico">👤</span>Account</a></nav><script>
 function requestMoney(){location.hash='add-money';}
 let depositMethod='bKash';
 function setDepositAmount(n,el){document.getElementById('depositAmount').value=n;document.querySelectorAll('.amount-presets button').forEach(b=>b.classList.remove('active'));if(el)el.classList.add('active');}
@@ -1075,7 +1076,7 @@ function choose(name,button){let price='';if(button){const priceEl=button.closes
 const orderForm=document.getElementById('orderForm');if(orderForm)orderForm.addEventListener('submit',function(e){e.preventDefault();});
 </script><script>
 (function(){
-const valid=['home','shop','settings','add-money','diamonds','likes','passes','guild-services','leaderboard','rank-system','coming-soon','wallet','account','order','contact','freefire-panel','freefire-tournaments','panel-nonroot','panel-root','panel-iphone','panel-pc','panel-item-1','panel-item-2','panel-item-3','panel-item-4','panel-product-detail','admin','admin-main','admin-panels','admin-products','admin-soon','free-profile','free-guild','free-bio'];
+const valid=['home','shop','settings','add-money','diamonds','likes','passes','guild-services','leaderboard','rank-system','coming-soon','wallet','account','order','contact','freefire-panel','freefire-tournaments','panel-nonroot','panel-root','panel-iphone','panel-pc','panel-item-1','panel-item-2','panel-item-3','panel-item-4','panel-product-detail','admin','admin-main','admin-panels','admin-products','admin-diamonds','admin-likes','admin-guild','admin-soon','free-profile','free-guild','free-bio'];
 function route(){
  let key=(location.hash||'#home').slice(1);if(key==='')key='home';
  if(key==='freefire-panel'){location.replace('#panel-nonroot');return;}
