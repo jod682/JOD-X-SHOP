@@ -868,7 +868,58 @@ html[data-jod-theme="goldish"] body[class*="route-admin"] .admin-kpi,html[data-j
 html[data-jod-theme="goldish"] body[class*="route-admin"] .admin-side-link{color:#725521!important}
 html[data-jod-theme="goldish"] body[class*="route-admin"] .admin-side-link.is-active{background:#f4e4b9!important;color:#493512!important;border-color:#cba64e!important}
 </style>
-<script id="jod-admin-drawer-controller">(function(){function init(){var b=document.getElementById('jodAdminMenuToggle');if(!b)return;b.addEventListener('click',function(){var on=document.body.classList.toggle('jod-admin-menu-open');b.setAttribute('aria-expanded',String(on));b.textContent=on?'×':'☰';});document.addEventListener('click',function(e){if(!document.body.classList.contains('jod-admin-menu-open'))return;if(e.target.closest('.admin-sidebar')||e.target.closest('#jodAdminMenuToggle'))return;document.body.classList.remove('jod-admin-menu-open');b.setAttribute('aria-expanded','false');b.textContent='☰';});window.addEventListener('hashchange',function(){document.body.classList.remove('jod-admin-menu-open');b.setAttribute('aria-expanded','false');b.textContent='☰';});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();</script></head><body><div aria-label="JOD X SHOP cinematic introduction" class="cinematic-intro" id="cinematicIntro"><div class="intro-vignette"></div><div class="intro-light intro-light-a"></div><div class="intro-light intro-light-b"></div><div class="intro-content"><div class="intro-mark">J<span>✦</span></div><div class="intro-kicker">WELCOME TO THE ELITE ARENA</div><div class="intro-title">JOD <span>X SHOP</span></div><div class="intro-line"></div><div class="intro-sub">YOUR GAME. YOUR LEGACY.</div></div><button class="intro-skip" id="skipIntro" type="button">SKIP INTRO <span>↗</span></button><div class="intro-progress"><i></i></div></div><script id="jod-intro-single-safe-controller">
+<script id="jod-admin-drawer-controller">(function(){function init(){var b=document.getElementById('jodAdminMenuToggle');if(!b)return;b.addEventListener('click',function(){var on=document.body.classList.toggle('jod-admin-menu-open');b.setAttribute('aria-expanded',String(on));b.textContent=on?'×':'☰';});document.addEventListener('click',function(e){if(!document.body.classList.contains('jod-admin-menu-open'))return;if(e.target.closest('.admin-sidebar')||e.target.closest('#jodAdminMenuToggle'))return;document.body.classList.remove('jod-admin-menu-open');b.setAttribute('aria-expanded','false');b.textContent='☰';});window.addEventListener('hashchange',function(){document.body.classList.remove('jod-admin-menu-open');b.setAttribute('aria-expanded','false');b.textContent='☰';});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();</script>
+<style id="jod-admin-professional-layout-v2">
+/* Admin-only: calm, compact, responsive workspace; no decorative motion. */
+body.jod-neon-admin-route .admin-shell{min-height:100svh;grid-template-columns:252px minmax(0,1fr);background:#090f19}
+body.jod-neon-admin-route .admin-sidebar{height:100svh;overflow-y:auto;overscroll-behavior:contain;padding:18px 13px;gap:5px}
+body.jod-neon-admin-route .admin-workspace{min-width:0;width:100%;max-width:1680px;margin:0 auto;padding:22px clamp(14px,2.4vw,34px) 44px}
+body.jod-neon-admin-route .admin-topbar{position:relative;min-width:0;margin-bottom:20px;padding:0 0 16px;gap:12px}
+body.jod-neon-admin-route .admin-topbar h2{font-size:clamp(20px,2vw,26px);line-height:1.25}
+body.jod-neon-admin-route .admin-kpi-grid{gap:12px;margin:16px 0 20px}
+body.jod-neon-admin-route .admin-kpi,body.jod-neon-admin-route .admin-chart-card,body.jod-neon-admin-route .admin-quick-card{border-radius:12px;box-shadow:none}
+body.jod-neon-admin-route .admin-kpi{padding:15px}
+body.jod-neon-admin-route .admin-side-link{min-height:40px;padding:10px 11px;border-radius:8px;transition:none}
+body.jod-neon-admin-route .admin-side-link:hover{transform:none}
+body.jod-neon-admin-route .admin-workspace :where(input,select,textarea){max-width:100%;min-width:0;border-radius:8px}
+body.jod-neon-admin-route .admin-workspace :where(button,.btn){min-height:38px;border-radius:8px;box-shadow:none;transition:none}
+body.jod-neon-admin-route .admin-workspace :where(section,article,.card){scroll-margin-top:14px}
+body.jod-neon-admin-route .admin-workspace :where(img,canvas,svg){max-width:100%}
+body.jod-neon-admin-route .admin-workspace :where(table){width:100%;max-width:100%;border-collapse:collapse}
+@media(max-width:1050px){body.jod-neon-admin-route .admin-shell{grid-template-columns:220px minmax(0,1fr)}body.jod-neon-admin-route .admin-workspace{padding:18px 14px 36px}}
+@media(max-width:760px){
+ body.jod-neon-admin-route .admin-shell{display:block!important;min-height:100svh}
+ body.jod-neon-admin-route .admin-workspace{width:100%;padding:12px 11px 30px!important;overflow-x:clip}
+ body.jod-neon-admin-route .admin-topbar{display:flex;flex-wrap:wrap;align-items:center;margin-bottom:16px;padding-bottom:13px}
+ body.jod-neon-admin-route .admin-topbar h2{font-size:20px}
+ body.jod-neon-admin-route .admin-top-actions{width:auto;max-width:100%;flex-wrap:wrap}
+ body.jod-neon-admin-route .admin-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ body.jod-neon-admin-route .admin-overview-grid{grid-template-columns:minmax(0,1fr)}
+ body.jod-neon-admin-route .admin-kpi{padding:12px}
+ body.jod-neon-admin-route .admin-kpi strong{font-size:21px}
+ body.jod-neon-admin-route .admin-chart-card,body.jod-neon-admin-route .admin-quick-card{padding:13px}
+ body.jod-neon-admin-route .admin-bars{height:260px;min-height:230px;gap:6px;padding:20px 4px 6px}
+ body.jod-neon-admin-route .admin-workspace :where(.admin-catalog-card,.admin-catalog-add-grid){grid-template-columns:minmax(0,1fr)!important}
+ body.jod-neon-admin-route .admin-workspace :where(input,select,textarea){font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){body.jod-neon-admin-route *,body.jod-neon-admin-route *:before,body.jod-neon-admin-route *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script id="jod-admin-search-visibility">
+(function(){
+ function syncAdminRobots(){
+  const onAdmin=/^#admin(?:-|$)/.test(location.hash||'');
+  let meta=document.querySelector('meta[name="robots"]');
+  if(onAdmin){
+   if(!meta){meta=document.createElement('meta');meta.name='robots';document.head.appendChild(meta);}
+   meta.content='noindex, nofollow, noarchive';
+  }else if(meta&&meta.dataset.jodAdminOwned==='1'){meta.remove();}
+ }
+ document.addEventListener('DOMContentLoaded',syncAdminRobots);
+ window.addEventListener('hashchange',syncAdminRobots);
+ syncAdminRobots();
+})();
+</script>
+</head><body><div aria-label="JOD X SHOP cinematic introduction" class="cinematic-intro" id="cinematicIntro"><div class="intro-vignette"></div><div class="intro-light intro-light-a"></div><div class="intro-light intro-light-b"></div><div class="intro-content"><div class="intro-mark">J<span>✦</span></div><div class="intro-kicker">WELCOME TO THE ELITE ARENA</div><div class="intro-title">JOD <span>X SHOP</span></div><div class="intro-line"></div><div class="intro-sub">YOUR GAME. YOUR LEGACY.</div></div><button class="intro-skip" id="skipIntro" type="button">SKIP INTRO <span>↗</span></button><div class="intro-progress"><i></i></div></div><script id="jod-intro-single-safe-controller">
 (function(){
   var intro=document.getElementById('cinematicIntro');
   if(!intro)return;
