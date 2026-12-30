@@ -3619,51 +3619,102 @@ html[data-jod-theme="goldish"] .admin-experience-foot{border-color:#e4d3ac!impor
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
-<style id="jod-reference-five-icons-neon-finish">
-/* Reference-only adjustment: keep all five existing category cards and layout unchanged; tune only their icon appearance. */
-html[data-jod-theme="neon"] .category-shortcuts .category-icon,
-html[data-jod-theme="neon"] .panel-wide-chip .category-icon{
-  display:inline-grid!important;place-items:center!important;
-  width:58px!important;height:58px!important;flex:0 0 58px!important;
-  font-size:44px!important;line-height:1!important;
-  filter:drop-shadow(0 0 7px #43eaffbb) drop-shadow(0 0 15px #8c70ff77)!important;
-  animation:jodRefIconFloat 3s ease-in-out infinite!important;
+<style id="jod-reference-exact-visual-repair">
+/* Match the uploaded reference HTML: preserve the original tile geometry and emoji scale. */
+#shop .shop-category-wrap .category-shortcuts{
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:12px!important;margin:22px 0 14px!important;
 }
-html[data-jod-theme="neon"] .category-shortcuts .category-chip:nth-child(2) .category-icon{
-  filter:drop-shadow(0 0 8px #ff5b9fbb) drop-shadow(0 0 15px #ff5b9f66)!important;
+#shop .shop-category-wrap .category-chip{
+ min-height:126px!important;height:126px!important;padding:16px 9px!important;
+ flex-direction:column!important;justify-content:center!important;gap:10px!important;
+ font-size:15px!important;border-radius:14px!important;
 }
-html[data-jod-theme="neon"] .category-shortcuts .category-chip:nth-child(3) .category-icon{
-  filter:drop-shadow(0 0 8px #ffd45fbb) drop-shadow(0 0 15px #ffd45f66)!important;
+#shop .shop-category-wrap .category-icon{
+ width:auto!important;height:auto!important;flex:0 0 auto!important;
+ font-size:43px!important;line-height:1.15!important;
+ filter:drop-shadow(0 0 8px #42eaff99) drop-shadow(0 0 17px #a66bff66)!important;
+ animation:iconFloat 2.8s ease-in-out infinite!important;
 }
-html[data-jod-theme="neon"] .category-shortcuts .category-chip:nth-child(4) .category-icon{
-  filter:drop-shadow(0 0 8px #b68cffbb) drop-shadow(0 0 15px #8e69ff66)!important;
+#shop .shop-category-wrap .category-shortcuts .category-chip:nth-child(2) .category-icon{filter:drop-shadow(0 0 9px #ff4d9d) drop-shadow(0 0 18px #ff4d9d66)!important}
+#shop .shop-category-wrap .category-shortcuts .category-chip:nth-child(3) .category-icon{filter:drop-shadow(0 0 9px #b68cff) drop-shadow(0 0 18px #b68cff66)!important}
+#shop .shop-category-wrap .category-shortcuts .category-chip:nth-child(4) .category-icon{filter:drop-shadow(0 0 9px #ffd45e) drop-shadow(0 0 18px #ffd45e66)!important}
+#shop .shop-category-wrap .category-label{font-size:15px!important;line-height:1.3!important}
+#shop .shop-category-wrap .panel-wide-chip{
+ display:flex!important;width:calc((100% - 12px)/4)!important;max-width:calc((100% - 12px)/4)!important;
+ min-height:126px!important;height:126px!important;margin:0 auto 20px!important;
+ padding:16px 9px!important;flex-direction:column!important;justify-content:center!important;gap:10px!important;
+ font-size:15px!important;
 }
-@keyframes jodRefIconFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.045)}}
+#shop .shop-category-wrap .panel-wide-chip .category-icon{font-size:43px!important}
+#shop .shop-category-wrap .panel-wide-chip .category-copy{align-items:center!important}
+#shop .shop-category-wrap .panel-wide-chip .category-label,
+#shop .shop-category-wrap .panel-wide-chip .category-desc{text-align:center!important}
 @media(max-width:760px){
- html[data-jod-theme="neon"] .category-shortcuts .category-icon,
- html[data-jod-theme="neon"] .panel-wide-chip .category-icon{
-  width:52px!important;height:52px!important;flex-basis:52px!important;font-size:40px!important;
- }
+ #shop .shop-category-wrap .category-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ #shop .shop-category-wrap .category-chip{min-height:116px!important;height:116px!important}
+ #shop .shop-category-wrap .category-icon{font-size:40px!important}
+ #shop .shop-category-wrap .category-label{font-size:14px!important}
+ #shop .shop-category-wrap .panel-wide-chip{width:calc((100% - 9px)/2)!important;max-width:calc((100% - 9px)/2)!important;min-height:116px!important;height:116px!important;margin:0 auto 20px!important}
+ #shop .shop-category-wrap .panel-wide-chip .category-icon{font-size:40px!important}
 }
-/* Neon accents for Admin only; no card sizing, spacing, or page-layout changes. */
-html[data-jod-theme="neon"] body[class*="route-admin"] .admin-sidebar{
- border-color:#24566b!important;background:linear-gradient(180deg,#0b1d2d,#080e19)!important;
+@media(max-width:480px){
+ #shop .shop-category-wrap .category-chip{min-height:110px!important;height:110px!important;padding:13px 6px!important}
+ #shop .shop-category-wrap .category-icon{font-size:38px!important}
+ #shop .shop-category-wrap .category-label{font-size:13px!important}
+ #shop .shop-category-wrap .panel-wide-chip{min-height:110px!important;height:110px!important;padding:13px 6px!important}
+ #shop .shop-category-wrap .panel-wide-chip .category-icon{font-size:38px!important}
 }
-html[data-jod-theme="neon"] body[class*="route-admin"] .admin-side-link:hover,
-html[data-jod-theme="neon"] body[class*="route-admin"] .admin-side-link.active{
- color:#aaf8ff!important;border-color:#287b98!important;
- background:linear-gradient(110deg,#0c3042,#171632)!important;
- box-shadow:0 0 13px #20dfff20!important;
+/* Restore the original full-screen cinematic intro: no boxed card around the logo/text. */
+.cinematic-intro{position:fixed!important;inset:0!important;display:grid!important;place-items:center!important;padding:0!important}
+.intro-content{
+ width:auto!important;max-width:none!important;min-width:0!important;
+ padding:24px!important;margin:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;backdrop-filter:none!important;box-shadow:none!important;
 }
-html[data-jod-theme="neon"] body[class*="route-admin"] .admin-orb-icon{
- color:#dffcff!important;border-color:#55edff!important;
- box-shadow:0 0 18px #00dfff66!important;
+.intro-mark{margin:0 auto 24px!important}
+.intro-title{white-space:nowrap!important}
+@media(max-width:480px){.intro-content{padding:18px 12px!important}.intro-title{font-size:clamp(38px,10vw,62px)!important}}
+/* Keep the two theme palettes strictly isolated. */
+html[data-jod-theme="neon"] .cinematic-intro{background:#050810!important;color:#f2fbff!important}
+html[data-jod-theme="neon"] .intro-vignette{background:radial-gradient(ellipse at center,#07334b 0,#10182a 34%,#050810 75%)!important}
+html[data-jod-theme="neon"] .intro-mark{background:transparent!important;border-color:#39eaff!important;color:#eaffff!important}
+html[data-jod-theme="neon"] .intro-kicker,html[data-jod-theme="neon"] .intro-sub{color:#6eeaff!important}
+html[data-jod-theme="neon"] .intro-title{color:#f2fbff!important}
+html[data-jod-theme="neon"] .intro-title span{background:linear-gradient(100deg,#efffff,#34dcff,#a5a0ff)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+html[data-jod-theme="goldish"] .cinematic-intro{background:radial-gradient(ellipse at 50% 45%,#fffdf6 0,#f7edda 48%,#e8d5a8 100%)!important;color:#493516!important}
+html[data-jod-theme="goldish"] .intro-vignette{background:radial-gradient(ellipse at center,#fff9e9 0,#f3e2b5 52%,#e8d39c 100%)!important}
+html[data-jod-theme="goldish"] .intro-light-a{background:#e8bd58!important;opacity:.23!important}
+html[data-jod-theme="goldish"] .intro-light-b{background:#fff4d4!important;opacity:.32!important}
+html[data-jod-theme="goldish"] .intro-mark{background:radial-gradient(circle,#fffdf5,#f2dfad)!important;border-color:#c49b45!important;color:#795719!important}
+html[data-jod-theme="goldish"] .intro-kicker,html[data-jod-theme="goldish"] .intro-sub{color:#80632b!important}
+html[data-jod-theme="goldish"] .intro-title{color:#493516!important;text-shadow:none!important}
+html[data-jod-theme="goldish"] .intro-title span{background:linear-gradient(100deg,#8c6115,#d8b45b,#fff0b8,#a9781e)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+/* Every purchase action follows the active theme, not a generic white button style. */
+html[data-jod-theme="neon"] body :where(.btn,.buy-now,.buy-btn,.panel-buy-now,.checkout-submit,.panel-option button,.package-card button,.product-card button){
+ background:linear-gradient(110deg,#00c9b7,#36eaff 55%,#9b8cff)!important;color:#06131a!important;
+ border:1px solid #45eaff!important;box-shadow:0 0 12px #32e6ff66,0 0 25px #8b5cff33!important;
+ text-shadow:0 0 8px #fff7!important;
 }
-html[data-jod-theme="neon"] body[class*="route-admin"] .admin-page-top span,
-html[data-jod-theme="neon"] body[class*="route-admin"] .jod-admin-view-title{
- color:#72efff!important;text-shadow:0 0 10px #20dfff33!important;
+html[data-jod-theme="goldish"] body :where(.btn,.buy-now,.buy-btn,.panel-buy-now,.checkout-submit,.panel-option button,.package-card button,.product-card button){
+ background:linear-gradient(110deg,#c69b43 0%,#f8edce 48%,#d4ae5c 100%)!important;color:#39290f!important;
+ border:1px solid #b98c35!important;box-shadow:0 0 0 2px #fff8e9,0 0 0 4px #d5b66f88,0 5px 18px #9d742c35!important;
 }
-@media(prefers-reduced-motion:reduce){html[data-jod-theme="neon"] .category-shortcuts .category-icon,html[data-jod-theme="neon"] .panel-wide-chip .category-icon{animation:none!important}}
+/* Orders: keep the count/empty state at the top and navigation/support actions at the bottom. */
+#order-vault .panel-inner{display:flex!important;flex-direction:column!important;min-height:560px!important}
+#order-vault .jod-order-vault-heading,#order-vault .jod-order-summary{flex:0 0 auto!important}
+#order-vault .order-history-list{flex:1 1 auto!important;min-height:280px!important;margin:14px 0!important;display:flex!important;align-items:flex-start!important;justify-content:flex-start!important}
+#order-vault .jod-orders-empty{width:100%!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;text-align:left!important;margin:0!important}
+#order-vault .panel-inner>a.btn{margin-top:auto!important;align-self:flex-start!important}
+#order-vault .jod-orders-empty strong{order:0!important;margin:0 0 8px!important}
+#order-vault .jod-orders-empty span{order:1!important}
+@media(max-width:600px){#order-vault .panel-inner{min-height:590px!important}#order-vault .order-history-list{min-height:330px!important}}
+/* Admin keeps a separate theme palette and never inherits storefront Goldish styles in Neon mode. */
+html[data-jod-theme="neon"] .admin-sidebar{background:linear-gradient(180deg,#0b1d2d,#080e19)!important;border-color:#24566b!important}
+html[data-jod-theme="neon"] .admin-side-link.active,html[data-jod-theme="neon"] .admin-side-link:hover{background:linear-gradient(110deg,#0c3042,#171632)!important;color:#aaf8ff!important;border-color:#287b98!important;box-shadow:0 0 13px #20dfff20!important}
+html[data-jod-theme="goldish"] .admin-sidebar{background:linear-gradient(180deg,#fffdf6,#f0e3c4)!important;border-color:#d8bd7b!important;color:#493516!important}
+html[data-jod-theme="goldish"] .admin-side-link.active,html[data-jod-theme="goldish"] .admin-side-link:hover{background:linear-gradient(110deg,#fff4d4,#e8d19b)!important;color:#76551b!important;border-color:#c9a85e!important;box-shadow:0 0 14px #c69a4d33!important}
+@media(prefers-reduced-motion:reduce){.category-icon,.intro-content,.intro-mark{animation:none!important}}
 </style>
 
 </body></html>
