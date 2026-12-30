@@ -1476,6 +1476,7 @@ html[data-jod-theme="goldish"] #jodNeonAdminGate:after{
  }
  async function saveSetting(key,data){
   if(!client||!admin||!currentUser){say('Admin login ছাড়া Neon Cloud-এ সেভ করা যাবে না।');return false;}
+  window.jodAdminSaveSetting=saveSetting;
   const {error}=await client.from('site_settings').upsert({setting_key:key,data:data,updated_by:currentUser.id},{onConflict:'setting_key'});
   if(error){console.error('Neon setting save failed:',error);say('Neon Cloud save হয়নি: '+error.message);return false;}
   say('পরিবর্তন Neon Cloud-এ সংরক্ষিত হয়েছে।');return true;
@@ -1483,17 +1484,17 @@ html[data-jod-theme="goldish"] #jodNeonAdminGate:after{
  async function loadCloud(){
   if(!client)return;
   try{
-   const {data,error}=await client.from('site_settings').select('setting_key,data').in('setting_key',['panelStatus','shopPackages']);
+   const {data,error}=await client.from('site_settings').select('setting_key,data').in('setting_key',['panelStatus','shopPackages','storeCatalog']);
    if(error)throw error;
    let hasPanel=false,hasShop=false;
    for(const row of (data||[])){
     if(row.setting_key==='panelStatus'&&row.data){remotePanel=row.data;hasPanel=true;}
-    if(row.setting_key==='shopPackages'&&row.data){remoteShop=row.data;hasShop=true;}
+    if(row.setting_key==='shopPackages'&&row.data){remoteShop=row.data;hasShop=true;}if(row.setting_key==='storeCatalog'&&row.data&&window.jodApplyStoreCatalog){window.jodApplyStoreCatalog(row.data);window.jodStoreCatalogReady=true;}
    }
    applyRemote();
    if(admin){
     if(!hasPanel){const local=getPanelLocal();if(local&&Object.keys(local).length)await saveSetting('panelStatus',local);}
-    if(!hasShop){const local=getShopLocal();if(local&&Object.keys(local).length)await saveSetting('shopPackages',local);}
+    if(!hasShop){const local=getShopLocal();if(local&&Object.keys(local).length)await saveSetting('shopPackages',local);}if(!data.some(row=>row.setting_key==='storeCatalog')&&window.jodSeedStoreCatalog){const catalog=window.jodSeedStoreCatalog();await saveSetting('storeCatalog',catalog);window.jodApplyStoreCatalog(catalog);}
    }
   }catch(error){console.error('Neon settings load failed:',error);say('Neon Database পড়া যায়নি: '+(error.message||error));}
  }
@@ -3136,4 +3137,83 @@ footer#contact a{display:inline-block!important;max-width:100%!important;overflo
 @media(max-width:480px){.wallet-stats{grid-template-columns:repeat(3,minmax(0,1fr))!important}.wallet-stats>div{padding:12px 7px!important}.wallet-stats small{font-size:9px!important}.wallet-stats b{font-size:14px!important}.wallet-balance-card{min-height:138px!important}#order-vault .jod-order-summary button{margin-left:0!important}}
 @media(prefers-reduced-motion:reduce){#order-vault .jod-orders-live i{animation:none!important}}
 </style>
-</body></html>
+<script id="jod-live-store-catalog">
+(function(){
+ const groups={diamonds:{host:'adminCatalogDiamonds',store:'diamonds',label:'Diamond'},passes:{host:'adminCatalogDiamonds',store:'passes',label:'Membership'},likes:{host:'adminCatalogLikes',store:'likes',label:'Like'},guild:{host:'adminCatalogGuild',store:'guild-services',label:'Guild'}};
+ let catalog=null;
+ const money=v=>{const n=Number(v);return Number.isFinite(n)?'৳ '+n.toLocaleString('en-US',{maximumFractionDigits:2}):String(v||'৳ 0')};
+ const num=v=>{const m=String(v||'').replace(/,/g,'').match(/(\d+(?:\.\d+)?)(?!.*\d)/);return m?Number(m[1]):0};
+ const text=(el,sel)=>el.querySelector(sel)?.textContent?.trim()||'';
+ function cardsFor(key){const host=document.querySelector('#'+key+' .grid');return host?Array.from(host.querySelectorAll(':scope > .card')):[];}
+ function readDefaults(){
+  const out={};
+  Object.keys(groups).forEach(key=>{
+   const store=groups[key].store;
+   out[key]=cardsFor(store).map((card,i)=>({id:key+'-'+(i+1),name:text(card,'h3')||groups[key].label+' package',description:text(card,'p'),price:num(text(card,'.price')),icon:text(card,'.symbol')||({diamonds:'💎',passes:'🎟️',likes:'👍',guild:'🏆'}[key]),status:'active',stock:-1,tag:text(card,'.tag')||groups[key].label.toUpperCase()}));
+  });
+  return out;
+ }
+ function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+ function renderStore(){
+  if(!catalog)return;
+  Object.keys(groups).forEach(key=>{
+   const host=document.querySelector('#'+groups[key].store+' .grid');if(!host)return;
+   host.textContent='';
+   (catalog[key]||[]).forEach(item=>{
+    const card=document.createElement('article');card.className='card';card.dataset.catalogId=item.id;
+    const icon=document.createElement('div');icon.className='symbol';icon.textContent=item.icon||'💎';
+    const tag=document.createElement('div');tag.className='tag';tag.textContent=item.tag||groups[key].label.toUpperCase();
+    const title=document.createElement('h3');title.textContent=item.name;
+    const desc=document.createElement('p');desc.textContent=item.description||'';
+    const price=document.createElement('div');price.className='price';price.textContent=money(item.price);
+    card.append(icon,tag,title,desc,price);
+    if(item.status==='active'&&(Number(item.stock)<0||Number(item.stock)>0)){
+     const buy=document.createElement('button');buy.className='btn';buy.type='button';buy.textContent='BUY NOW';buy.addEventListener('click',()=>choose(item.name,buy));card.append(buy);
+    }else{
+     const state=document.createElement('span');state.className='btn secondary';state.style.cssText='display:block;text-align:center;opacity:.7';state.textContent=item.status==='paused'?'PAUSED':(Number(item.stock)===0?'OUT OF STOCK':'UNAVAILABLE');card.append(state);
+    }
+    host.append(card);
+   });
+  });
+ }
+ function adminCard(key,item,index){
+  const wrap=document.createElement('div');wrap.className='admin-catalog-card'+(item.status==='paused'?' is-paused':'')+(item.status==='disabled'?' is-disabled':'');wrap.dataset.index=String(index);
+  const make=(label,cls,value,type='text')=>{const box=document.createElement('label');box.textContent=label;const input=document.createElement('input');input.className=cls;input.type=type;input.value=value??'';box.append(input);return box;};
+  const name=make('PACKAGE / SERVICE NAME','catalog-name',item.name);name.classList.add('admin-catalog-name');
+  const price=make('PRICE (৳)','catalog-price',item.price,'number');price.querySelector('input').min='0';price.querySelector('input').step='0.01';
+  const stock=make('STOCK (−1 = UNLIMITED)','catalog-stock',item.stock??-1,'number');stock.querySelector('input').step='1';
+  const statusBox=document.createElement('label');statusBox.textContent='VISIBILITY / STATUS';const status=document.createElement('select');status.className='catalog-status';[['active','Active'],['paused','Paused'],['disabled','Off / Hidden']].forEach(([v,t])=>{const o=new Option(t,v);status.append(o)});status.value=item.status||'active';statusBox.append(status);
+  const actions=document.createElement('div');actions.className='admin-catalog-actions';const save=document.createElement('button');save.className='btn';save.type='button';save.textContent='SAVE';save.onclick=()=>{const arr=catalog[key]||[],x=arr[index];x.name=name.querySelector('input').value.trim();x.price=Number(price.querySelector('input').value);x.stock=Number(stock.querySelector('input').value);x.status=status.value;if(!x.name||!Number.isFinite(x.price)||x.price<0||!Number.isInteger(x.stock)||x.stock< -1){alert('নাম, সঠিক দাম এবং stock দিন। Stock -1 হলে unlimited.');return;}persist();};const del=document.createElement('button');del.className='btn secondary';del.type='button';del.textContent='DELETE';del.onclick=()=>{if(!confirm('এই package/service মুছে ফেলবেন?'))return;catalog[key].splice(index,1);persist();};actions.append(save,del);
+  wrap.append(name,price,stock,statusBox,actions);
+  const desc=make('DESCRIPTION','catalog-description',item.description);desc.style.gridColumn='1/-1';wrap.append(desc);
+  const icon=make('ICON / EMOJI','catalog-icon',item.icon||'💎');wrap.append(icon);
+  const tag=make('CATEGORY LABEL','catalog-tag',item.tag||'');wrap.append(tag);
+  return wrap;
+ }
+ function renderAdmin(){
+  if(!catalog)return;
+  Object.keys(groups).forEach(key=>{
+   const host=document.getElementById(groups[key].host);if(!host)return;
+   if(key==='passes'&&host.dataset.membershipRendered)return;
+   if(key==='passes')host.dataset.membershipRendered='1';
+   const wrap=document.createElement('div');
+   const toolbar=document.createElement('div');toolbar.className='admin-catalog-toolbar';const summary=document.createElement('b');summary.textContent=(catalog[key]||[]).length+' '+groups[key].label+' packages';toolbar.append(summary);
+   const list=document.createElement('div');list.className='admin-catalog-list';(catalog[key]||[]).forEach((item,i)=>list.append(adminCard(key,item,i)));
+   const add=document.createElement('div');add.className='admin-catalog-add';const heading=document.createElement('h4');heading.textContent='＋ Add new '+groups[key].label+' package';const grid=document.createElement('div');grid.className='admin-catalog-add-grid';
+   const field=(label,cls,placeholder,type='text')=>{const box=document.createElement('label');box.textContent=label;const input=document.createElement('input');input.className=cls;input.placeholder=placeholder;input.type=type;box.append(input);return box;};
+   const nm=field('NAME','new-name','Package name'),pr=field('PRICE (৳)','new-price','0','number'),st=field('STOCK','new-stock','-1 = unlimited','number'),ds=field('DESCRIPTION','new-description','Short details');
+   const addBtn=document.createElement('button');addBtn.className='btn';addBtn.type='button';addBtn.textContent='ADD PACKAGE';addBtn.onclick=()=>{const name=nm.querySelector('input').value.trim(),price=Number(pr.querySelector('input').value),stock=Number(st.querySelector('input').value),description=ds.querySelector('input').value.trim();if(!name||!Number.isFinite(price)||price<0||!Number.isInteger(stock)||stock< -1){alert('Package name, valid price and stock দিন।');return;}catalog[key].push({id:key+'-'+Date.now().toString(36),name,price,stock,description,icon:key==='diamonds'?'💎':key==='likes'?'👍':key==='guild'?'🏆':'🎟️',tag:groups[key].label.toUpperCase(),status:'active'});persist();};
+   grid.append(nm,pr,st,ds,addBtn);const hint=document.createElement('p');hint.className='admin-catalog-hint';hint.textContent='Stock -1 = unlimited. Paused / Off package customer storefront-এ কেনা যাবে না।';add.append(heading,grid,hint);wrap.append(toolbar,list,add);host.append(wrap);
+  });
+ }
+ function persist(){
+  renderAdmin();renderStore();
+  if(window.jodAdminSaveSetting){window.jodAdminSaveSetting('storeCatalog',catalog).then(ok=>{if(!ok)alert('Neon-এ save হয়নি। আবার চেষ্টা করুন।');});}
+  else alert('Admin Neon save connection এখনো প্রস্তুত হয়নি।');
+ }
+ window.jodSeedStoreCatalog=readDefaults;
+ window.jodApplyStoreCatalog=data=>{if(!data||typeof data!=='object')return;catalog={diamonds:Array.isArray(data.diamonds)?data.diamonds:[],passes:Array.isArray(data.passes)?data.passes:[],likes:Array.isArray(data.likes)?data.likes:[],guild:Array.isArray(data.guild)?data.guild:[]};renderStore();renderAdmin();};
+ window.jodRenderStoreAdmin=renderAdmin;
+ document.addEventListener('DOMContentLoaded',()=>{if(!catalog){catalog=readDefaults();renderStore();renderAdmin();}});
+})();
+</script></body></html>
