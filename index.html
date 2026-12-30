@@ -1898,6 +1898,7 @@ html[data-jod-theme="goldish"] #jodNeonAdminGate:after{
   document.querySelectorAll('[data-admin-link]').forEach(a=>a.classList.toggle('is-active',a.dataset.adminLink===key));
   const title=document.getElementById('adminPageHeading');
   if(title)title.textContent=({admin:'Overview','admin-main':'Store operations','admin-panels':'Panel catalogue','admin-products':'Store catalogue','admin-diamonds':'Diamond packages','admin-likes':'Like packages','admin-guild':'Guild services','admin-icons':'Icons','admin-soon':'Reports & audit'})[key]||'Admin Console';
+  if(key==='admin-main')window.jodAdminShowView?.(window.jodAdminCurrentView||'customers');
  });
  window.addEventListener('jod:refresh-wallet',jodLoadAccountData);
  window.submitDepositRequest=async function(){
