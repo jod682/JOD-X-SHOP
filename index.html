@@ -984,7 +984,7 @@ html[data-jod-theme="goldish"] .jod-guest-rank-prompt span{color:#735a31}
     }
   }catch(e){}
   function enabled(){try{return localStorage.getItem(PREF)==='1';}catch(e){return false;}}
-  function isAdminHome(){return (location.hash||'')===''||(location.hash||'')==='#admin';}
+  function isAdminHome(){return (location.hash||'')==='#admin';}
   function closeIntro(){
     document.documentElement.classList.remove('jod-admin-intro-on');
     if(intro){intro.classList.add('hide');intro.style.setProperty('display','none','important');intro.style.setProperty('pointer-events','none','important');intro.style.setProperty('opacity','0','important');intro.style.setProperty('visibility','hidden','important');}
