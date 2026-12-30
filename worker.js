@@ -2,7 +2,7 @@ const API_ORIGIN = "https://br-crimson-mouse-bssbegbr-jodxshopapi.compute.c-7.ap
 const DATA_API_BASE = "https://ep-floral-dust-bsjk00et.apirest.c-7.ap-southeast-1.aws.neon.tech/neondb/rest/v1";
 
 const ALLOWED_ORIGINS = new Set([
-  "https://jod-x-shop.mojumdershahin040.workers.dev"
+  "https://jod-x-shop.jodxshop.workers.dev"
 ]);
 
 function securityHeaders(headers = new Headers()) {
