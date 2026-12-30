@@ -4374,3 +4374,28 @@ html[data-jod-theme="goldish"] footer#contact{color:#806a43!important;border-col
 /* Intro disabled: never let the full-screen intro block the shop or Admin Panel. */
 #cinematicIntro,#cinematicIntro *{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;animation:none!important;transition:none!important}
 </style>
+
+
+<script id="jod-intro-hard-disable">
+(function(){
+  try{localStorage.setItem('jodAdminIntroEnabled','0');}catch(e){}
+  function removeIntro(){
+    var intro=document.getElementById('cinematicIntro');
+    if(intro){intro.remove();}
+    document.documentElement.classList.add('jod-intro-disabled');
+  }
+  removeIntro();
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',removeIntro,{once:true});
+  window.addEventListener('pageshow',removeIntro);
+  window.addEventListener('hashchange',removeIntro);
+  document.addEventListener('click',function(e){
+    var link=e.target&&e.target.closest&&e.target.closest('a[href="#admin"],[data-admin-intro-link]');
+    if(link)removeIntro();
+  },true);
+})();
+</script>
+<style id="jod-intro-hard-disable-css">
+html.jod-intro-disabled #cinematicIntro,
+html.jod-intro-disabled .cinematic-intro,
+#cinematicIntro{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;animation:none!important;transition:none!important}
+</style>
