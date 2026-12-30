@@ -4097,7 +4097,7 @@ html[data-jod-theme="goldish"] #cinematicIntro .intro-progress i{background:line
   if(!Number.isFinite(amount)||amount<=0){alert('প্যাকেজের সঠিক দাম পাওয়া যায়নি। আবার প্যাকেজ নির্বাচন করুন।');return;}
   let note=null;
   if(selectedMethod!=='Wallet'){
-   const senderNumber=sender.value.replace(/\D/g,'');
+   const senderNumber=sender.value.trim();
    const transactionId=trx.value.trim();
    if(!/^01[3-9][0-9]{8}$/.test(senderNumber)){senderError.textContent='ভুল নম্বর। বাংলাদেশের সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন (01XXXXXXXXX)।';sender.focus();return;}
    if(!/^[A-Za-z0-9]{8,16}$/.test(transactionId)){trxError.textContent='ভুল Transaction ID। ৮–১৬ অক্ষরের ইংরেজি অক্ষর/সংখ্যা দিয়ে সঠিক TrxID দিন।';trx.focus();return;}
