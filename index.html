@@ -919,29 +919,69 @@ body.jod-neon-admin-route .admin-workspace :where(table){width:100%;max-width:10
  syncAdminRobots();
 })();
 </script>
-</head><body><div aria-label="JOD X SHOP cinematic introduction" class="cinematic-intro" id="cinematicIntro"><div class="intro-vignette"></div><div class="intro-light intro-light-a"></div><div class="intro-light intro-light-b"></div><div class="intro-content"><div class="intro-mark">J<span>✦</span></div><div class="intro-kicker">WELCOME TO THE ELITE ARENA</div><div class="intro-title">JOD <span>X SHOP</span></div><div class="intro-line"></div><div class="intro-sub">YOUR GAME. YOUR LEGACY.</div></div><button class="intro-skip" id="skipIntro" type="button">SKIP INTRO <span>↗</span></button><div class="intro-progress"><i></i></div></div><script id="jod-intro-single-safe-controller">
+<style id="jod-clean-theme-switch-and-intro-replay">
+.nav.neon-header>.jod-theme-switch{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;gap:13px;font-size:12px;letter-spacing:1.5px}
+.jod-theme-switch button{padding:8px 2px;color:#93a7ba;font-size:inherit;letter-spacing:inherit;transition:color .2s,text-shadow .2s}
+.jod-theme-switch button.active{color:#63edff;text-shadow:0 0 10px #35eaff66}
+.jod-theme-switch span{color:#6b8298;font-size:13px}
+.jod-intro-replay{position:absolute;left:50%;top:calc(50% + 23px);transform:translateX(-50%);border:0;background:transparent;padding:2px 4px;color:#a7bacd;font:800 8px/1.2 system-ui;letter-spacing:1.25px;cursor:pointer;white-space:nowrap}
+.jod-intro-replay:hover{color:var(--cyan);text-shadow:0 0 9px currentColor}
+html[data-jod-theme="goldish"] .jod-theme-switch button{color:#9b7b43}
+html[data-jod-theme="goldish"] .jod-theme-switch button.active{color:#b88628;text-shadow:0 0 8px #e4c36d99}
+html[data-jod-theme="goldish"] .jod-theme-switch span{color:#c5a65f}
+html[data-jod-theme="goldish"] .jod-intro-replay{color:#9b742c}
+html[data-jod-theme="goldish"] .jod-intro-replay:hover{color:#c08d2e}
+@media(max-width:760px){
+ .nav.neon-header>.jod-theme-switch{left:50%;top:50%;gap:8px;font-size:10px}
+ .jod-intro-replay{top:calc(50% + 21px);font-size:7px}
+ .nav.neon-header .header-actions{gap:5px}
+}
+@media(max-width:520px){
+ .nav.neon-header>.jod-theme-switch{top:8px;left:auto;right:10px;transform:none}
+ .jod-intro-replay{top:30px;left:auto;right:10px;transform:none}
+ .nav.neon-header .header-actions{margin-top:24px}
+}
+</style></head><body><div aria-label="JOD X SHOP cinematic introduction" class="cinematic-intro" id="cinematicIntro"><div class="intro-vignette"></div><div class="intro-light intro-light-a"></div><div class="intro-light intro-light-b"></div><div class="intro-content"><div class="intro-mark">J<span>✦</span></div><div class="intro-kicker">WELCOME TO THE ELITE ARENA</div><div class="intro-title">JOD <span>X SHOP</span></div><div class="intro-line"></div><div class="intro-sub">YOUR GAME. YOUR LEGACY.</div></div><button class="intro-skip" id="skipIntro" type="button">SKIP INTRO <span>↗</span></button><div class="intro-progress"><i></i></div></div><script id="jod-intro-single-safe-controller">
 (function(){
   var intro=document.getElementById('cinematicIntro');
   if(!intro)return;
-  var closed=false;
+  var closed=false, timer=null;
   function closeIntro(){
     if(closed)return;closed=true;
     intro.classList.add('hide');
     intro.style.setProperty('pointer-events','none','important');
     intro.style.setProperty('opacity','0','important');
     intro.style.setProperty('visibility','hidden','important');
-    window.setTimeout(function(){if(intro.parentNode)intro.parentNode.removeChild(intro);},900);
+    if(timer)clearTimeout(timer);
   }
+  function replayIntro(){
+    closed=false;
+    if(timer)clearTimeout(timer);
+    intro.classList.remove('hide');
+    intro.style.removeProperty('pointer-events');
+    intro.style.removeProperty('opacity');
+    intro.style.removeProperty('visibility');
+    var content=intro.querySelector('.intro-content'),progress=intro.querySelector('.intro-progress i');
+    [content,progress].forEach(function(el){
+      if(!el)return;
+      el.style.animation='none';
+      void el.offsetWidth;
+      el.style.removeProperty('animation');
+    });
+    var skip=document.getElementById('skipIntro');
+    if(skip)skip.onclick=closeIntro;
+    timer=setTimeout(closeIntro,4700);
+  }
+  window.jodReplayIntro=replayIntro;
   var skip=document.getElementById('skipIntro');
-  if(skip)skip.addEventListener('click',closeIntro,{once:true});
-  window.addEventListener('keydown',function(e){if(e.key==='Escape')closeIntro();},{once:true});
-  window.setTimeout(closeIntro,3500);
-  window.setTimeout(closeIntro,4700);
+  if(skip)skip.addEventListener('click',closeIntro);
+  window.addEventListener('keydown',function(e){if(e.key==='Escape')closeIntro();});
+  timer=setTimeout(closeIntro,4700);
 })();
 </script>
 <header><div class="nav neon-header">
 <div class="logo">JOD <span>X SHOP</span></div>
-<div class="jod-theme-switch" role="group" aria-label="Website theme"><button type="button" data-theme-choice="neon" onclick="jodSetTheme('neon')">NEON</button><span>/</span><button type="button" data-theme-choice="goldish" onclick="jodSetTheme('goldish')">GOLDISH</button></div><div class="header-actions">
+<div class="jod-theme-switch" role="group" aria-label="Website theme"><button type="button" data-theme-choice="neon" onclick="jodSetTheme('neon')">NEON</button><span>/</span><button type="button" data-theme-choice="goldish" onclick="jodSetTheme('goldish')">GOLDISH</button></div><button class="jod-intro-replay" type="button" onclick="window.jodReplayIntro&&window.jodReplayIntro()">REPLAY INTRO</button><div class="header-actions">
 <a class="header-login" id="jodHeaderLogin" href="#account" aria-label="Login">LOGIN</a>
 <a class="header-wallet" data-route="wallet" href="#wallet"><span class="wallet-icon">◈</span><span class="wallet-text"><b>MY WALLET</b><small>৳ 0.00</small></span></a>
 <button aria-pressed="false" class="gravity-toggle" id="gravityToggle" type="button"><span class="dot"></span><span id="gravityLabel">GRAVITY: OFF</span></button>
