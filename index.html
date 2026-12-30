@@ -1210,9 +1210,9 @@ html[data-jod-theme="goldish"] .jod-guest-rank-prompt span{color:#735a31}
         </div>
         <p class="jod-payment-instruction">পেমেন্ট সম্পন্ন করার পর নিচে যে নম্বর থেকে টাকা পাঠিয়েছেন এবং Transaction ID দিন।</p>
         <label for="jodSenderNumber">আপনার পেমেন্ট করা নম্বর *</label>
-        <input id="jodSenderNumber" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" />
+        <input id="jodSenderNumber" inputmode="tel" autocomplete="tel" maxlength="11" autocomplete="tel" placeholder="01XXXXXXXXX" /><small id="jodSenderError" role="alert" style="display:block;min-height:17px;color:#ff8585;font-size:12px"></small>
         <label for="jodTransactionId">Transaction ID (TRXID) *</label>
-        <input id="jodTransactionId" autocomplete="off" autocapitalize="characters" placeholder="Enter Transaction ID" />
+        <input id="jodTransactionId" autocomplete="off" autocapitalize="characters" maxlength="16" placeholder="Enter Transaction ID" /><small id="jodTrxError" role="alert" style="display:block;min-height:17px;color:#ff8585;font-size:12px"></small>
       </div>
       <div class="jod-payment-security">🛡️ পেমেন্ট যাচাই না হওয়া পর্যন্ত অর্ডার Pending থাকবে। OTP, PIN বা পাসওয়ার্ড কখনো দেবেন না।</div>
       <button class="btn jod-payment-submit" id="jodPaymentSubmit" type="submit">PLACE ORDER</button>
@@ -4033,6 +4033,10 @@ html[data-jod-theme="goldish"] #cinematicIntro .intro-progress i{background:line
  const uidInput=page.querySelector('#jodPaymentUid');
  const uidCheck=page.querySelector('#jodCheckUid');
  const uidResult=page.querySelector('#jodUidLookupResult');
+ const senderError=page.querySelector('#jodSenderError');
+ const trxError=page.querySelector('#jodTrxError');
+ sender.addEventListener('input',()=>{senderError.textContent='';});
+ trx.addEventListener('input',()=>{trxError.textContent='';});
  window.jodVerifiedFreeFireUid=null;
  uidInput.addEventListener('input',()=>{window.jodVerifiedFreeFireUid=null;uidResult.textContent='UID পরিবর্তন হয়েছে। আবার CHECK UID করুন।';uidResult.style.color='var(--muted)';});
  uidCheck.addEventListener('click',async()=>{
@@ -4089,8 +4093,8 @@ html[data-jod-theme="goldish"] #cinematicIntro .intro-progress i{background:line
   if(selectedMethod!=='Wallet'){
    const senderNumber=sender.value.replace(/\D/g,'');
    const transactionId=trx.value.trim();
-   if(!/^01[3-9][0-9]{8}$/.test(senderNumber)){alert('বাংলাদেশি মোবাইল নম্বর ঠিক ১১ সংখ্যার হতে হবে (01XXXXXXXXX)।');sender.focus();return;}
-   if(!/^[A-Za-z0-9]{8,16}$/.test(transactionId)){alert('Transaction ID ৮–১৬ অক্ষরের ইংরেজি অক্ষর/সংখ্যা দিয়ে লিখুন। সঠিক TrxID দিন।');trx.focus();return;}
+   if(!/^01[3-9][0-9]{8}$/.test(senderNumber)){senderError.textContent='ভুল নম্বর। বাংলাদেশের সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন (01XXXXXXXXX)।';sender.focus();return;}
+   if(!/^[A-Za-z0-9]{8,16}$/.test(transactionId)){trxError.textContent='ভুল Transaction ID। ৮–১৬ অক্ষরের ইংরেজি অক্ষর/সংখ্যা দিয়ে সঠিক TrxID দিন।';trx.focus();return;}
    note='Payment method: '+selectedMethod+'; Sender number: '+senderNumber+'; Transaction ID: '+transactionId.toUpperCase();
   }
   const api=window.jodNeonClient;
@@ -4106,7 +4110,7 @@ html[data-jod-theme="goldish"] #cinematicIntro .intro-progress i{background:line
    window.dispatchEvent(new Event('jod:refresh-wallet'));
    alert(selectedMethod==='Wallet'
     ?'অর্ডার Neon Database-এ জমা হয়েছে। Order ID: '+(result.data?.order_id||'Saved')+'. Status: PENDING'
-    :'পেমেন্ট তথ্যসহ অর্ডার জমা হয়েছে। Admin Transaction ID যাচাই করার পর অর্ডার প্রসেস হবে। Order ID: '+(result.data?.order_id||'Saved')+'. Status: PENDING');
+    :'পেমেন্ট তথ্য জমা হয়েছে, কিন্তু অর্ডার এখনো নিশ্চিত নয়। Admin আসল Transaction ID যাচাই করার পরই প্রসেস হবে। Order ID: '+(result.data?.order_id||'Saved')+'. Status: PENDING');
    location.hash='order-vault';
   }catch(error){
    const message=String(error?.message||error);
