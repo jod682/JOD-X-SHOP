@@ -4235,4 +4235,46 @@ html[data-jod-theme="goldish"] #order-vault #jodOrderHistoryList .jod-orders-emp
  --accent:#b88b36;--accent-color:#76551b;
 }
 </style>
+
+<style id="jod-goldish-empty-state-and-shape-aware-click-fix">
+/* Target the actual empty-state card, not only its parent list. */
+html[data-jod-theme="goldish"] body #order-vault .jod-orders-empty,
+html[data-jod-theme="goldish"] body #order-vault #jodOrderHistoryList .jod-orders-empty,
+html[data-jod-theme="goldish"] body #order-vault #jodLiveOrdersList .jod-orders-empty{
+ background:linear-gradient(145deg,#fffefa 0%,#f7edda 52%,#ead8b2 100%)!important;
+ background-color:#f5e8ca!important;
+ border:1px solid #d3b36a!important;
+ color:#5a421b!important;
+ box-shadow:0 8px 24px #98712a20,inset 0 1px #fff!important;
+ text-shadow:none!important;
+}
+html[data-jod-theme="goldish"] body #order-vault .jod-orders-empty *,
+html[data-jod-theme="goldish"] body #order-vault #jodOrderHistoryList .jod-orders-empty *{
+ color:#76551b!important;text-shadow:none!important;
+}
+html[data-jod-theme="goldish"] body #order-vault .jod-orders-empty strong{color:#805b18!important}
+html[data-jod-theme="goldish"] body #order-vault .jod-orders-empty span{color:#806a43!important}
+html[data-jod-theme="goldish"] body #order-vault .jod-orders-empty:before,
+html[data-jod-theme="goldish"] body #order-vault .jod-orders-empty:after{filter:none!important;box-shadow:none!important}
+html[data-jod-theme="neon"] body #order-vault .jod-orders-empty{background:linear-gradient(145deg,#0c1d2c,#11152a)!important;border:1px solid #2ad9e8!important;color:#dffcff!important}
+html[data-jod-theme="neon"] body #order-vault .jod-orders-empty *{color:#dffcff!important}
+/* Press feedback follows each control's own rounded rectangle / pill silhouette. */
+.jod-shape-ripple{position:absolute;pointer-events:none;border-radius:inherit;overflow:hidden;z-index:5}
+.jod-shape-ripple:after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;border-radius:50%;transform:translate(-50%,-50%) scale(0);background:var(--jod-ripple-color,#ffffff55);animation:jodShapeRipple .42s ease-out forwards}
+@keyframes jodShapeRipple{to{transform:translate(-50%,-50%) scale(18);opacity:0}}
+:where(button,.btn,.category-chip,.panel-wide-chip,.payment-choice,.jod-payment-method,.admin-side-link,.nav-link,.intro-skip,[role="button"]){-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:where(button,.btn,.category-chip,.panel-wide-chip,.payment-choice,.jod-payment-method,.admin-side-link,.nav-link,.intro-skip,[role="button"]):active{transform:scale(.975);transition:transform .08s ease}
+</style>
+<script id="jod-shape-aware-press-feedback">
+(()=>{if(window.__jodShapePressFeedback)return;window.__jodShapePressFeedback=true;
+const selector='button,.btn,.category-chip,.panel-wide-chip,.payment-choice,.jod-payment-method,.admin-side-link,.nav-link,.intro-skip,[role="button"]';
+document.addEventListener('pointerdown',e=>{
+ const el=e.target.closest(selector);if(!el||el.disabled||el.getAttribute('aria-disabled')==='true')return;
+ const cs=getComputedStyle(el);const r=el.getBoundingClientRect();
+ const ripple=document.createElement('span');ripple.className='jod-shape-ripple';
+ ripple.style.cssText='inset:0;border-radius:'+cs.borderRadius+';--jod-ripple-color:'+(document.documentElement.dataset.jodTheme==='goldish'?'#b8872d44':'#35eaff55')+';';
+ el.appendChild(ripple);setTimeout(()=>ripple.remove(),460);
+},{passive:true});
+})();
+</script>
 </body></html>
