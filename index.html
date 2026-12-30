@@ -1673,34 +1673,28 @@ html[data-jod-theme="goldish"] #jodNeonAdminGate:after{
    heading('Pending Deposits');(tx.data||[]).filter(t=>t.transaction_type==='deposit'&&t.status==='pending').forEach(t=>{const c=document.createElement('div');c.className='card';c.style.cssText='padding:10px;margin:8px 0';const p=document.createElement('p');p.textContent=jodFmt(t.amount)+' • '+(t.reference||'No TrxID');c.append(p);['Approve','Reject'].forEach(v=>{const b=document.createElement('button');b.className='btn';b.textContent=v;b.style.marginRight='8px';b.onclick=async()=>{b.disabled=true;try{const {error}=await client.rpc('admin_review_wallet_transaction',{p_transaction_id:t.id,p_approve:v==='Approve',p_note:'Reviewed in Admin Panel'});if(error)throw error;await jodAdminLoad();}catch(e){alert(e.message);b.disabled=false;}};c.append(b)});host.append(c);});
    heading('Support');(support.data||[]).forEach(m=>{const c=document.createElement('div');c.className='card';c.style.cssText='padding:10px;margin:8px 0';const p=document.createElement('p');p.textContent=m.message+' • '+m.status;const ta=document.createElement('textarea');ta.value=m.admin_reply||'';ta.placeholder='Admin reply';ta.rows=2;ta.style.cssText='width:100%;padding:8px';const sel=document.createElement('select');['open','in_progress','resolved','closed'].forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;sel.append(o)});sel.value=m.status;const b=document.createElement('button');b.className='btn';b.textContent='SAVE SUPPORT';b.onclick=async()=>{b.disabled=true;try{const {error}=await client.from('support_messages').update({admin_reply:ta.value,status:sel.value,updated_at:new Date().toISOString()}).eq('id',m.id);if(error)throw error;await jodAdminLoad();}catch(e){alert(e.message);b.disabled=false;}};c.append(p,ta,sel,b);host.append(c);});
    heading('Customer Wallet • Support PIN Lookup');
-   const walletTool=section('Wallet Support & Manual Adjustment');
-   const walletKey=field('৫ অঙ্কের Support PIN অথবা User UUID');const walletSearch=act('FIND CUSTOMER',async()=>{
+   const walletTool=document.createElement('section');walletTool.className='card';walletTool.style.cssText='padding:14px;margin:8px 0';
+   const walletTitle=document.createElement('h3');walletTitle.textContent='Wallet Support & Manual Adjustment';
+   const walletKey=document.createElement('input');walletKey.placeholder='৫ অঙ্কের Support PIN অথবা User UUID';walletKey.style.cssText='width:100%;padding:10px;margin:6px 0';
+   const walletSearch=document.createElement('button');walletSearch.className='btn';walletSearch.type='button';walletSearch.textContent='FIND CUSTOMER';
+   const walletResult=document.createElement('div');walletResult.style.cssText='padding:12px;border:1px solid #52677e;border-radius:10px;margin:8px 0;color:var(--muted)';walletResult.textContent='Support PIN দিয়ে Customer খুঁজুন।';
+   const walletAmount=document.createElement('input');walletAmount.type='number';walletAmount.step='0.01';walletAmount.placeholder='Amount ৳ (positive = add, negative = deduct)';walletAmount.style.cssText='width:100%;padding:10px;margin:6px 0';
+   const walletNote=document.createElement('input');walletNote.placeholder='Adjustment reason / note';walletNote.style.cssText='width:100%;padding:10px;margin:6px 0';
+   const walletApply=document.createElement('button');walletApply.className='btn';walletApply.type='button';walletApply.textContent='APPLY WALLET CHANGE';
+   let walletPerson=null,walletBalance=0;
+   walletSearch.onclick=async()=>{
     const key=walletKey.value.trim();if(!key){alert('Support PIN বা User UUID দিন।');return;}
     walletSearch.disabled=true;walletResult.textContent='Customer খোঁজা হচ্ছে…';
-    try{
-     let query=client.from('customer_profiles').select('user_id,display_name,support_uid,is_banned');
-     query=/^[0-9]{5}$/.test(key)?query.eq('support_uid',key):query.eq('user_id',key);
-     const {data:person,error}=await query.maybeSingle();if(error)throw error;if(!person)throw new Error('এই Support PIN / UUID দিয়ে কোনো customer পাওয়া যায়নি।');
-     const {data:wallet,error:walletError}=await client.from('wallet_accounts').select('balance').eq('user_id',person.user_id).maybeSingle();if(walletError)throw walletError;
-     walletPerson=person;walletBalance=Number(wallet?.balance||0);
-     walletResult.textContent=(person.display_name||'Unnamed customer')+' • PIN '+(person.support_uid||'Not assigned')+' • Current balance '+jodFmt(walletBalance)+' • '+(person.is_banned?'BANNED':'ACTIVE');
-     walletResult.dataset.userId=person.user_id;
-    }catch(e){walletPerson=null;walletResult.textContent=e.message;}finally{walletSearch.disabled=false;}
-   });
-   let walletPerson=null,walletBalance=0;
-   const walletResult=document.createElement('div');walletResult.className='admin-customer-lookup-result';walletResult.style.cssText='padding:12px;border:1px solid #52677e;border-radius:10px;margin:8px 0;color:var(--muted)';walletResult.textContent='Support PIN দিয়ে Customer খুঁজুন।';
-   const walletAmount=field('Amount ৳ (positive = add, negative = deduct)','number');walletAmount.step='0.01';
-   const walletNote=field('Adjustment reason / note');const walletApply=act('APPLY WALLET CHANGE',async()=>{
+    try{let query=client.from('customer_profiles').select('user_id,display_name,support_uid,is_banned');query=/^[0-9]{5}$/.test(key)?query.eq('support_uid',key):query.eq('user_id',key);const {data:person,error}=await query.maybeSingle();if(error)throw error;if(!person)throw new Error('এই Support PIN / UUID দিয়ে কোনো customer পাওয়া যায়নি।');const {data:wallet,error:walletError}=await client.from('wallet_accounts').select('balance').eq('user_id',person.user_id).maybeSingle();if(walletError)throw walletError;walletPerson=person;walletBalance=Number(wallet?.balance||0);walletResult.textContent=(person.display_name||'Unnamed customer')+' • PIN '+(person.support_uid||'Not assigned')+' • Current balance '+jodFmt(walletBalance)+' • '+(person.is_banned?'BANNED':'ACTIVE');}catch(e){walletPerson=null;walletResult.textContent=e.message;}finally{walletSearch.disabled=false;}
+   };
+   walletApply.onclick=async()=>{
     if(!walletPerson){alert('আগে Support PIN দিয়ে Customer খুঁজুন।');return;}
     const n=Number(walletAmount.value);if(!Number.isFinite(n)||n===0){alert('শূন্য ছাড়া সঠিক amount দিন।');return;}
     if(!confirm((n>0?'৳'+n+' যোগ':'৳'+Math.abs(n)+' কমানো')+' হবে। Continue?'))return;
     walletApply.disabled=true;
-    try{const {data,error}=await client.rpc('admin_adjust_wallet',{p_user_id:walletPerson.user_id,p_amount:n,p_note:walletNote.value.trim()||'Admin wallet adjustment'});if(error)throw error;
-     walletBalance=Number(data);walletResult.textContent=(walletPerson.display_name||'Customer')+' • PIN '+(walletPerson.support_uid||'—')+' • Updated balance '+jodFmt(walletBalance);
-     alert('Wallet সফলভাবে আপডেট হয়েছে।');await jodAdminLoad();
-    }catch(e){alert('Wallet update হয়নি: '+e.message);}finally{walletApply.disabled=false;}
-   });
-   walletTool.append(walletKey,walletSearch,walletResult,walletAmount,walletNote,walletApply);
+    try{const {data,error}=await client.rpc('admin_adjust_wallet',{p_user_id:walletPerson.user_id,p_amount:n,p_note:walletNote.value.trim()||'Admin wallet adjustment'});if(error)throw error;walletBalance=Number(data);walletResult.textContent=(walletPerson.display_name||'Customer')+' • PIN '+(walletPerson.support_uid||'—')+' • Updated balance '+jodFmt(walletBalance);alert('Wallet সফলভাবে আপডেট হয়েছে।');await jodAdminLoad();}catch(e){alert('Wallet update হয়নি: '+e.message);}finally{walletApply.disabled=false;}
+   };
+   walletTool.append(walletTitle,walletKey,walletSearch,walletResult,walletAmount,walletNote,walletApply);host.append(walletTool);
 
    heading('Account Controls • Reseller • Coupons • Stock');
    const extras=document.createElement('div');extras.id='jodNeonAdminExtras';extras.style.cssText='display:grid;gap:14px;margin-top:16px';host.append(extras);
