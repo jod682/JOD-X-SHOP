@@ -1107,7 +1107,7 @@ body.jod-neon-admin-route .admin-workspace :where(table){width:100%;max-width:10
 <div class="admin-home-grid" id="adminHomeGrid">
 <div class="admin-welcome"><div><span class="admin-kicker">BUSINESS OVERVIEW</span><h3>Store performance</h3><p>অর্ডার, কাস্টমার, ওয়ালেট এবং সার্ভিস ম্যানেজমেন্ট এক জায়গায়।</p></div><button class="btn secondary" type="button" onclick="window.jodAdminRefresh&amp;&amp;window.jodAdminRefresh()">↻ Refresh overview</button></div>
 <div class="admin-kpi-grid" id="adminOverviewMetrics"><div class="admin-kpi"><small>ORDERS LOADING</small><strong>—</strong><span>Recent records</span></div><div class="admin-kpi"><small>CUSTOMERS</small><strong>—</strong><span>Recent records</span></div><div class="admin-kpi"><small>PENDING DEPOSITS</small><strong>—</strong><span>Awaiting review</span></div><div class="admin-kpi"><small>WALLET BALANCE</small><strong>—</strong><span>Loaded accounts</span></div></div>
-<div class="admin-overview-grid"><section class="admin-chart-card"><div class="admin-card-heading"><div><b>Order activity</b><small>Last 7 days · loaded recent orders</small></div><span>LIVE DATA</span></div><div id="adminOrdersChart" class="admin-bars"><p>Admin data লোড হলে গ্রাফ দেখাবে।</p></div></section><section class="admin-quick-card"><b>Quick actions</b><a href="#admin-main">Review orders &amp; deposits <span>→</span></a><a href="#admin-products">Manage diamond / like packages <span>→</span></a><a href="#admin-panels">Update panel availability &amp; prices <span>→</span></a><a href="#admin-soon">View audit activity <span>→</span></a></section></div>
+<div class="admin-overview-grid"><section class="admin-chart-card"><div class="admin-card-heading"><div><b>Order activity</b><small>গত ১৪ দিনের অর্ডার ওঠানামা</small></div><span>LIVE DATA</span></div><div id="adminOrdersChartSummary" class="admin-chart-summary">ডেটা লোড হচ্ছে…</div><div id="adminOrdersChart" class="admin-bars"><p>Admin data লোড হলে গ্রাফ দেখাবে।</p></div></section></div>
 <div class="admin-module-heading"><div><b>MANAGEMENT MODULES</b><small>Choose an area to manage</small></div></div>
 <div class="admin-module-grid"><a href="#admin-main"><span>👥</span><b>Customers &amp; orders</b><small>Accounts, order status, deposits</small></a><a href="#admin-main"><span>৳</span><b>Wallet &amp; payments</b><small>Balances and transaction review</small></a><a href="#admin-products"><span>💎</span><b>Diamond packages</b><small>Products, pricing and visibility</small></a><a href="#admin-products"><span>👍</span><b>Like packages</b><small>Products, pricing and visibility</small></a><a href="#admin-panels"><span>🎮</span><b>Panel catalogue</b><small>Availability, duration and price</small></a><a href="#admin-main"><span>🎟️</span><b>Coupons &amp; reseller</b><small>Promotions and reseller controls</small></a><a href="#admin-main"><span>📦</span><b>Stock management</b><small>Panel inventory records</small></a><a href="#admin-soon"><span>📊</span><b>Reports &amp; audit</b><small>Admin activity and records</small></a></div>
 </div>
@@ -1696,28 +1696,39 @@ html[data-jod-theme="goldish"] #jodNeonAdminGate:after{
   if(!admin||!client)return;const host=document.getElementById('jodNeonAdminData');if(!host)return;host.textContent='Neon Admin data লোড হচ্ছে…';
   try{
    const [orders,tx,support,users,wallets,audit]=await Promise.all([
-    client.from('orders').select('*').order('created_at',{ascending:false}).limit(40),
-    client.from('wallet_transactions').select('*').order('created_at',{ascending:false}).limit(40),
-    client.from('support_messages').select('*').order('created_at',{ascending:false}).limit(40),
-    client.from('customer_profiles').select('user_id,display_name,support_uid,chat_id,phone_number,is_banned,ban_reason,created_at').order('created_at',{ascending:false}).limit(500),
-    client.from('wallet_accounts').select('user_id,balance').limit(500),
+    client.from('orders').select('*').order('created_at',{ascending:false}).limit(1000),
+    client.from('wallet_transactions').select('*').order('created_at',{ascending:false}).limit(1000),
+    client.from('support_messages').select('*').order('created_at',{ascending:false}).limit(100),
+    client.from('customer_profiles').select('user_id,display_name,support_uid,chat_id,phone_number,is_banned,ban_reason,created_at').order('created_at',{ascending:false}).limit(1000),
+    client.from('wallet_accounts').select('user_id,balance').limit(1000),
     client.from('audit_log').select('id,actor_user_id,action,setting_key,created_at').order('created_at',{ascending:false}).limit(100)
    ]);for(const q of [orders,tx,support,users,wallets,audit])if(q.error)throw q.error;
+   const todayStart=new Date();todayStart.setHours(0,0,0,0);const yesterdayStart=new Date(todayStart);yesterdayStart.setDate(yesterdayStart.getDate()-1);
+   const [allOrdersCount,todayOrdersCount,yesterdayOrdersCount,allCustomersCount,pendingDepositsCount]=await Promise.all([
+    client.from('orders').select('id',{count:'exact',head:true}),
+    client.from('orders').select('id',{count:'exact',head:true}).gte('created_at',todayStart.toISOString()),
+    client.from('orders').select('id',{count:'exact',head:true}).gte('created_at',yesterdayStart.toISOString()).lt('created_at',todayStart.toISOString()),
+    client.from('customer_profiles').select('user_id',{count:'exact',head:true}),
+    client.from('wallet_transactions').select('id',{count:'exact',head:true}).eq('transaction_type','deposit').eq('status','pending')
+   ]);for(const q of [allOrdersCount,todayOrdersCount,yesterdayOrdersCount,allCustomersCount,pendingDepositsCount])if(q.error)throw q.error;
     const metricHost=document.getElementById('adminOverviewMetrics');
     if(metricHost){
      const orderRows=orders.data||[], userRows=users.data||[], txRows=tx.data||[], walletRows=wallets.data||[];
-     const pending=txRows.filter(t=>t.transaction_type==='deposit'&&t.status==='pending').length;
      const walletTotal=walletRows.reduce((sum,w)=>sum+Number(w.balance||0),0);
-     const cards=[['RECENT ORDERS',orderRows.length,'Latest 40 records'],['CUSTOMER PROFILES',userRows.length,'Latest 500 records'],['PENDING DEPOSITS',pending,'Latest 40 transactions'],['WALLET BALANCE',jodFmt(walletTotal),'Loaded accounts · max 500']];
+     const money=jodFmt(walletTotal);
+     const cards=[['মোট অর্ডার',allOrdersCount.count??0,'সব সময়ের মোট অর্ডার'],['আজকের অর্ডার',todayOrdersCount.count??0,'আজ রাত ১২টা থেকে'],['গতকালের অর্ডার',yesterdayOrdersCount.count??0,'গত দিনের মোট'],['মোট কাস্টমার',allCustomersCount.count??0,'Neon প্রোফাইল'],['অপেক্ষমাণ ডিপোজিট',pendingDepositsCount.count??0,'রিভিউ বাকি'],['মোট ওয়ালেট ব্যালেন্স',money,'সর্বশেষ ১,০০০ অ্যাকাউন্ট']];
      metricHost.textContent='';
      cards.forEach(([label,value,sub])=>{const card=document.createElement('div');card.className='admin-kpi';const small=document.createElement('small');small.textContent=label;const strong=document.createElement('strong');strong.textContent=String(value);const span=document.createElement('span');span.textContent=sub;card.append(small,strong,span);metricHost.append(card);});
      const chart=document.getElementById('adminOrdersChart');
      if(chart){
-      const days=Array.from({length:7},(_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(6-i));return d;});
+      const days=Array.from({length:14},(_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(13-i));return d;});
       const counts=days.map(d=>orderRows.filter(o=>{const x=new Date(o.created_at);return x>=d&&x<new Date(d.getTime()+86400000)}).length);
       const max=Math.max(1,...counts);chart.textContent='';chart.classList.toggle('is-empty',counts.every(n=>n===0));
-      days.forEach((d,i)=>{const col=document.createElement('div');col.className='admin-bar-col';const count=document.createElement('b');count.textContent=String(counts[i]);const track=document.createElement('div');track.className='admin-bar-track';const bar=document.createElement('div');bar.className='admin-bar';bar.style.height=(counts[i]===0?'2px':Math.max(8,counts[i]/max*100)+'%');bar.title=counts[i]+' orders';bar.setAttribute('aria-label',counts[i]+' orders');track.append(bar);const day=document.createElement('small');day.textContent=d.toLocaleDateString('en',{weekday:'short'});col.append(count,track,day);chart.append(col);});if(counts.every(n=>n===0)){const note=document.createElement('p');note.className='admin-chart-empty-note';note.textContent='No orders recorded in the last 7 days. The chart will rise automatically when real orders arrive.';chart.after(note);}else{chart.parentElement.querySelector('.admin-chart-empty-note')?.remove();}
+      days.forEach((d,i)=>{const col=document.createElement('div');col.className='admin-bar-col';const count=document.createElement('b');count.textContent=String(counts[i]);const track=document.createElement('div');track.className='admin-bar-track';const bar=document.createElement('div');bar.className='admin-bar';bar.style.height=(counts[i]===0?'2px':Math.max(8,counts[i]/max*100)+'%');bar.title=counts[i]+' orders';track.append(bar);const day=document.createElement('small');day.textContent=d.toLocaleDateString('en',{day:'2-digit',month:'short'});col.append(count,track,day);chart.append(col);});
+      const note=chart.parentElement.querySelector('.admin-chart-empty-note');if(counts.every(n=>n===0)){if(!note){const p=document.createElement('p');p.className='admin-chart-empty-note';p.textContent='গত ১৪ দিনে কোনো অর্ডার নেই। আসল অর্ডার এলেই গ্রাফে দেখা যাবে।';chart.after(p);}}else note?.remove();
+      const totalNote=document.getElementById('adminOrdersChartSummary');if(totalNote)totalNote.textContent='১৪ দিনের অর্ডার ট্রেন্ড · মোট '+counts.reduce((x,y)=>x+y,0)+'টি (সর্বশেষ ১,০০০ রেকর্ডের মধ্যে)';
      }
+    }
     }
     const routeKey=location.hash.replace('#','')||'admin';
     document.querySelectorAll('[data-admin-link]').forEach(a=>a.classList.toggle('is-active',a.dataset.adminLink===routeKey));
@@ -3255,6 +3266,23 @@ body.jod-neon-admin-route .admin-bar{min-height:2px}
 html[data-jod-theme="goldish"] body.jod-neon-admin-route .admin-home-layout-inline{background:#fffaf0;border-color:#dfcda5;color:#493817}
 html[data-jod-theme="goldish"] body.jod-neon-admin-route .admin-home-layout-inline p{color:#81704f}
 @media(max-width:760px){body.jod-neon-admin-route .admin-welcome{grid-template-columns:1fr}body.jod-neon-admin-route .admin-welcome>.btn{justify-self:start}body.jod-neon-admin-route .admin-bars{height:320px;min-height:290px;padding:20px 5px 8px}body.jod-neon-admin-route .admin-bar-track{height:225px}body.jod-neon-admin-route .admin-home-layout-inline .admin-layout-size{align-items:flex-start;flex-direction:column;gap:5px}}
+
+/* Business overview: prominent metrics and wide analytics */
+body.route-admin #adminOverviewMetrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 22px}
+body.route-admin #adminOverviewMetrics .admin-kpi{min-height:118px;padding:20px 19px;border-radius:15px;background:linear-gradient(145deg,#142438,#0b1522);border-color:#2b435d}
+body.route-admin #adminOverviewMetrics .admin-kpi small{font-size:11px;letter-spacing:.2px}
+body.route-admin #adminOverviewMetrics .admin-kpi strong{font-size:clamp(25px,3vw,36px);margin:13px 0 8px}
+body.route-admin #adminOverviewMetrics .admin-kpi span{font-size:11px}
+body.route-admin #adminHomeGrid>.admin-overview-grid{display:block}
+body.route-admin #adminHomeGrid .admin-chart-card{width:100%;min-height:0;padding:25px!important;border-radius:17px}
+body.route-admin .admin-chart-summary{margin:18px 0 5px;color:#a9bfd3;font-size:12px;font-weight:700}
+body.route-admin #adminOrdersChart.admin-bars{height:430px;min-height:390px;display:flex;align-items:stretch;gap:clamp(5px,1.1vw,14px);padding:22px 10px 10px;background:repeating-linear-gradient(to top,transparent 0,transparent calc(20% - 1px),#91a8bd20 calc(20% - 1px),#91a8bd20 20%);border-bottom:1px solid #52677e}
+body.route-admin #adminOrdersChart .admin-bar-track{height:340px;max-width:66px;border-bottom:1px solid #72879c55}
+body.route-admin #adminOrdersChart .admin-bar-col{gap:12px}
+body.route-admin #adminOrdersChart .admin-bar-col b{font-size:13px}
+body.route-admin #adminOrdersChart .admin-bar-col small{font-size:11px;white-space:nowrap}
+@media(max-width:760px){body.route-admin #adminOverviewMetrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}body.route-admin #adminOverviewMetrics .admin-kpi{min-height:100px;padding:13px}body.route-admin #adminOrdersChart.admin-bars{height:330px;min-height:300px;gap:3px;padding:16px 3px 8px}body.route-admin #adminOrdersChart .admin-bar-track{height:245px}body.route-admin #adminOrdersChart .admin-bar-col small{font-size:9px}}
+html[data-jod-theme="goldish"] body.route-admin #adminOverviewMetrics .admin-kpi{background:linear-gradient(145deg,#fffdf6,#f3e7c9);border-color:#d8c18c;color:#4b3919}html[data-jod-theme="goldish"] body.route-admin #adminOverviewMetrics .admin-kpi strong{color:#4b3919}
 </style>
 <script id="jod-live-store-catalog">
 (function(){
