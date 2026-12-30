@@ -1245,6 +1245,40 @@ body:not(.jod-neon-admin) a[href="#admin"],body:not(.jod-neon-admin) a[href^="#a
 .admin-product-row.is-removed{opacity:.55;border-color:#8a3948}
 body.jod-neon-admin-route .admin-wrap #jodNeonAdminGate{display:block}
 body.jod-neon-admin .admin-wrap #jodNeonAdminGate{display:none!important}
+
+/* JOD X SHOP Admin brand: reuse the intro's circular J + centered star identity. */
+.admin-head,.admin-page-top,#jodNeonAdminGate{position:relative}
+.admin-head,.admin-page-top{display:flex;align-items:center;gap:14px}
+.admin-head:before,.admin-page-top:before,#jodNeonAdminGate:before{
+ content:"J";flex:0 0 48px;width:48px;height:48px;border:1.5px solid #39eaff;border-radius:50%;
+ display:grid;place-items:center;font:900 27px Georgia,serif;color:#eaffff;
+ background:radial-gradient(circle at 50% 35%,#123044 0,#08111f 72%);
+ box-shadow:0 0 20px #20dfff55,inset 0 0 13px #20dfff22;
+ text-shadow:0 0 10px #35eaff;
+}
+.admin-head:after,.admin-page-top:after,#jodNeonAdminGate:after{
+ content:"✦";position:absolute;left:17px;top:-3px;z-index:2;font-size:13px;line-height:1;
+ color:#bafaff;text-shadow:0 0 8px #35eaff,0 0 16px #8b7cff;
+}
+.admin-head>div:first-child{min-width:0}
+.admin-page-top{min-height:54px}
+#jodNeonAdminGate{padding-top:22px}
+html[data-jod-theme="goldish"] .admin-head:before,
+html[data-jod-theme="goldish"] .admin-page-top:before,
+html[data-jod-theme="goldish"] #jodNeonAdminGate:before{
+ border-color:#bd9137;color:#986b1d;background:radial-gradient(circle at 50% 35%,#fffdf5,#f2dfad 78%);
+ box-shadow:0 0 20px #c69a4d66,inset 0 0 13px #fff8dc;text-shadow:0 0 8px #d8b45f;
+}
+html[data-jod-theme="goldish"] .admin-head:after,
+html[data-jod-theme="goldish"] .admin-page-top:after,
+html[data-jod-theme="goldish"] #jodNeonAdminGate:after{
+ color:#986b1d;text-shadow:0 0 8px #d8b45f,0 0 14px #c69a4d;
+}
+@media(max-width:560px){
+ .admin-head,.admin-page-top{gap:9px;flex-wrap:wrap}
+ .admin-head:before,.admin-page-top:before,#jodNeonAdminGate:before{flex-basis:42px;width:42px;height:42px;font-size:24px}
+ .admin-head:after,.admin-page-top:after,#jodNeonAdminGate:after{left:14px;top:-2px}
+}
 </style>
 <div id="jodNeonAdminGate">
 <div style="font-size:34px">🔐</div><h2>JOD X SHOP ADMIN LOGIN</h2>
