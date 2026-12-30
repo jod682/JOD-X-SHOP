@@ -1839,6 +1839,9 @@ html[data-jod-theme="goldish"] #jodNeonAdminGate:after{
   }catch(e){console.error('Neon account data:',e);const list=document.getElementById('jodOrderHistoryList');if(list)list.textContent='অর্ডার লোড করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে Refresh চাপুন।';say('Account data load হয়নি: '+e.message);}
  }
  window.jodRefreshOrders=()=>{if(currentUser)jodLoadAccountData();};
+ let jodOrdersRefreshTimer=null;
+ function jodStartOrdersRefresh(){if(jodOrdersRefreshTimer)clearInterval(jodOrdersRefreshTimer);jodOrdersRefreshTimer=setInterval(()=>{if(currentUser&&location.hash==='#order-vault')jodLoadAccountData();},20000);}
+ jodStartOrdersRefresh();
  function jodInstallSupport(){const area=document.getElementById('accountPrivateArea');if(area){area.querySelector('#jodNeonSupport')?.remove();area.querySelector('#jodCustomerWithdrawal')?.remove();}}
  async function jodAdminLoad(){
   if(!admin||!client)return;const host=document.getElementById('jodNeonAdminData');if(!host)return;host.textContent='Neon Admin data লোড হচ্ছে…';
@@ -4095,5 +4098,31 @@ html[data-jod-theme="goldish"] #cinematicIntro .intro-skip{background:linear-gra
 html[data-jod-theme="goldish"] #cinematicIntro .intro-skip:hover{background:linear-gradient(135deg,#fffdf6,#e2c47c)!important;color:#684612!important}
 html[data-jod-theme="neon"] #cinematicIntro .intro-skip{background:#071321!important;border:1px solid #2e9db8!important;color:#c9faff!important}
 @media(max-width:560px){.jod-order-stats{grid-template-columns:1fr 1fr}.jod-order-stats article:last-child{grid-column:1/-1}.jod-order-section-heading{align-items:flex-start;flex-wrap:wrap}}
+</style>
+
+<style id="jod-order-vault-final-theme-and-layout">
+/* Override older empty-state spacing so the complete history and live feed flow naturally. */
+#order-vault .panel-inner{min-height:0!important;display:flex!important;flex-direction:column!important;gap:14px!important}
+#order-vault .order-history-list{flex:0 0 auto!important;min-height:0!important;max-height:none!important;display:block!important;margin:8px 0 14px!important}
+#order-vault .jod-order-live-section .order-history-list{margin-bottom:4px!important}
+#order-vault .jod-live-order-card{padding:14px;margin:9px 0;border:1px solid #36dbe455;border-radius:14px;background:linear-gradient(135deg,#0b1b2a,#10182a);box-shadow:0 6px 20px #0002}
+#order-vault .jod-order-vault-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#order-vault .jod-order-vault-heading h2{margin:0}
+html[data-jod-theme="goldish"] #order-vault .panel-inner{background:linear-gradient(145deg,#fffdf7,#f3e7ce)!important;border-color:#d9c18b!important;color:#4b381b!important}
+html[data-jod-theme="goldish"] #order-vault .panel-inner>p{color:#806a43!important}
+html[data-jod-theme="goldish"] #order-vault .jod-order-vault-heading h2,
+html[data-jod-theme="goldish"] #order-vault .jod-order-section-heading h3{color:#654817!important}
+html[data-jod-theme="goldish"] #order-vault .jod-orders-live{color:#98701f!important;background:#f7edcf!important;border-color:#d8bd7b!important}
+html[data-jod-theme="goldish"] #order-vault .jod-live-order-card{background:linear-gradient(145deg,#fffefa,#f3e7ce)!important;border-color:#d7bf88!important;box-shadow:0 5px 16px #9d742c12!important}
+html[data-jod-theme="goldish"] #order-vault .jod-live-order-card p{color:#5d4928!important}
+html[data-jod-theme="goldish"] #order-vault .jod-live-order-card small{color:#806a43!important}
+html[data-jod-theme="goldish"] #order-vault .jod-order-status{background:#f0dfb7!important;color:#76551b!important;border:1px solid #d6b96f!important}
+html[data-jod-theme="goldish"] #order-vault .jod-orders-empty strong{color:#98701f!important}
+html[data-jod-theme="goldish"] #order-vault .jod-orders-empty span{color:#806a43!important}
+html[data-jod-theme="goldish"] #order-vault .jod-order-help{color:#806a43!important}
+html[data-jod-theme="goldish"] #order-vault .jod-order-live-section{border-color:#dfd0aa!important}
+html[data-jod-theme="neon"] #order-vault .panel-inner{background:linear-gradient(145deg,#101a2b,#0b111d)!important;border-color:#2b3b54!important;color:#edfaff!important}
+html[data-jod-theme="neon"] #order-vault .jod-order-vault-heading h2,
+html[data-jod-theme="neon"] #order-vault .jod-order-section-heading h3{color:#eafaff!important}
 </style>
 </body></html>
