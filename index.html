@@ -2016,6 +2016,8 @@ html[data-jod-theme="goldish"] #jodNeonAdminGate:after{
   }catch(e){host.textContent='Admin data load হয়নি: '+e.message;console.error(e);}
  }
  window.jodAdminRefresh=jodAdminLoad;
+ // Keep the open Admin orders view fresh without requiring a manual refresh.
+ if(!window.jodAdminAutoRefreshTimer){window.jodAdminAutoRefreshTimer=setInterval(()=>{if(document.visibilityState==='visible'&&location.hash==='#admin-main'&&admin&&client)window.jodAdminRefresh?.();},30000);}
  window.addEventListener('hashchange',()=>{
   const key=location.hash.replace('#','')||'admin';
   document.querySelectorAll('[data-admin-link]').forEach(a=>a.classList.toggle('is-active',a.dataset.adminLink===key));
