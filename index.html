@@ -1729,7 +1729,6 @@ html[data-jod-theme="goldish"] #jodNeonAdminGate:after{
       const totalNote=document.getElementById('adminOrdersChartSummary');if(totalNote)totalNote.textContent='১৪ দিনের অর্ডার ট্রেন্ড · মোট '+counts.reduce((x,y)=>x+y,0)+'টি (সর্বশেষ ১,০০০ রেকর্ডের মধ্যে)';
      }
     }
-    }
     const routeKey=location.hash.replace('#','')||'admin';
     document.querySelectorAll('[data-admin-link]').forEach(a=>a.classList.toggle('is-active',a.dataset.adminLink===routeKey));
     const pageHeading=document.getElementById('adminPageHeading');
