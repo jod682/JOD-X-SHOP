@@ -1196,7 +1196,7 @@ html[data-jod-theme="goldish"] .jod-guest-rank-prompt span{color:#735a31}
     </div>
     <form id="jodPaymentForm" novalidate>
       <label for="jodPaymentUid">Free Fire Player UID *</label>
-      <input id="jodPaymentUid" inputmode="numeric" autocomplete="off" placeholder="Enter Player UID" required />
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:stretch"><input id="jodPaymentUid" inputmode="numeric" autocomplete="off" placeholder="Enter Player UID (6–13 digits)" required /><button class="btn secondary" id="jodCheckUid" type="button" style="white-space:nowrap;margin:0">CHECK UID</button></div><p id="jodUidLookupResult" role="status" aria-live="polite" style="min-height:22px;margin:7px 0;color:var(--muted);font-size:13px">অর্ডারের আগে UID যাচাই করুন।</p>
       <div class="jod-payment-label">CHOOSE PAYMENT METHOD</div>
       <div class="jod-payment-methods" role="group" aria-label="Payment method">
         <button class="jod-payment-method active" type="button" data-payment-method="Wallet" aria-pressed="true"><span>👛</span><b>My Wallet</b><small>Pay from wallet balance</small></button>
@@ -1928,7 +1928,7 @@ html[data-jod-theme="goldish"] #jodNeonAdminGate:after{
    const newChatId=document.createElement('input');newChatId.placeholder='Chat ID (optional; blank clears it)';newChatId.style.cssText='width:100%;padding:10px;margin:5px 0';
    const saveProfileSupport=document.createElement('button');saveProfileSupport.type='button';saveProfileSupport.className='btn';saveProfileSupport.textContent='SAVE SUPPORT PIN / CHAT ID';
    saveProfileSupport.onclick=async()=>{const person=(users.data||[]).find(u=>[u.support_uid,u.user_id].some(v=>String(v||'').toLowerCase()===profileKey.value.trim().toLowerCase()));const pin=newSupportPin.value.trim();if(!person){alert('Customer পাওয়া যায়নি। Support UID বা User UUID দিন।');return;}if(!/^[0-9]{5}$/.test(pin)){alert('Support UID ঠিক ৫ অঙ্কের হতে হবে। শুরুতে শূন্য থাকতে পারে, যেমন 00001।');return;}saveProfileSupport.disabled=true;try{const {error}=await client.rpc('admin_update_customer_profile',{p_user_id:person.user_id,p_support_uid:pin,p_chat_id:newChatId.value.trim()||null});if(error)throw error;alert('Support UID / Chat ID update হয়েছে।');await jodAdminLoad();}catch(e){alert('Update failed: '+e.message);saveProfileSupport.disabled=false;}};
-   const supportTools=section('Support UID & Chat ID');supportTools.append(profileKey,newSupportPin,newChatId,saveProfileSupport);
+   const supportTools=document.createElement('section');supportTools.className='card';supportTools.style.cssText='padding:14px;margin:8px 0';const supportToolsHeading=document.createElement('h3');supportToolsHeading.textContent='Support UID & Chat ID';supportTools.append(supportToolsHeading,profileKey,newSupportPin,newChatId,saveProfileSupport);host.append(supportTools);
    heading('Orders');
    const orderRowsAdmin=orders.data||[];
    const orderSummary=document.createElement('div');orderSummary.className='card';orderSummary.style.cssText='padding:14px;margin:8px 0;border:1px solid #35d9ed66';orderSummary.textContent=orderRowsAdmin.length+' recent order(s) loaded from Neon';host.append(orderSummary);
@@ -4030,6 +4030,24 @@ html[data-jod-theme="goldish"] #cinematicIntro .intro-progress i{background:line
  const sender=page.querySelector('#jodSenderNumber');
  const trx=page.querySelector('#jodTransactionId');
  const submit=page.querySelector('#jodPaymentSubmit');
+ const uidInput=page.querySelector('#jodPaymentUid');
+ const uidCheck=page.querySelector('#jodCheckUid');
+ const uidResult=page.querySelector('#jodUidLookupResult');
+ window.jodVerifiedFreeFireUid=null;
+ uidInput.addEventListener('input',()=>{window.jodVerifiedFreeFireUid=null;uidResult.textContent='UID পরিবর্তন হয়েছে। আবার CHECK UID করুন।';uidResult.style.color='var(--muted)';});
+ uidCheck.addEventListener('click',async()=>{
+  const uid=uidInput.value.trim();
+  if(!/^[0-9]{6,13}$/.test(uid)){uidResult.textContent='ভুল UID: ৬–১৩ সংখ্যার সঠিক Free Fire UID দিন।';uidResult.style.color='#ff8585';uidInput.focus();return;}
+  uidCheck.disabled=true;uidCheck.textContent='CHECKING…';uidResult.textContent='Free Fire account যাচাই হচ্ছে…';uidResult.style.color='var(--muted)';
+  try{
+   const response=await fetch('/api/ff/uid?uid='+encodeURIComponent(uid)+'&region=BD',{method:'GET',headers:{Accept:'application/json'},cache:'no-store'});
+   const data=await response.json().catch(()=>({}));
+   if(!response.ok||data.status!=='success'||!String(data.nickname||data.player_name||data.name||'').trim())throw new Error(data.message||data.error||'এই UID পাওয়া যায়নি। Region ও UID আবার দেখুন।');
+   const nickname=String(data.nickname||data.player_name||data.name).trim();window.jodVerifiedFreeFireUid=uid;
+   uidResult.textContent='✓ UID Verified · Player: '+nickname+' · Bangladesh';uidResult.style.color='#55e6a5';
+  }catch(error){window.jodVerifiedFreeFireUid=null;uidResult.textContent='UID যাচাই হয়নি: '+String(error.message||error);uidResult.style.color='#ff8585';}
+  finally{uidCheck.disabled=false;uidCheck.textContent='CHECK UID';}
+ });
  function setMethod(method){
   if(!['Wallet','bKash','Nagad'].includes(method))method='Wallet';
   selectedMethod=method;
@@ -4062,7 +4080,8 @@ html[data-jod-theme="goldish"] #cinematicIntro .intro-progress i{background:line
   event.preventDefault();
   if(window.jodRequireCustomerLogin&&!window.jodRequireCustomerLogin())return;
   const uid=page.querySelector('#jodPaymentUid').value.trim();
-  if(!uid){alert('Free Fire Player UID লিখুন।');return;}
+  if(!/^[0-9]{6,13}$/.test(uid)){alert('Free Fire UID ৬–১৩ সংখ্যার হতে হবে। সঠিক UID দিন।');page.querySelector('#jodPaymentUid').focus();return;}
+  if(window.jodVerifiedFreeFireUid!==uid){alert('আগে CHECK UID চাপুন এবং Player Name যাচাই করুন।');page.querySelector('#jodCheckUid').focus();return;}
   const raw=String(jodSelectedPrice||'');
   const amount=Number(raw.replace(/[^0-9.]/g,''));
   if(!Number.isFinite(amount)||amount<=0){alert('প্যাকেজের সঠিক দাম পাওয়া যায়নি। আবার প্যাকেজ নির্বাচন করুন।');return;}
@@ -4070,9 +4089,9 @@ html[data-jod-theme="goldish"] #cinematicIntro .intro-progress i{background:line
   if(selectedMethod!=='Wallet'){
    const senderNumber=sender.value.replace(/\D/g,'');
    const transactionId=trx.value.trim();
-   if(!/^01[3-9]\d{8}$/.test(senderNumber)){alert('যে নম্বর থেকে পেমেন্ট করেছেন সেটি সঠিকভাবে লিখুন।');sender.focus();return;}
-   if(transactionId.length<5){alert('সঠিক Transaction ID লিখুন।');trx.focus();return;}
-   note='Payment method: '+selectedMethod+'; Sender number: '+senderNumber+'; Transaction ID: '+transactionId;
+   if(!/^01[3-9][0-9]{8}$/.test(senderNumber)){alert('বাংলাদেশি মোবাইল নম্বর ঠিক ১১ সংখ্যার হতে হবে (01XXXXXXXXX)।');sender.focus();return;}
+   if(!/^[A-Za-z0-9]{8,16}$/.test(transactionId)){alert('Transaction ID ৮–১৬ অক্ষরের ইংরেজি অক্ষর/সংখ্যা দিয়ে লিখুন। সঠিক TrxID দিন।');trx.focus();return;}
+   note='Payment method: '+selectedMethod+'; Sender number: '+senderNumber+'; Transaction ID: '+transactionId.toUpperCase();
   }
   const api=window.jodNeonClient;
   if(!api){alert('Secure payment service এখনো প্রস্তুত হয়নি। একটু পরে আবার চেষ্টা করুন।');return;}
