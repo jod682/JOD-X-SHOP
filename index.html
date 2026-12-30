@@ -976,15 +976,23 @@ html[data-jod-theme="goldish"] .jod-guest-rank-prompt span{color:#735a31}
 </style></head><body><div aria-label="JOD X SHOP cinematic introduction" class="cinematic-intro" id="cinematicIntro"><div class="intro-vignette"></div><div class="intro-light intro-light-a"></div><div class="intro-light intro-light-b"></div><div class="intro-content"><div class="intro-mark">J<span>✦</span></div><div class="intro-kicker">WELCOME TO THE ELITE ARENA</div><div class="intro-title">JOD <span>X SHOP</span></div><div class="intro-line"></div><div class="intro-sub">YOUR GAME. YOUR LEGACY.</div></div><button class="intro-skip" id="skipIntro" type="button">SKIP INTRO <span>↗</span></button><div class="intro-progress"><i></i></div></div><script id="jod-intro-single-safe-controller">
 (function(){
   var intro=document.getElementById('cinematicIntro');
-  if(!intro)return;
-  function closeIntro(){intro.classList.add('hide');intro.style.setProperty('pointer-events','none','important');intro.style.setProperty('opacity','0','important');intro.style.setProperty('visibility','hidden','important');}
-  function showIntro(){intro.classList.remove('hide');intro.style.removeProperty('pointer-events');intro.style.removeProperty('opacity');intro.style.removeProperty('visibility');}
+  function enabled(){try{return localStorage.getItem('jodAdminIntroEnabled')==='1';}catch(e){return false;}}
   function isAdminRoute(){return /^#admin(?:-|$)/.test(location.hash||'');}
-  try{localStorage.setItem('jodAdminIntroEnabled','0');}catch(e){}
-  closeIntro();
+  function closeIntro(){
+    document.documentElement.classList.remove('jod-admin-intro-on');
+    if(intro){intro.classList.add('hide');intro.style.setProperty('pointer-events','none','important');intro.style.setProperty('opacity','0','important');intro.style.setProperty('visibility','hidden','important');}
+  }
+  function showIntro(){
+    if(!intro)return;
+    document.documentElement.classList.add('jod-admin-intro-on');
+    intro.classList.remove('hide');
+    intro.style.removeProperty('pointer-events');intro.style.removeProperty('opacity');intro.style.removeProperty('visibility');
+  }
+  function sync(){if(isAdminRoute()&&enabled())showIntro();else closeIntro();}
+  sync();
   window.addEventListener('keydown',function(e){if(e.key==='Escape')closeIntro();});
-  window.addEventListener('hashchange',closeIntro);
-  window.jodAdminIntroPreview=function(){closeIntro();};
+  window.addEventListener('hashchange',sync);
+  window.jodAdminIntroPreview=function(on){if(on)showIntro();else closeIntro();};
 })();
 </script>
 <header><div class="nav neon-header">
@@ -4376,26 +4384,9 @@ html[data-jod-theme="goldish"] footer#contact{color:#806a43!important;border-col
 </style>
 
 
-<script id="jod-intro-hard-disable">
-(function(){
-  try{localStorage.setItem('jodAdminIntroEnabled','0');}catch(e){}
-  function removeIntro(){
-    var intro=document.getElementById('cinematicIntro');
-    if(intro){intro.remove();}
-    document.documentElement.classList.add('jod-intro-disabled');
-  }
-  removeIntro();
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',removeIntro,{once:true});
-  window.addEventListener('pageshow',removeIntro);
-  window.addEventListener('hashchange',removeIntro);
-  document.addEventListener('click',function(e){
-    var link=e.target&&e.target.closest&&e.target.closest('a[href="#admin"],[data-admin-intro-link]');
-    if(link)removeIntro();
-  },true);
-})();
-</script>
-<style id="jod-intro-hard-disable-css">
-html.jod-intro-disabled #cinematicIntro,
-html.jod-intro-disabled .cinematic-intro,
-#cinematicIntro{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;animation:none!important;transition:none!important}
+<style id="jod-intro-optional-default-off">
+/* Intro is OFF by default; only the explicit Admin preference can enable it. */
+#cinematicIntro{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+html.jod-admin-intro-on #cinematicIntro{display:grid!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+html.jod-admin-intro-on #cinematicIntro.hide{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 </style>
