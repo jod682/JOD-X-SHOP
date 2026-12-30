@@ -1204,7 +1204,7 @@ const catTitles={nonroot:'NON ROOT',root:'ROOT',iphone:'iPHONE',pc:'PC'};
 const PANEL_STATUS_KEY='jodx_panel_admin_v1';
 const panelStatus={};
 function loadPanelAdmin(){try{const saved=JSON.parse(localStorage.getItem(PANEL_STATUS_KEY)||'{}');Object.assign(panelStatus,saved);}catch(e){}}
-function savePanelAdmin(){try{localStorage.setItem(PANEL_STATUS_KEY,JSON.stringify(panelStatus));}catch(e){alert('এই ব্রাউজারে সেটিংস সংরক্ষণ করা যায়নি।');}}
+function savePanelAdmin(){try{localStorage.setItem(PANEL_STATUS_KEY,JSON.stringify(panelStatus));if(window.jodAdminSaveSetting)window.jodAdminSaveSetting('panelStatus',panelStatus);}catch(e){alert('এই ব্রাউজারে সেটিংস সংরক্ষণ করা যায়নি।');}}
 function getPanelState(id,p){return panelStatus[id]||{status:p.initialStatus||((p.note||'').match(/Maintenance/i)?'maintenance':'available'),packs:p.packs.map(x=>[x[0],x[1]])};}
 function statusText(v){return v==='maintenance'?'MAINTENANCE':v==='unavailable'?'UNAVAILABLE':'AVAILABLE';}
 function statusClass(v){return v==='maintenance'?'maintenance':v==='unavailable'?'unavailable':'';}
@@ -3265,5 +3265,10 @@ footer#contact a{display:inline-block!important;max-width:100%!important;overflo
  window.jodSeedHomeLayout=()=>({...defaults,order:defaults.order.slice()});
  window.jodApplyHomeLayout=data=>{if(data&&Array.isArray(data.order)){layout={order:data.order.filter(k=>labels[k]),scale:Number(data.scale)||100};defaults.order.forEach(k=>{if(!layout.order.includes(k))layout.order.push(k);});}apply();renderEditor();};
  document.addEventListener('DOMContentLoaded',()=>{const overview=document.getElementById('adminHomeGrid');if(overview&&!document.getElementById('adminHomeLayout')){const box=document.createElement('section');box.className='admin-chart-card admin-home-layout-card';box.id='adminHomeLayout';box.style.marginTop='18px';overview.append(box);renderEditor();apply();}});
+})();
+</script><script id="jod-theme-switch-active">
+(function(){
+ function sync(){const t=document.documentElement.dataset.jodTheme||localStorage.getItem('jodTheme')||'neon';document.querySelectorAll('.jod-theme-switch [data-theme-choice]').forEach(b=>{const on=b.dataset.themeChoice===t;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});}
+ document.addEventListener('DOMContentLoaded',sync);sync();
 })();
 </script></body></html>
