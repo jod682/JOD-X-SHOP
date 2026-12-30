@@ -846,7 +846,7 @@ html[data-jod-theme="goldish"] .admin-catalog-card label,html[data-jod-theme="go
  .admin-catalog-add-grid{grid-template-columns:1fr 1fr}.admin-catalog-add-grid button{grid-column:1/-1}
  .jod-theme-switch{font-size:9px}
 }
-</style></head><body><div aria-label="JOD X SHOP cinematic introduction" class="cinematic-intro" id="cinematicIntro"><div class="intro-vignette"></div><div class="intro-light intro-light-a"></div><div class="intro-light intro-light-b"></div><div class="intro-content"><div class="intro-mark">J<span>✦</span></div><div class="intro-kicker">WELCOME TO THE ELITE ARENA</div><div class="intro-title">JOD <span>X SHOP</span></div><div class="intro-line"></div><div class="intro-sub">YOUR GAME. YOUR LEGACY.</div></div><button class="intro-skip" id="skipIntro" type="button">SKIP INTRO <span>↗</span></button><div class="intro-progress"><i></i></div></div><script id="jod-intro-single-safe-controller">
+</style><style id="jod-home-layout-controls">.admin-layout-sort-list{display:grid;gap:8px;margin:14px 0}.admin-layout-sort-row{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:8px;padding:9px;border:1px solid #30455d;border-radius:9px}.admin-layout-sort-row b{font-size:11px}.admin-layout-sort-row button{min-width:36px;padding:7px}.admin-layout-size{display:grid;gap:8px;margin:12px 0;font-size:11px;color:var(--muted)}.admin-layout-size input{width:100%;accent-color:#31ddec}#shop .category-shortcuts{grid-template-columns:repeat(4,minmax(0,1fr))}#shop .category-shortcuts .panel-wide-chip{margin:0;min-width:0;grid-column:2/span 2}#shop .category-shortcuts>.category-chip{min-width:0}@media(max-width:600px){#shop .category-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}#shop .category-shortcuts .panel-wide-chip{grid-column:1/-1}}</style></head><body><div aria-label="JOD X SHOP cinematic introduction" class="cinematic-intro" id="cinematicIntro"><div class="intro-vignette"></div><div class="intro-light intro-light-a"></div><div class="intro-light intro-light-b"></div><div class="intro-content"><div class="intro-mark">J<span>✦</span></div><div class="intro-kicker">WELCOME TO THE ELITE ARENA</div><div class="intro-title">JOD <span>X SHOP</span></div><div class="intro-line"></div><div class="intro-sub">YOUR GAME. YOUR LEGACY.</div></div><button class="intro-skip" id="skipIntro" type="button">SKIP INTRO <span>↗</span></button><div class="intro-progress"><i></i></div></div><script id="jod-intro-single-safe-controller">
 (function(){
   var intro=document.getElementById('cinematicIntro');
   if(!intro)return;
@@ -1484,17 +1484,17 @@ html[data-jod-theme="goldish"] #jodNeonAdminGate:after{
  async function loadCloud(){
   if(!client)return;
   try{
-   const {data,error}=await client.from('site_settings').select('setting_key,data').in('setting_key',['panelStatus','shopPackages','storeCatalog']);
+   const {data,error}=await client.from('site_settings').select('setting_key,data').in('setting_key',['panelStatus','shopPackages','storeCatalog','homeLayout']);
    if(error)throw error;
    let hasPanel=false,hasShop=false;
    for(const row of (data||[])){
     if(row.setting_key==='panelStatus'&&row.data){remotePanel=row.data;hasPanel=true;}
-    if(row.setting_key==='shopPackages'&&row.data){remoteShop=row.data;hasShop=true;}if(row.setting_key==='storeCatalog'&&row.data&&window.jodApplyStoreCatalog){window.jodApplyStoreCatalog(row.data);window.jodStoreCatalogReady=true;}
+    if(row.setting_key==='shopPackages'&&row.data){remoteShop=row.data;hasShop=true;}if(row.setting_key==='storeCatalog'&&row.data&&window.jodApplyStoreCatalog){window.jodApplyStoreCatalog(row.data);window.jodStoreCatalogReady=true;}if(row.setting_key==='homeLayout'&&row.data&&window.jodApplyHomeLayout){window.jodApplyHomeLayout(row.data);window.jodHomeLayoutReady=true;}
    }
    applyRemote();
    if(admin){
     if(!hasPanel){const local=getPanelLocal();if(local&&Object.keys(local).length)await saveSetting('panelStatus',local);}
-    if(!hasShop){const local=getShopLocal();if(local&&Object.keys(local).length)await saveSetting('shopPackages',local);}if(!data.some(row=>row.setting_key==='storeCatalog')&&window.jodSeedStoreCatalog){const catalog=window.jodSeedStoreCatalog();await saveSetting('storeCatalog',catalog);window.jodApplyStoreCatalog(catalog);}
+    if(!hasShop){const local=getShopLocal();if(local&&Object.keys(local).length)await saveSetting('shopPackages',local);}if(!data.some(row=>row.setting_key==='storeCatalog')&&window.jodSeedStoreCatalog){const catalog=window.jodSeedStoreCatalog();await saveSetting('storeCatalog',catalog);window.jodApplyStoreCatalog(catalog);}if(!data.some(row=>row.setting_key==='homeLayout')&&window.jodSeedHomeLayout){const layout=window.jodSeedHomeLayout();await saveSetting('homeLayout',layout);window.jodApplyHomeLayout(layout);}
    }
   }catch(error){console.error('Neon settings load failed:',error);say('Neon Database পড়া যায়নি: '+(error.message||error));}
  }
@@ -3218,8 +3218,6 @@ footer#contact a{display:inline-block!important;max-width:100%!important;overflo
   ['adminCatalogDiamonds','adminCatalogLikes','adminCatalogGuild'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent='';});
   Object.keys(groups).forEach(key=>{
    const host=document.getElementById(groups[key].host);if(!host)return;
-   if(key==='passes'&&host.dataset.membershipRendered)return;
-   if(key==='passes')host.dataset.membershipRendered='1';
    const wrap=document.createElement('div');
    const toolbar=document.createElement('div');toolbar.className='admin-catalog-toolbar';const summary=document.createElement('b');summary.textContent=(catalog[key]||[]).length+' '+groups[key].label+' packages';toolbar.append(summary);
    const list=document.createElement('div');list.className='admin-catalog-list';(catalog[key]||[]).forEach((item,i)=>list.append(adminCard(key,item,i)));
@@ -3239,5 +3237,33 @@ footer#contact a{display:inline-block!important;max-width:100%!important;overflo
  window.jodApplyStoreCatalog=data=>{if(!data||typeof data!=='object')return;catalog={diamonds:Array.isArray(data.diamonds)?data.diamonds:[],passes:Array.isArray(data.passes)?data.passes:[],likes:Array.isArray(data.likes)?data.likes:[],guild:Array.isArray(data.guild)?data.guild:[]};renderStore();renderAdmin();};
  window.jodRenderStoreAdmin=renderAdmin;
  document.addEventListener('DOMContentLoaded',()=>{if(!catalog){catalog=readDefaults();renderStore();renderAdmin();}});
+})();
+</script><script id="jod-admin-home-layout">
+(function(){
+ const defaults={order:['diamonds','likes','guild-services','freefire-tournaments','freefire-panel'],scale:100};
+ const labels={'diamonds':'Diamonds','likes':'Likes','guild-services':'Guild Services','freefire-tournaments':'Tournaments','freefire-panel':'Free Fire Panel'};
+ let layout={order:defaults.order.slice(),scale:100};
+ function apply(){
+  const shop=document.querySelector('#shop'),grid=shop?.querySelector('.category-shortcuts'),panel=shop?.querySelector('.panel-wide-chip');if(!grid)return;
+  if(panel&&panel.parentElement!==grid)grid.append(panel);
+  const nodes=Array.from(grid.querySelectorAll(':scope > .category-chip'));
+  nodes.forEach(el=>{const route=(el.getAttribute('href')||'').slice(1);el.style.order=String(Math.max(0,layout.order.indexOf(route)));el.style.transform='scale('+Math.max(80,Math.min(130,Number(layout.scale)||100))/100+')';el.style.transformOrigin='center';});
+  grid.style.setProperty('--home-card-scale',String(Math.max(80,Math.min(130,Number(layout.scale)||100))/100));
+  const panelCard=grid.querySelector('.panel-wide-chip');if(panelCard)panelCard.style.gridColumn=layout.order.indexOf('freefire-panel')===4?'2 / span 2':'auto';
+ }
+ function save(){if(window.jodAdminSaveSetting)window.jodAdminSaveSetting('homeLayout',layout);apply();renderEditor();}
+ function renderEditor(){
+  const host=document.getElementById('adminHomeLayout');if(!host)return;host.textContent='';
+  const title=document.createElement('h3');title.textContent='Homepage Layout Control';
+  const desc=document.createElement('p');desc.textContent='হোমপেজের পাঁচটি সার্ভিস কার্ডের অবস্থান ও আকার বদলান।';
+  const list=document.createElement('div');list.className='admin-layout-sort-list';
+  layout.order.forEach((key,i)=>{const row=document.createElement('div');row.className='admin-layout-sort-row';const name=document.createElement('b');name.textContent=(i+1)+'. '+(labels[key]||key);const up=document.createElement('button');up.type='button';up.className='btn secondary';up.textContent='↑';up.disabled=i===0;up.onclick=()=>{[layout.order[i-1],layout.order[i]]=[layout.order[i],layout.order[i-1]];save();};const down=document.createElement('button');down.type='button';down.className='btn secondary';down.textContent='↓';down.disabled=i===layout.order.length-1;down.onclick=()=>{[layout.order[i+1],layout.order[i]]=[layout.order[i],layout.order[i+1]];save();};row.append(name,up,down);list.append(row);});
+  const size=document.createElement('label');size.className='admin-layout-size';size.textContent='Home card size: '+layout.scale+'%';const range=document.createElement('input');range.type='range';range.min='80';range.max='130';range.step='5';range.value=layout.scale;range.oninput=()=>{layout.scale=Number(range.value);size.firstChild.textContent='Home card size: '+layout.scale+'%';apply();};range.onchange=save;size.append(range);
+  const button=document.createElement('button');button.className='btn';button.type='button';button.textContent='SAVE HOMEPAGE LAYOUT';button.onclick=save;
+  host.append(title,desc,list,size,button);
+ }
+ window.jodSeedHomeLayout=()=>({...defaults,order:defaults.order.slice()});
+ window.jodApplyHomeLayout=data=>{if(data&&Array.isArray(data.order)){layout={order:data.order.filter(k=>labels[k]),scale:Number(data.scale)||100};defaults.order.forEach(k=>{if(!layout.order.includes(k))layout.order.push(k);});}apply();renderEditor();};
+ document.addEventListener('DOMContentLoaded',()=>{const overview=document.getElementById('adminHomeGrid');if(overview&&!document.getElementById('adminHomeLayout')){const box=document.createElement('section');box.className='admin-chart-card admin-home-layout-card';box.id='adminHomeLayout';box.style.marginTop='18px';overview.append(box);renderEditor();apply();}});
 })();
 </script></body></html>
