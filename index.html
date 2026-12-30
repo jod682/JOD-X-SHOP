@@ -1017,7 +1017,7 @@ html[data-jod-theme="goldish"] .admin-kpi strong,html[data-jod-theme="goldish"] 
 <div class="admin-product-section"><h4>👍 Like Packages</h4><div id="adminLikeRows"></div><button class="btn" onclick="addShopPackage('likes')" type="button">＋ ADD LIKE PACKAGE</button></div>
 </div>
 <div class="admin-tab-panel admin-full-page" id="adminTabSoon"><div class="admin-page-top"><a class="btn secondary" href="#admin">← ADMIN HOME</a><span>AUDIT &amp; REPORTS</span></div><div class="admin-section-title"><h3>Admin Activity Log</h3><p>Admin-এর গুরুত্বপূর্ণ পরিবর্তন ও system activity-এর রেকর্ড।</p></div><div id="jodAdminAuditData" class="admin-feature" style="padding:14px;margin-top:14px">Admin login হলে activity log দেখা যাবে।</div></div>
-</div></section><footer id="contact">© 2026 JOD X SHOP<br/><a href="https://wa.me/8801943991550" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">WhatsApp Support: 01943991550</a><br/>This is an independent fan-made storefront and is not affiliated with or endorsed by Garena or Free Fire.</footer><nav aria-label="Main navigation" class="bottom-nav"><a data-route="home" href="#home"><span class="nav-ico">⌂</span>Home</a><a data-route="leaderboard" href="#leaderboard"><span class="nav-ico">🏆</span>Leaderboard</a><a class="add-money" data-route="add-money" href="#add-money"><span class="nav-ico">＋</span>Add Money</a><a data-route="order-vault" href="#order-vault"><span class="nav-ico">📦</span>Orders</a><a data-route="account" href="#account"><span class="nav-ico">👤</span>Account</a></nav><script>
+</div></div></div></section><footer id="contact">© 2026 JOD X SHOP<br/><a href="https://wa.me/8801943991550" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">WhatsApp Support: 01943991550</a><br/>This is an independent fan-made storefront and is not affiliated with or endorsed by Garena or Free Fire.</footer><nav aria-label="Main navigation" class="bottom-nav"><a data-route="home" href="#home"><span class="nav-ico">⌂</span>Home</a><a data-route="leaderboard" href="#leaderboard"><span class="nav-ico">🏆</span>Leaderboard</a><a class="add-money" data-route="add-money" href="#add-money"><span class="nav-ico">＋</span>Add Money</a><a data-route="order-vault" href="#order-vault"><span class="nav-ico">📦</span>Orders</a><a data-route="account" href="#account"><span class="nav-ico">👤</span>Account</a></nav><script>
 function requestMoney(){location.hash='add-money';}
 let depositMethod='bKash';
 function setDepositAmount(n,el){document.getElementById('depositAmount').value=n;document.querySelectorAll('.amount-presets button').forEach(b=>b.classList.remove('active'));if(el)el.classList.add('active');}
@@ -1653,6 +1653,12 @@ html[data-jod-theme="goldish"] #jodNeonAdminGate:after{
   }catch(e){host.textContent='Admin data load হয়নি: '+e.message;console.error(e);}
  }
  window.jodAdminRefresh=jodAdminLoad;
+ window.addEventListener('hashchange',()=>{
+  const key=location.hash.replace('#','')||'admin';
+  document.querySelectorAll('[data-admin-link]').forEach(a=>a.classList.toggle('is-active',a.dataset.adminLink===key));
+  const title=document.getElementById('adminPageHeading');
+  if(title)title.textContent=({admin:'Overview','admin-main':'Store operations','admin-panels':'Panel catalogue','admin-products':'Diamonds & Likes','admin-soon':'Reports & audit'})[key]||'Admin Console';
+ });
  window.addEventListener('jod:refresh-wallet',jodLoadAccountData);
  window.submitDepositRequest=async function(){
   if(!window.jodRequireCustomerLogin())return;const amount=Number(document.getElementById('depositAmount')?.value),trx=document.getElementById('depositTrx')?.value.trim();
