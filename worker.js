@@ -5,14 +5,23 @@ const ALLOWED_ORIGINS = new Set([
   "https://jod-x-shop.mojumdershahin040.workers.dev"
 ]);
 
+function securityHeaders(headers = new Headers()) {
+  headers.set("X-Content-Type-Options", "nosniff");
+  headers.set("X-Frame-Options", "DENY");
+  headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+  headers.set("Strict-Transport-Security", "max-age=31536000");
+  return headers;
+}
+
 function corsHeaders(origin) {
-  const headers = new Headers({
+  const headers = securityHeaders(new Headers({
     "Access-Control-Allow-Methods": "GET,POST,PUT,PATCH,DELETE,OPTIONS",
     "Access-Control-Allow-Headers": "Authorization,Content-Type,Accept,Prefer,Range",
     "Access-Control-Expose-Headers": "Content-Range,Content-Location",
     "Access-Control-Max-Age": "86400",
     "Vary": "Origin"
-  });
+  }));
   if (ALLOWED_ORIGINS.has(origin)) headers.set("Access-Control-Allow-Origin", origin);
   return headers;
 }
@@ -51,7 +60,7 @@ export default {
 
     if (request.method === "OPTIONS") {
       if (origin && !ALLOWED_ORIGINS.has(origin)) {
-        return new Response("Origin not allowed", { status: 403 });
+        return new Response("Origin not allowed", { status: 403, headers: securityHeaders() });
       }
       return new Response(null, { status: 204, headers: cors });
     }
