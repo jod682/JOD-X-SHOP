@@ -1715,8 +1715,8 @@ html[data-jod-theme="goldish"] #jodNeonAdminGate:after{
      if(chart){
       const days=Array.from({length:7},(_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(6-i));return d;});
       const counts=days.map(d=>orderRows.filter(o=>{const x=new Date(o.created_at);return x>=d&&x<new Date(d.getTime()+86400000)}).length);
-      const max=Math.max(1,...counts);chart.textContent='';
-      days.forEach((d,i)=>{const col=document.createElement('div');col.className='admin-bar-col';const count=document.createElement('b');count.textContent=String(counts[i]);const track=document.createElement('div');track.className='admin-bar-track';const bar=document.createElement('div');bar.className='admin-bar';bar.style.height=Math.max(3,counts[i]/max*100)+'%';bar.title=counts[i]+' orders';track.append(bar);const day=document.createElement('small');day.textContent=d.toLocaleDateString('en',{weekday:'short'});col.append(count,track,day);chart.append(col);});if(counts.every(n=>n===0)){const note=document.createElement('div');note.textContent='No orders yet · all 7 days are 0';note.style.cssText='position:absolute;left:0;right:0;top:48%;text-align:center;color:#8fa9bf;font-size:13px;pointer-events:none';chart.append(note);}
+      const max=Math.max(1,...counts);chart.textContent='';chart.classList.toggle('is-empty',counts.every(n=>n===0));
+      days.forEach((d,i)=>{const col=document.createElement('div');col.className='admin-bar-col';const count=document.createElement('b');count.textContent=String(counts[i]);const track=document.createElement('div');track.className='admin-bar-track';const bar=document.createElement('div');bar.className='admin-bar';bar.style.height=(counts[i]===0?'2px':Math.max(8,counts[i]/max*100)+'%');bar.title=counts[i]+' orders';bar.setAttribute('aria-label',counts[i]+' orders');track.append(bar);const day=document.createElement('small');day.textContent=d.toLocaleDateString('en',{weekday:'short'});col.append(count,track,day);chart.append(col);});if(counts.every(n=>n===0)){const note=document.createElement('p');note.className='admin-chart-empty-note';note.textContent='No orders recorded in the last 7 days. The chart will rise automatically when real orders arrive.';chart.after(note);}else{chart.parentElement.querySelector('.admin-chart-empty-note')?.remove();}
      }
     }
     const routeKey=location.hash.replace('#','')||'admin';
@@ -3234,6 +3234,27 @@ footer#contact{position:relative!important;display:block!important;clear:both!im
 footer#contact a{display:inline-block!important;max-width:100%!important;overflow-wrap:anywhere!important}
 @media(max-width:480px){.wallet-stats{grid-template-columns:repeat(3,minmax(0,1fr))!important}.wallet-stats>div{padding:12px 7px!important}.wallet-stats small{font-size:9px!important}.wallet-stats b{font-size:14px!important}.wallet-balance-card{min-height:138px!important}#order-vault .jod-order-summary button{margin-left:0!important}}
 @media(prefers-reduced-motion:reduce){#order-vault .jod-orders-live i{animation:none!important}}
+
+/* Overview polish: compact inline layout controls and a readable full-height chart */
+body.jod-neon-admin-route .admin-welcome{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:14px}
+body.jod-neon-admin-route .admin-home-layout-inline{grid-column:1/-1;width:100%;padding:12px 14px;border:1px solid #263a50;border-radius:12px;background:#0b1522}
+body.jod-neon-admin-route .admin-home-layout-inline h3{font-size:12px;margin:0 0 5px;letter-spacing:.2px}
+body.jod-neon-admin-route .admin-home-layout-inline p{font-size:10px;margin:0 0 9px;color:#91a4b8}
+body.jod-neon-admin-route .admin-home-layout-inline .jod-layout-preview{display:flex;flex-wrap:wrap;gap:7px}
+body.jod-neon-admin-route .admin-home-layout-inline .jod-layout-preview-card{display:flex;align-items:center;gap:7px;padding:6px 8px;min-width:0;border:1px solid #2a4056;border-radius:9px;background:#101d2b}
+body.jod-neon-admin-route .admin-home-layout-inline .jod-layout-preview-art{font-size:17px}
+body.jod-neon-admin-route .admin-home-layout-inline .jod-layout-preview-card b{font-size:9px}
+body.jod-neon-admin-route .admin-home-layout-inline .jod-layout-preview-controls button{min-height:24px!important;padding:2px 7px!important}
+body.jod-neon-admin-route .admin-home-layout-inline .admin-layout-size{display:flex;align-items:center;gap:12px;margin:9px 0;font-size:10px}
+body.jod-neon-admin-route .admin-home-layout-inline .admin-layout-size input{max-width:220px}
+body.jod-neon-admin-route .admin-home-layout-inline>.btn{min-height:30px!important;font-size:9px}
+body.jod-neon-admin-route .admin-bars{height:390px;min-height:350px;padding:28px 14px 10px;background:repeating-linear-gradient(to top,transparent 0,transparent calc(25% - 1px),#8aa1b51c calc(25% - 1px),#8aa1b51c 25%);border-radius:10px 10px 0 0}
+body.jod-neon-admin-route .admin-bar-track{height:290px;border-bottom:1px solid #7890a733}
+body.jod-neon-admin-route .admin-bar{min-height:2px}
+.admin-chart-empty-note{margin:10px 2px 0;color:#91a4b8;font-size:11px;line-height:1.5}
+html[data-jod-theme="goldish"] body.jod-neon-admin-route .admin-home-layout-inline{background:#fffaf0;border-color:#dfcda5;color:#493817}
+html[data-jod-theme="goldish"] body.jod-neon-admin-route .admin-home-layout-inline p{color:#81704f}
+@media(max-width:760px){body.jod-neon-admin-route .admin-welcome{grid-template-columns:1fr}body.jod-neon-admin-route .admin-welcome>.btn{justify-self:start}body.jod-neon-admin-route .admin-bars{height:320px;min-height:290px;padding:20px 5px 8px}body.jod-neon-admin-route .admin-bar-track{height:225px}body.jod-neon-admin-route .admin-home-layout-inline .admin-layout-size{align-items:flex-start;flex-direction:column;gap:5px}}
 </style>
 <script id="jod-live-store-catalog">
 (function(){
@@ -3341,7 +3362,7 @@ footer#contact a{display:inline-block!important;max-width:100%!important;overflo
  }
  window.jodSeedHomeLayout=()=>({...defaults,order:defaults.order.slice()});
  window.jodApplyHomeLayout=data=>{if(data&&Array.isArray(data.order)){layout={order:data.order.filter(k=>labels[k]),scale:Number(data.scale)||100};defaults.order.forEach(k=>{if(!layout.order.includes(k))layout.order.push(k);});}apply();renderEditor();};
- document.addEventListener('DOMContentLoaded',()=>{const overview=document.getElementById('adminHomeGrid');if(overview&&!document.getElementById('adminHomeLayout')){const box=document.createElement('section');box.className='admin-chart-card admin-home-layout-card';box.id='adminHomeLayout';box.style.marginTop='18px';overview.append(box);renderEditor();apply();}});
+ document.addEventListener('DOMContentLoaded',()=>{const welcome=document.querySelector('#adminHomeGrid .admin-welcome');if(welcome&&!document.getElementById('adminHomeLayout')){const box=document.createElement('div');box.className='admin-home-layout-inline';box.id='adminHomeLayout';welcome.append(box);renderEditor();apply();}});
 })();
 </script><script id="jod-theme-switch-active">
 (function(){
