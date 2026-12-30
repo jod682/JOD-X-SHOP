@@ -1133,6 +1133,45 @@ html[data-jod-theme="goldish"] .jod-guest-rank-prompt span{color:#735a31}
 <section class="free-service-page" id="free-profile"><div class="panel-inner"><h2>COMING SOON</h2></div></section>
 <section class="free-service-page" id="free-guild"><div class="panel-inner"><h2>COMING SOON</h2></div></section>
 <section class="free-service-page" id="free-bio"><div class="panel-inner"><h2>COMING SOON</h2></div></section>
+
+<section class="section jod-checkout-page" id="checkout" aria-labelledby="jodPaymentTitle">
+  <a class="btn secondary jod-checkout-back" href="#shop">← BACK TO SHOP</a>
+  <div class="jod-payment-shell">
+    <div class="jod-payment-heading">
+      <div class="eyebrow">JOD X SHOP · SECURE CHECKOUT</div>
+      <h2 id="jodPaymentTitle">Complete Your Order</h2>
+      <p>প্যাকেজ ও Player UID নিশ্চিত করে পেমেন্ট পদ্ধতি বেছে নিন।</p>
+    </div>
+    <div class="jod-payment-summary">
+      <small>SELECTED PACKAGE</small>
+      <strong id="jodPaymentProduct">—</strong>
+      <b id="jodPaymentAmount">৳0</b>
+    </div>
+    <form id="jodPaymentForm" novalidate>
+      <label for="jodPaymentUid">Free Fire Player UID *</label>
+      <input id="jodPaymentUid" inputmode="numeric" autocomplete="off" placeholder="Enter Player UID" required />
+      <div class="jod-payment-label">CHOOSE PAYMENT METHOD</div>
+      <div class="jod-payment-methods" role="group" aria-label="Payment method">
+        <button class="jod-payment-method active" type="button" data-payment-method="Wallet" aria-pressed="true"><span>👛</span><b>My Wallet</b><small>Pay from wallet balance</small></button>
+        <button class="jod-payment-method" type="button" data-payment-method="bKash" aria-pressed="false"><span>📱</span><b>bKash</b><small>Send Money · Manual verify</small></button>
+        <button class="jod-payment-method" type="button" data-payment-method="Nagad" aria-pressed="false"><span>💳</span><b>Nagad</b><small>Send Money · Manual verify</small></button>
+      </div>
+      <div class="jod-manual-payment" id="jodManualPaymentFields" hidden>
+        <div class="jod-merchant-box">
+          <div><small id="jodMerchantLabel">SEND MONEY TO</small><strong id="jodMerchantNumber">01959765094</strong></div>
+          <button class="btn secondary" id="jodCopyMerchant" type="button">COPY NUMBER</button>
+        </div>
+        <p class="jod-payment-instruction">পেমেন্ট সম্পন্ন করার পর নিচে যে নম্বর থেকে টাকা পাঠিয়েছেন এবং Transaction ID দিন।</p>
+        <label for="jodSenderNumber">আপনার পেমেন্ট করা নম্বর *</label>
+        <input id="jodSenderNumber" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" />
+        <label for="jodTransactionId">Transaction ID (TRXID) *</label>
+        <input id="jodTransactionId" autocomplete="off" autocapitalize="characters" placeholder="Enter Transaction ID" />
+      </div>
+      <div class="jod-payment-security">🛡️ পেমেন্ট যাচাই না হওয়া পর্যন্ত অর্ডার Pending থাকবে। OTP, PIN বা পাসওয়ার্ড কখনো দেবেন না।</div>
+      <button class="btn jod-payment-submit" id="jodPaymentSubmit" type="submit">PLACE ORDER</button>
+    </form>
+  </div>
+</section>
 </main><section class="admin-wrap" id="admin"><div class="admin-box">
 <div class="admin-head"><div><div class="eyebrow">JOD X 999 STYLE • JOD X SHOP CONTROL CENTER</div><h2>ADMIN PANEL</h2><p class="admin-help">এক জায়গা থেকে ইউজার, ওয়ালেট, প্যানেল, Like ও Diamond package পরিচালনা করুন।</p></div><a class="btn secondary" href="#shop">← BACK TO SHOP</a></div>
 <div class="admin-notice">Neon Cloud Admin: Orders, Wallet, Support, Users, Reseller, Coupons ও Stock secure admin login দিয়ে পরিচালিত হয়।</div>
@@ -1254,7 +1293,7 @@ function choose(name,button){let price='';if(button){const priceEl=button.closes
 const orderForm=document.getElementById('orderForm');if(orderForm)orderForm.addEventListener('submit',function(e){e.preventDefault();});
 </script><script>
 (function(){
-const valid=['home','shop','settings','add-money','diamonds','likes','passes','guild-services','leaderboard','rank-system','coming-soon','wallet','account','order','contact','freefire-panel','freefire-tournaments','panel-nonroot','panel-root','panel-iphone','panel-pc','panel-item-1','panel-item-2','panel-item-3','panel-item-4','panel-product-detail','admin','admin-main','admin-panels','admin-products','admin-diamonds','admin-likes','admin-guild','admin-icons','admin-soon','free-profile','free-guild','free-bio'];
+const valid=['home','checkout','shop','settings','add-money','diamonds','likes','passes','guild-services','leaderboard','rank-system','coming-soon','wallet','account','order','contact','freefire-panel','freefire-tournaments','panel-nonroot','panel-root','panel-iphone','panel-pc','panel-item-1','panel-item-2','panel-item-3','panel-item-4','panel-product-detail','admin','admin-main','admin-panels','admin-products','admin-diamonds','admin-likes','admin-guild','admin-icons','admin-soon','free-profile','free-guild','free-bio'];
 function route(){
  let key=(location.hash||'#home').slice(1);if(key==='')key='home';
  if(key==='freefire-panel'){location.replace('#panel-nonroot');return;}
@@ -3815,24 +3854,179 @@ html[data-jod-theme="goldish"] #cinematicIntro .intro-title span{background:line
 
 
 <style id="jod-five-home-icons-slightly-larger">
-/* Only enlarge the five existing home service icons; preserve every card and layout. */
+/* Five home service icons: one consistent, slightly larger size; preserve all card dimensions. */
 #shop .shop-category-wrap > .category-shortcuts > .category-chip .category-icon,
 #shop .shop-category-wrap > .panel-wide-chip .category-icon{
-  font-size:45px!important;line-height:1.15!important;
-  min-width:45px!important;min-height:45px!important;
+  font-size:46px!important;line-height:1.15!important;
+  min-width:46px!important;min-height:46px!important;
+}
+#shop .shop-category-wrap > .category-shortcuts > .category-chip,
+#shop .shop-category-wrap > .panel-wide-chip{position:relative}
+#shop .shop-category-wrap > .category-shortcuts > .category-chip:after,
+#shop .shop-category-wrap > .panel-wide-chip:after{
+  content:"";position:absolute;left:0;top:18%;bottom:18%;width:2px;
+  background:linear-gradient(180deg,transparent,#45eaff,#a58bff,#45eaff,transparent);
+  box-shadow:0 0 10px #45eaff;pointer-events:none;
 }
 @media(max-width:760px){
   #shop .shop-category-wrap > .category-shortcuts > .category-chip .category-icon,
   #shop .shop-category-wrap > .panel-wide-chip .category-icon{
-    font-size:42px!important;min-width:42px!important;min-height:42px!important;
+    font-size:43px!important;min-width:43px!important;min-height:43px!important;
   }
 }
 @media(max-width:480px){
   #shop .shop-category-wrap > .category-shortcuts > .category-chip .category-icon,
   #shop .shop-category-wrap > .panel-wide-chip .category-icon{
-    font-size:40px!important;min-width:40px!important;min-height:40px!important;
+    font-size:41px!important;min-width:41px!important;min-height:41px!important;
   }
 }
 </style>
 
+
+<style id="jod-dedicated-checkout-page">
+/* Dedicated checkout route: never render the payment page beneath Home. */
+#jodCheckout{display:none!important}
+body.route-checkout main>.hero,
+body.route-checkout main>#shop,
+body.route-checkout main>.extra-panel,
+body.route-checkout main>#order,
+body.route-checkout main>#freefire-panel,
+body.route-checkout main>.panel-subpage{display:none!important}
+body.route-checkout main>#checkout{display:block!important}
+.jod-checkout-page{max-width:760px!important;min-height:70vh;padding-top:22px!important}
+.jod-checkout-back{display:inline-flex;margin:0 0 18px}
+.jod-payment-shell{max-width:650px;margin:0 auto;padding:clamp(18px,4vw,30px);border:1px solid #28647a;border-radius:22px;background:linear-gradient(145deg,#0d1a2a,#0a101c 70%);box-shadow:0 16px 48px #0008,0 0 24px #25dfff18;position:relative;overflow:hidden}
+.jod-payment-shell:before{content:"";position:absolute;left:0;top:12%;bottom:12%;width:3px;background:linear-gradient(180deg,transparent,#35eaff,#9b7bff,#35eaff,transparent);box-shadow:0 0 14px #35eaff;pointer-events:none}
+.jod-payment-heading h2{margin:8px 0;font-size:clamp(25px,5vw,34px)}
+.jod-payment-heading p{color:#a9b9ca;line-height:1.6;margin:0 0 18px}
+.jod-payment-summary{display:grid;gap:6px;padding:17px;margin:12px 0 20px;border:1px solid #286078;border-radius:15px;background:linear-gradient(120deg,#102b3b,#15142c)}
+.jod-payment-summary small,.jod-payment-label{font-size:10px;letter-spacing:1.5px;color:#7eeaff;font-weight:900}
+.jod-payment-summary strong{font-size:17px;color:#f3fbff}
+.jod-payment-summary b{font-size:23px;color:#8effd0}
+#jodPaymentForm>label{margin-top:14px}
+.jod-payment-label{margin:22px 0 10px}
+.jod-payment-methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.jod-payment-method{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:112px;padding:12px 7px;border:1px solid #29465d;border-radius:14px;background:linear-gradient(145deg,#101c2c,#0b1220);color:#eafaff;cursor:pointer}
+.jod-payment-method>span{font-size:25px}
+.jod-payment-method b{font-size:13px}
+.jod-payment-method small{font-size:10px;line-height:1.35;color:#9fb0c5;text-align:center}
+.jod-payment-method.active{border-color:#45eaff;background:linear-gradient(145deg,#10334a,#151a35);box-shadow:0 0 18px #35eaff30,inset 0 0 15px #35eaff10}
+.jod-manual-payment{margin-top:18px;padding:15px;border:1px solid #2c5a70;border-radius:15px;background:#081522}
+.jod-manual-payment[hidden]{display:none!important}
+.jod-merchant-box{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border-radius:12px;background:#102438;border:1px solid #28617a}
+.jod-merchant-box small{display:block;color:#8bdff0;font-size:10px;letter-spacing:1px;margin-bottom:5px}
+.jod-merchant-box strong{font-size:21px;letter-spacing:1px;color:#fff}
+.jod-merchant-box button{width:auto;margin:0;padding:10px 12px;font-size:10px}
+.jod-payment-instruction{font-size:12px;color:#b4c4d5;line-height:1.6}
+.jod-payment-security{margin:17px 0 4px;padding:12px;border-radius:11px;background:#10202a;color:#b9d8e4;font-size:11px;line-height:1.6;border:1px solid #24566a}
+.jod-payment-submit{width:100%;margin-top:16px}
+@media(max-width:520px){.jod-payment-methods{gap:7px}.jod-payment-method{min-height:102px;padding:9px 4px}.jod-payment-method b{font-size:12px}.jod-payment-method small{font-size:9px}.jod-merchant-box{align-items:flex-start;flex-direction:column}.jod-merchant-box button{width:100%}}
+/* Final theme isolation: each intro only receives its own palette. */
+html[data-jod-theme="neon"] #cinematicIntro{background:#050810!important}
+html[data-jod-theme="neon"] #cinematicIntro .intro-vignette{background:radial-gradient(ellipse at center,#07334b 0,#10182a 34%,#050810 75%)!important}
+html[data-jod-theme="neon"] #cinematicIntro .intro-light-a{background:#22dfff!important;opacity:.25!important}
+html[data-jod-theme="neon"] #cinematicIntro .intro-light-b{background:#8b7cff!important;opacity:.25!important}
+html[data-jod-theme="neon"] #cinematicIntro .intro-mark{background:transparent!important;border:1px solid #39eaff!important;color:#eaffff!important;box-shadow:0 0 35px #20dfff44,inset 0 0 24px #20dfff22!important}
+html[data-jod-theme="neon"] #cinematicIntro .intro-mark span,
+html[data-jod-theme="neon"] #cinematicIntro .intro-kicker,
+html[data-jod-theme="neon"] #cinematicIntro .intro-sub{color:#bafaff!important}
+html[data-jod-theme="neon"] #cinematicIntro .intro-title{color:#f3fdff!important;text-shadow:0 0 22px #35eaff55!important}
+html[data-jod-theme="neon"] #cinematicIntro .intro-title span{background:linear-gradient(100deg,#b9ffff,#35eaff,#8b7bff,#6dffd1)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
+html[data-jod-theme="neon"] #cinematicIntro .intro-line{background:linear-gradient(90deg,transparent,#35eaff,#9b7bff,transparent)!important}
+html[data-jod-theme="neon"] #cinematicIntro .intro-progress i{background:linear-gradient(90deg,#35eaff,#9b7bff)!important}
+html[data-jod-theme="goldish"] #cinematicIntro{background:radial-gradient(ellipse at 50% 45%,#fffdf7 0,#f7edda 52%,#e8d5a8 100%)!important}
+html[data-jod-theme="goldish"] #cinematicIntro .intro-vignette{background:radial-gradient(ellipse at center,#fffdf7 0,#f7edda 52%,#e8d5a8 100%)!important}
+html[data-jod-theme="goldish"] #cinematicIntro .intro-light-a{background:radial-gradient(circle,#e4bd62,transparent 70%)!important;opacity:.55!important}
+html[data-jod-theme="goldish"] #cinematicIntro .intro-light-b{background:radial-gradient(circle,#fff,#e9cc82 55%,transparent 75%)!important;opacity:.7!important}
+html[data-jod-theme="goldish"] #cinematicIntro .intro-mark{background:radial-gradient(circle,#fffdf5,#f2dfad)!important;border:1px solid #bd9137!important;color:#986b1d!important;box-shadow:0 0 35px #c69a4d77,inset 0 0 25px #fff!important}
+html[data-jod-theme="goldish"] #cinematicIntro .intro-mark span,
+html[data-jod-theme="goldish"] #cinematicIntro .intro-kicker,
+html[data-jod-theme="goldish"] #cinematicIntro .intro-sub{color:#89621c!important}
+html[data-jod-theme="goldish"] #cinematicIntro .intro-title{color:#4b3718!important;text-shadow:0 2px 18px #c4a45b44!important}
+html[data-jod-theme="goldish"] #cinematicIntro .intro-title span{background:linear-gradient(100deg,#946719,#d7ae50 35%,#f2d98e 55%,#a87922 78%,#e7c56f)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
+html[data-jod-theme="goldish"] #cinematicIntro .intro-line{background:linear-gradient(90deg,transparent,#bd9137,#f4dfaa,transparent)!important}
+html[data-jod-theme="goldish"] #cinematicIntro .intro-progress i{background:linear-gradient(90deg,#bd9137,#f4dfaa)!important}
+</style>
+
+<script id="jod-dedicated-checkout-controller">
+(function(){
+ let selectedMethod='Wallet';
+ const page=document.getElementById('checkout');
+ const form=document.getElementById('jodPaymentForm');
+ if(!page||!form)return;
+ const methodButtons=[...page.querySelectorAll('[data-payment-method]')];
+ const manual=page.querySelector('#jodManualPaymentFields');
+ const sender=page.querySelector('#jodSenderNumber');
+ const trx=page.querySelector('#jodTransactionId');
+ const submit=page.querySelector('#jodPaymentSubmit');
+ function setMethod(method){
+  if(!['Wallet','bKash','Nagad'].includes(method))method='Wallet';
+  selectedMethod=method;
+  methodButtons.forEach(button=>{
+   const active=button.dataset.paymentMethod===method;
+   button.classList.toggle('active',active);
+   button.setAttribute('aria-pressed',String(active));
+  });
+  manual.hidden=method==='Wallet';
+  if(method==='Wallet'){sender.value='';trx.value='';}
+  page.querySelector('#jodMerchantLabel').textContent='SEND MONEY TO '+method.toUpperCase();
+ }
+ methodButtons.forEach(button=>button.addEventListener('click',()=>setMethod(button.dataset.paymentMethod)));
+ page.querySelector('#jodCopyMerchant').addEventListener('click',async()=>{
+  const number='01959765094';
+  try{await navigator.clipboard.writeText(number);alert('Payment number copied: '+number);}
+  catch(e){alert('Payment number: '+number);}
+ });
+ window.openJodCheckout=function(product,details,price){
+  if(window.jodRequireCustomerLogin&&!window.jodRequireCustomerLogin())return;
+  jodSelectedProduct=product+(details?' — '+details:'');
+  jodSelectedPrice=price||'দাম নিশ্চিত করুন';
+  page.querySelector('#jodPaymentProduct').textContent=jodSelectedProduct;
+  page.querySelector('#jodPaymentAmount').textContent=jodSelectedPrice;
+  form.reset();setMethod('Wallet');
+  location.hash='checkout';
+  window.scrollTo({top:0,behavior:'smooth'});
+ };
+ form.addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(window.jodRequireCustomerLogin&&!window.jodRequireCustomerLogin())return;
+  const uid=page.querySelector('#jodPaymentUid').value.trim();
+  if(!uid){alert('Free Fire Player UID লিখুন।');return;}
+  const raw=String(jodSelectedPrice||'');
+  const amount=Number(raw.replace(/[^0-9.]/g,''));
+  if(!Number.isFinite(amount)||amount<=0){alert('প্যাকেজের সঠিক দাম পাওয়া যায়নি। আবার প্যাকেজ নির্বাচন করুন।');return;}
+  let note=null;
+  if(selectedMethod!=='Wallet'){
+   const senderNumber=sender.value.replace(/\D/g,'');
+   const transactionId=trx.value.trim();
+   if(!/^01[3-9]\d{8}$/.test(senderNumber)){alert('যে নম্বর থেকে পেমেন্ট করেছেন সেটি সঠিকভাবে লিখুন।');sender.focus();return;}
+   if(transactionId.length<5){alert('সঠিক Transaction ID লিখুন।');trx.focus();return;}
+   note='Payment method: '+selectedMethod+'; Sender number: '+senderNumber+'; Transaction ID: '+transactionId;
+  }
+  const api=window.jodNeonClient;
+  if(!api){alert('Secure payment service এখনো প্রস্তুত হয়নি। একটু পরে আবার চেষ্টা করুন।');return;}
+  if(submit.disabled)return;
+  submit.disabled=true;submit.dataset.oldText=submit.textContent;submit.textContent='SUBMITTING…';
+  try{
+   const result=await api.rpc('create_coupon_order',{
+    p_service_name:jodSelectedProduct,p_package_name:raw,p_player_uid:uid,
+    p_amount:amount,p_customer_note:note,p_coupon_code:'',p_payment_method:selectedMethod
+   });
+   if(result.error)throw result.error;
+   window.dispatchEvent(new Event('jod:refresh-wallet'));
+   alert(selectedMethod==='Wallet'
+    ?'অর্ডার Neon Database-এ জমা হয়েছে। Order ID: '+(result.data?.order_id||'Saved')+'. Status: PENDING'
+    :'পেমেন্ট তথ্যসহ অর্ডার জমা হয়েছে। Admin Transaction ID যাচাই করার পর অর্ডার প্রসেস হবে। Order ID: '+(result.data?.order_id||'Saved')+'. Status: PENDING');
+   location.hash='order-vault';
+  }catch(error){
+   const message=String(error?.message||error);
+   if(message.includes('insufficient_wallet_balance'))alert('ওয়ালেটে পর্যাপ্ত টাকা নেই। Add Money করে আবার চেষ্টা করুন।');
+   else alert('অর্ডার জমা হয়নি: '+message);
+  }finally{
+   submit.disabled=false;submit.textContent=submit.dataset.oldText||'PLACE ORDER';delete submit.dataset.oldText;
+  }
+ });
+ setMethod('Wallet');
+})();
+</script>
 </body></html>
