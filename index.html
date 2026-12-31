@@ -1022,7 +1022,7 @@ body.jod-admin-menu-open:after{pointer-events:none!important}
 (function(){var intro=document.getElementById('cinematicIntro'),timer=null;function admin(){return (location.hash||'').toLowerCase().startsWith('#admin');}function close(){if(timer)clearTimeout(timer);timer=null;if(intro){intro.classList.add('hide');intro.style.setProperty('display','none','important');intro.style.setProperty('pointer-events','none','important');intro.style.setProperty('opacity','0','important');intro.style.setProperty('visibility','hidden','important');}}function show(){if(!intro||admin()){close();return;}intro.classList.remove('hide');intro.style.setProperty('display','grid','important');intro.style.removeProperty('pointer-events');intro.style.removeProperty('opacity');intro.style.removeProperty('visibility');if(timer)clearTimeout(timer);timer=setTimeout(close,4200);}show();document.getElementById('skipIntro')?.addEventListener('click',close);window.addEventListener('keydown',e=>{if(e.key==='Escape')close();});window.addEventListener('hashchange',()=>{if(admin())close();});window.jodAdminIntroPreview=show;})();
 </script>
 <header><div class="nav neon-header">
-<div class="logo" aria-label="JOD X SHOP"><span class="brand-letter">J</span><span class="brand-letter">O</span><span class="brand-letter">D</span><span class="brand-gap"> </span><span class="brand-letter">X</span><span class="brand-gap"> </span><span class="brand-letter">S</span><span class="brand-letter">H</span><span class="brand-letter">O</span><span class="brand-letter">P</span></div>
+<div class="logo" aria-label="JOD X SHOP"><span class="brand-letter brand-jod">J</span><span class="brand-letter brand-jod">O</span><span class="brand-letter brand-jod">D</span><span class="brand-gap"> </span><span class="brand-letter brand-xshop">X</span><span class="brand-gap"> </span><span class="brand-letter brand-xshop">S</span><span class="brand-letter brand-xshop">H</span><span class="brand-letter brand-xshop">O</span><span class="brand-letter brand-xshop">P</span></div>
 <div class="jod-theme-switch" role="group" aria-label="Website theme"><button type="button" data-theme-choice="neon" onclick="jodSetTheme('neon')">NEON</button><span>/</span><button type="button" data-theme-choice="goldish" onclick="jodSetTheme('goldish')">GOLDISH</button></div><div class="header-actions">
 
 <a class="header-wallet" data-route="wallet" href="#wallet"><span class="wallet-icon">◈</span><span class="wallet-text"><b>MY WALLET</b><small>৳ 0.00</small></span></a>
@@ -4705,6 +4705,19 @@ html[data-jod-theme="goldish"] .rank-card.first{border-color:#d8b65c!important;b
 #top200List .rank-place-4 b,#top200List .rank-place-5 b{color:#b9eaff!important}
 #top200List .demo-member-row{opacity:.88!important}
 @media(max-width:520px){#jodLivePodium{gap:5px!important}#jodLivePodium .rank-card{padding:8px 4px!important}#jodLivePodium .rank-card strong{font-size:10px!important}#jodLivePodium .rank-card small{font-size:8px!important}#top200List .rank-row{grid-template-columns:34px minmax(0,1fr) auto!important;padding:8px!important}}
+</style><style id="jod-brand-two-tone-final">
+/* Two-tone JOD X SHOP identity. Keep the intro layout/timing intact; remove rainbow text only. */
+.logo .brand-letter{animation:jodBrandNeon 2.8s ease-in-out infinite!important}
+.logo .brand-jod{color:#b99aff!important;text-shadow:0 0 5px #9b7bff88,0 0 13px #9b7bff66!important}
+.logo .brand-xshop{color:#35eaff!important;text-shadow:0 0 6px #35eaffaa,0 0 16px #35eaff88,0 0 30px #35eaff55!important}
+html[data-jod-theme="goldish"] .logo .brand-jod{color:#98702a!important;animation:jodBrandGold 2.8s ease-in-out infinite!important}
+html[data-jod-theme="goldish"] .logo .brand-xshop{color:#e7c56f!important;animation:jodBrandGold 2.8s ease-in-out infinite!important}
+.intro-title{color:#d9ccff!important;text-shadow:0 0 12px #9b7bff55!important}
+.intro-title span{display:inline-block!important;background:none!important;background-image:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#35eaff!important;-webkit-text-fill-color:#35eaff!important;text-shadow:0 0 7px #35eaff,0 0 17px #35eaffaa,0 0 32px #35eaff66!important;animation:introNeonX 2.8s ease-in-out infinite!important;opacity:1!important;filter:none!important}
+@keyframes introNeonX{0%,100%{filter:brightness(1);text-shadow:0 0 6px #35eaff,0 0 16px #35eaffaa,0 0 28px #35eaff66}50%{filter:brightness(1.25);text-shadow:0 0 9px #fff,0 0 19px #35eaff,0 0 38px #35eaffaa}}
+html[data-jod-theme="goldish"] .intro-title{color:#8b6525!important;text-shadow:0 0 10px #c99a3855!important}
+html[data-jod-theme="goldish"] .intro-title span{background:none!important;background-image:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#d9ad4f!important;-webkit-text-fill-color:#d9ad4f!important;text-shadow:0 0 7px #d9ad4f,0 0 18px #e9c96fbb,0 0 34px #c8952d77!important;animation:jodBrandGold 2.8s ease-in-out infinite!important}
+@media(prefers-reduced-motion:reduce){.logo .brand-letter,.intro-title span{animation:none!important}}
 </style></body></html>
 
 <style id="jod-buy-now-checkout-theme-isolation">
