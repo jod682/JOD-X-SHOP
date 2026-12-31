@@ -874,13 +874,13 @@ function init(){
  function drawMenu(){b.innerHTML='<span></span><span></span><span></span>';}
  function close(){document.body.classList.remove('jod-admin-menu-open');b.setAttribute('aria-expanded','false');}
  drawMenu();
- b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const on=!document.body.classList.contains('jod-admin-menu-open');document.body.classList.toggle('jod-admin-menu-open',on);b.setAttribute('aria-expanded',String(on));});
+ b.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();const on=!document.body.classList.contains('jod-admin-menu-open');document.body.classList.toggle('jod-admin-menu-open',on);b.setAttribute('aria-expanded',String(on));});
  document.addEventListener('click',e=>{if(!document.body.classList.contains('jod-admin-menu-open'))return;if(e.target.closest('.admin-sidebar')||e.target.closest('#jodAdminMenuToggle'))return;close();});
  window.addEventListener('hashchange',close);
  document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
  document.addEventListener('click',async e=>{
   const a=e.target.closest('[data-admin-view]');if(!a)return;
-  e.preventDefault();e.stopPropagation();const view=a.dataset.adminView;window.jodAdminCurrentView=view;close();
+  e.preventDefault();e.stopImmediatePropagation();const view=a.dataset.adminView;window.jodAdminCurrentView=view;close();
   try{
    if(typeof window.jodAdminShowView!=='function'&&typeof window.jodAdminRefresh==='function')await window.jodAdminRefresh();
    if(location.hash!=='#admin-main')location.hash='admin-main';
@@ -4719,3 +4719,16 @@ html[data-jod-theme="goldish"] body[class*="route-admin"] .admin-brand-mark:befo
  window.addEventListener('hashchange',apply);
 })();
 </script>
+
+<style id="jod-admin-final-drawer-brand-stability">
+/* Keep the menu trigger reachable while the drawer is open; no second logo ring. */
+body[class*="route-admin"] .jod-admin-menu-toggle{visibility:visible!important;pointer-events:auto!important;z-index:160!important}
+body[class*="route-admin"].jod-admin-menu-open .jod-admin-menu-toggle{visibility:visible!important;pointer-events:auto!important}
+body[class*="route-admin"].jod-admin-menu-open:after{pointer-events:none!important}
+body[class*="route-admin"] .admin-brand-mark{position:relative!important;isolation:isolate!important;overflow:hidden!important}
+body[class*="route-admin"] .admin-brand-mark:before{content:""!important;position:absolute!important;inset:0!important;border:0!important;padding:0!important;border-radius:50%!important;background:conic-gradient(from 0deg,transparent 0 56%,#21eaff55 68%,#8d55ff99 78%,#ff4bd866 88%,transparent 100%)!important;filter:blur(8px)!important;opacity:.9!important;animation:jodAdminNeonOrbit 2.6s linear infinite!important;pointer-events:none!important;z-index:0!important;-webkit-mask:none!important;mask:none!important}
+body[class*="route-admin"] .admin-brand-mark>*{position:relative!important;z-index:1!important}
+html[data-jod-theme="goldish"] body[class*="route-admin"] .admin-brand-mark:before{background:conic-gradient(from 0deg,transparent 0 56%,#fff4bf88 68%,#d5a63f99 78%,#fffdf088 88%,transparent 100%)!important;filter:blur(8px)!important}
+body[class*="route-admin"] .admin-welcome>button{display:none!important}
+@media(prefers-reduced-motion:reduce){body[class*="route-admin"] .admin-brand-mark:before{animation:none!important}}
+</style>
