@@ -4867,6 +4867,36 @@ html[data-jod-theme="goldish"] .jod-rankup-backdrop.grandmaster .jod-rankup-meda
 @media(max-width:520px){#jodLivePodium .rank-card{padding:10px 4px!important}#jodLivePodium .rank-card strong{font-size:clamp(10px,2.6vw,13px)!important}}
 @media(prefers-reduced-motion:reduce){html[data-jod-theme="goldish"] #rank-system .tier-grandmaster,html[data-jod-theme="goldish"] #rank-system .tier-grandmaster:before,html[data-jod-theme="goldish"] .jod-rankup-backdrop.grandmaster *{animation:none!important}}
 </style>
+<script id="jod-service-route-render-repair">
+(function(){
+ function renderServiceRoute(){
+  var key=(location.hash||"#home").slice(1)||"home";
+  if(!["diamonds","likes","guild-services"].includes(key))return;
+  var shop=document.getElementById("shop");
+  if(!shop)return;
+  shop.style.setProperty("display","block","important");
+  if(key==="diamonds"){
+   var area=document.getElementById("diamond-store-area");
+   var diamonds=document.getElementById("diamonds");
+   var passes=document.getElementById("passes");
+   if(!area||!diamonds)return;
+   area.style.setProperty("display","block","important");
+   var membership=area.classList.contains("show-membership")&&area.dataset.userSelectedTab==="true";
+   area.classList.toggle("show-membership",membership);
+   area.classList.toggle("show-topup",!membership);
+   diamonds.style.setProperty("display",membership?"none":"block","important");
+   diamonds.setAttribute("aria-hidden",String(membership));
+   if(passes){passes.style.setProperty("display",membership?"block":"none","important");passes.setAttribute("aria-hidden",String(!membership));}
+  }else{
+   var section=document.getElementById(key);
+   if(section){section.style.setProperty("display","block","important");section.style.setProperty("visibility","visible","important");section.style.setProperty("opacity","1","important");section.removeAttribute("aria-hidden");}
+  }
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",renderServiceRoute);
+ else renderServiceRoute();
+ window.addEventListener("hashchange",function(){setTimeout(renderServiceRoute,0);});
+})();
+</script>
 </body></html>
 
 <style id="jod-buy-now-checkout-theme-isolation">
