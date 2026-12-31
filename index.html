@@ -1393,6 +1393,25 @@ function route(){
    if(key==='passes'){if(store)store.style.display='block';if(passes)passes.style.display='block';}
   }
  }
+ // JOD X SHOP service-route visibility repair: keep existing package data and handlers intact.
+ const shop=document.getElementById('shop');
+ const serviceStore=document.getElementById('diamond-store-area');
+ const serviceIds=['diamonds','likes','guild-services'];
+ if(shop&&['diamonds','likes','guild-services'].includes(key)){
+  shop.style.setProperty('display','block','important');
+  shop.querySelectorAll('.product-group').forEach(group=>{
+   const active=group.id===key;
+   group.style.setProperty('display',active?'block':'none','important');
+   group.setAttribute('aria-hidden',String(!active));
+  });
+  if(serviceStore)serviceStore.style.setProperty('display',key==='diamonds'?'block':'none','important');
+  if(key==='diamonds'){
+   const membership=!!serviceStore?.classList.contains('show-membership');
+   const d=document.getElementById('diamonds'),p=document.getElementById('passes');
+   if(d)d.style.setProperty('display',membership?'none':'block','important');
+   if(p)p.style.setProperty('display',membership?'block':'none','important');
+  }
+ }
  const admin=document.querySelector('.admin-wrap');
  if(admin)admin.style.display=key.startsWith('admin')?'block':'none';
  document.querySelectorAll('.bottom-nav a').forEach(a=>a.classList.toggle('active',a.dataset.route===key||(key==='shop'&&a.dataset.route==='home')));
