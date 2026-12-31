@@ -1549,30 +1549,31 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeJodCheckout();}
  function fmt(n){return '৳'+Number(n||0).toLocaleString('en-BD',{maximumFractionDigits:2});}
  function monthStart(){const d=new Date();return new Date(d.getFullYear(),d.getMonth(),1).toISOString();}
  function showRankUp(rank,oldRank,userId){
-  /* Admin actions must never display a customer's rank-up celebration to the operator. */
-  if(document.body.classList.contains('jod-neon-admin')||document.body.classList.contains('jod-neon-admin-route'))return;
-  const grand=rank===8;
-  if(document.documentElement.dataset.jodTheme==='goldish'&&!grand)return;let modal=document.getElementById('jodRankUpModal');
-  if(!modal){modal=document.createElement('div');modal.id='jodRankUpModal';modal.className='jod-rankup-backdrop';modal.innerHTML='<section class="jod-rankup-card" role="dialog" aria-modal="true" aria-labelledby="jodRankUpTitle"><div class="jod-rankup-sparkles" aria-hidden="true">✦　✧　✦</div><div class="jod-rankup-medal" id="jodRankUpMedal"></div><div class="jod-rankup-kicker" id="jodRankUpKicker">RANK UP</div><h2 id="jodRankUpTitle">BRONZE</h2><p id="jodRankUpText">Your rank has been updated.</p><button type="button" id="jodRankUpClose">CONTINUE</button></section>';document.body.append(modal);modal.querySelector('#jodRankUpClose').onclick=()=>modal.classList.remove('open');modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open');});}
-  modal.classList.toggle('grandmaster',grand);modal.querySelector('#jodRankUpMedal').textContent=ranks[rank][0].split(' ')[0];modal.querySelector('#jodRankUpTitle').textContent=ranks[rank][0].split(' ').slice(1).join(' ').toUpperCase();modal.querySelector('#jodRankUpKicker').textContent=grand?'CONGRATULATIONS':'RANK UP';modal.querySelector('#jodRankUpText').textContent=grand?(localStorage.getItem('jodLanguage')==='bn'?'আপনি গ্র্যান্ডমাস্টার হয়েছেন! আজীবনের জন্য ফ্রি লাইকস সাবস্ক্রিপশন আনলক হয়েছে।':'You reached GRANDMASTER! Your exclusive reward: Free Likes Subscription forever.'):(localStorage.getItem('jodLanguage')==='bn'?'আপনার নতুন র‍্যাঙ্ক: '+ranks[rank][0].split(' ').slice(1).join(' ')+'.':'Your new rank is '+ranks[rank][0].split(' ').slice(1).join(' ')+'.');modal.classList.add('open');
+  if(document.body.classList.contains('jod-neon-admin')||document.body.classList.contains('jod-neon-admin-route')||document.body.classList.contains('route-admin'))return;
+  const grand=rank===8;let modal=document.getElementById('jodRankUpModal');
+  if(!modal){modal=document.createElement('div');modal.id='jodRankUpModal';modal.className='jod-rankup-backdrop';modal.innerHTML='<section class="jod-rankup-card" role="dialog" aria-modal="true" aria-labelledby="jodRankUpTitle"><div class="jod-rankup-sparkles" aria-hidden="true">✦　✧　✦</div><div class="jod-rankup-medal" id="jodRankUpMedal"></div><div class="jod-rankup-kicker" id="jodRankUpKicker">RANK UP</div><h2 id="jodRankUpTitle">BRONZE</h2><p id="jodRankUpText">Your rank has been updated.</p><button type="button" id="jodRankUpClaim" hidden>CLAIM FREE LIKES MEMBERSHIP</button><div class="jod-rankup-dismiss">TAP ANYWHERE TO CONTINUE</div></section>';document.body.append(modal);
+   modal.addEventListener('click',e=>{if(e.target.id==='jodRankUpClaim')return;modal.classList.remove('open');});
+   modal.querySelector('#jodRankUpClaim').addEventListener('click',async e=>{e.stopPropagation();const btn=e.currentTarget;btn.disabled=true;btn.textContent='SUBMITTING CLAIM…';try{const api=window.jodNeonClient;if(!api)throw new Error('Database connection is not ready');const r=await api.rpc('claim_grandmaster_reward');if(r.error)throw r.error;btn.textContent='CLAIM REQUEST SUBMITTED';modal.querySelector('#jodRankUpText').textContent='Your claim is recorded. Free Likes Membership activation is pending admin confirmation.';}catch(err){btn.disabled=false;btn.textContent='TRY CLAIM AGAIN';modal.querySelector('#jodRankUpText').textContent=err.message||'Claim could not be submitted.';}});
+  }
+  const title=ranks[rank][0].split(' ').slice(1).join(' ').toUpperCase();modal.classList.toggle('grandmaster',grand);modal.querySelector('#jodRankUpMedal').textContent=ranks[rank][0].split(' ')[0];modal.querySelector('#jodRankUpTitle').textContent=title;modal.querySelector('#jodRankUpKicker').textContent=grand?'CONGRATULATIONS':'RANK UP';modal.querySelector('#jodRankUpText').textContent=grand?'You reached GRANDMASTER! Your Free Likes Membership reward is unlocked.':'Your new rank is '+title+'.';const claim=modal.querySelector('#jodRankUpClaim');claim.hidden=!grand;claim.disabled=false;claim.textContent='CLAIM FREE LIKES MEMBERSHIP';modal.querySelector('.jod-rankup-dismiss').textContent=grand?'TAP OUTSIDE TO CLOSE':'TAP ANYWHERE TO CONTINUE';modal.classList.add('open');
  }
  window.jodRenderLiveRanks=async function(userId,txRows){
-  const start=monthStart(),statuses=['approved','completed'];
-  const monthly=(txRows||[]).filter(t=>statuses.includes(String(t.status||'').toLowerCase())&&Number(t.amount)>0&&new Date(t.created_at)>=new Date(start)).reduce((n,t)=>n+Number(t.amount||0),0);
-  const current=rankIndex(monthly),rank=ranks[current],key=keys[current],set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
-  set('myRankLabel',rank[0].split(' ').slice(1).join(' ').toUpperCase());set('myRankSpend','This month added: '+fmt(monthly));set('accountRankName',rank[0]);set('myRankMedal',rank[0].split(' ')[0]);set('myRankPosition','—');
+  const statuses=['approved','completed'];
+  const lifetime=(txRows||[]).filter(t=>statuses.includes(String(t.status||'').toLowerCase())&&Number(t.amount)>0).reduce((n,t)=>n+Number(t.amount||0),0);
+  const current=rankIndex(lifetime),rank=ranks[current],key=keys[current],set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  set('myRankLabel',rank[0].split(' ').slice(1).join(' ').toUpperCase());set('myRankSpend','Lifetime eligible top-ups: '+fmt(lifetime));set('accountRankName',rank[0]);set('myRankMedal',rank[0].split(' ')[0]);set('myRankPosition','—');
   const float=document.getElementById('leaderboardMyRank');if(float){keys.forEach(k=>float.classList.remove('rank-'+k));float.classList.add('rank-'+key);}
   const detail=document.getElementById('rankSystemMyRank');if(detail){keys.forEach(k=>detail.classList.remove('rank-'+k));detail.classList.add('rank-'+key);set('rankSystemMedal',rank[0].split(' ')[0]);set('rankSystemLabel',rank[0].split(' ').slice(1).join(' ').toUpperCase());set('rankSystemSpend',fmt(monthly));const next=ranks[current+1];set('rankSystemProgress',next?'You need '+fmt(next[1]-monthly)+' more this month to reach '+next[0].split(' ').slice(1).join(' ')+'.':'You have reached the highest rank — Grandmaster!');detail.querySelector('.jod-rank-reward')?.remove();}
-  if(userId){const k='jod_rank_seen_'+userId;let prev=-1;try{prev=Number(localStorage.getItem(k));}catch(e){}if(!Number.isFinite(prev)||prev<0)showRankUp(current,0,userId);else if(current>prev)showRankUp(current,prev,userId);try{localStorage.setItem(k,String(current));}catch(e){}}
+  if(userId){const k='jod_rank_seen_'+userId;let prev=-1;try{prev=Number(localStorage.getItem(k));}catch(e){}if(Number.isFinite(prev)&&prev>=0&&current>prev)showRankUp(current,prev,userId);try{localStorage.setItem(k,String(current));}catch(e){}}
   const list=document.getElementById('top200List');if(!list)return;
   try{const api=window.jodNeonClient;if(!api)throw new Error('Neon database connection is not ready');
-   const [tx,profiles,wallets]=await Promise.all([api.from('wallet_transactions').select('user_id,amount,created_at,status').in('status',statuses).gte('created_at',start).limit(10000),api.from('customer_profiles').select('user_id,display_name,support_uid').limit(10000),api.from('wallet_accounts').select('user_id,balance').limit(10000)]);
+   const [tx,profiles,wallets]=await Promise.all([api.from('wallet_transactions').select('user_id,amount,created_at,status').in('status',statuses).limit(10000),api.from('customer_profiles').select('user_id,display_name,support_uid').limit(10000),api.from('wallet_accounts').select('user_id,balance').limit(10000)]);
    if(tx.error)throw tx.error;if(profiles.error)throw profiles.error;if(wallets.error)throw wallets.error;
    const credits=new Map();(tx.data||[]).filter(t=>statuses.includes(String(t.status||'').toLowerCase())&&Number(t.amount)>0).forEach(t=>credits.set(t.user_id,(credits.get(t.user_id)||0)+Number(t.amount||0)));
    const balances=new Map((wallets.data||[]).map(w=>[w.user_id,Number(w.balance||0)]));
-   const users=(profiles.data||[]).map(p=>({p,balance:balances.get(p.user_id)||0,credit:credits.get(p.user_id)||0})).sort((a,b)=>b.balance-a.balance||b.credit-a.credit).slice(0,200);
+   const users=(profiles.data||[]).map(p=>({p,balance:balances.get(p.user_id)||0,credit:credits.get(p.user_id)||0})).sort((a,b)=>b.balance-a.balance||b.credit-a.credit).slice(0,100);
    list.textContent='';const podium=document.getElementById('jodLivePodium');if(!users.length){list.textContent='এখনো কোনো কাস্টমার প্রোফাইল পাওয়া যায়নি।';if(podium)podium.textContent='লাইভ সদস্যের তথ্য পাওয়া যায়নি।';return;}
-   if(podium){podium.textContent='';[1,0,2].forEach(i=>{const x=users[i],card=document.createElement('div');card.className='rank-card '+(i===0?'first':i===1?'second':'third');const pos=document.createElement('div');pos.className='rank-num';pos.textContent=i===0?'👑 #1':i===1?'🥈 #2':'🥉 #3';const name=document.createElement('strong');name.textContent=x?(x.p.display_name||('Member '+String(x.p.support_uid||'').slice(-4))):'—';const small=document.createElement('small');small.textContent=x?rankFor(x.credit)[0]+' • '+fmt(x.balance):'No member';card.append(pos,name,small);podium.append(card);});}
+   if(podium){podium.textContent='';[1,0,2].forEach(i=>{const x=users[i],card=document.createElement('div');card.className='rank-card '+(i===0?'first':i===1?'second':'third');const pos=document.createElement('div');pos.className='rank-num';pos.textContent=i===0?'#1':i===1?'#2':'#3';const name=document.createElement('strong');name.textContent=x?(x.p.display_name||('Member '+String(x.p.support_uid||'').slice(-4))):'—';const small=document.createElement('small');small.textContent=x?rankFor(x.credit)[0]+' • '+fmt(x.balance):'No member';card.append(pos,name,small);podium.append(card);});}
    users.forEach((x,i)=>{const row=document.createElement('div');row.className='rank-row';const pos=document.createElement('b');pos.textContent='#'+(i+1);const who=document.createElement('span');who.textContent=x.p.display_name||('Member '+String(x.p.support_uid||'').slice(-4));const small=document.createElement('small');small.textContent=rankFor(x.credit)[0];who.append(document.createElement('br'),small);const amount=document.createElement('strong');amount.textContent=fmt(x.balance);row.append(pos,who,amount);list.append(row);if(x.p.user_id===userId)set('myRankPosition','#'+(i+1));});
   }catch(error){list.textContent='লাইভ লিডারবোর্ড লোড হয়নি: '+(error.message||'Database permission / connection issue');}
  };
@@ -4545,6 +4546,18 @@ body[class*="route-admin"] #adminOverviewMetrics{margin-bottom:18px!important}
 .jod-rank-detail-card .jod-rank-detail-close-main{width:100%;margin-top:18px}
 @keyframes jodRankDetailFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.jod-rank-detail-backdrop.open{animation:none}}
+.jod-rankup-backdrop{padding:0!important;background:radial-gradient(ellipse at 50% 42%,#24164b 0,#080b19 52%,#02040b 100%)!important;backdrop-filter:none!important}
+.jod-rankup-backdrop.open{display:flex!important;align-items:center;justify-content:center;overflow:hidden}
+.jod-rankup-card{width:100%!important;height:100dvh!important;max-width:none!important;border:0!important;border-radius:0!important;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(24px,6vw,64px)!important;background:radial-gradient(circle at 50% 38%,#39245e 0,#12152a 36%,#070a16 75%)!important;box-shadow:none!important}
+.jod-rankup-backdrop.grandmaster .jod-rankup-card{background:radial-gradient(circle at 50% 40%,#5b347d 0,#17152d 42%,#050711 78%)!important}
+.jod-rankup-backdrop.grandmaster .jod-rankup-medal{font-size:clamp(100px,23vw,190px)!important;margin:0 auto 24px!important;filter:drop-shadow(0 0 24px #ffd45a)!important}
+.jod-rankup-backdrop.grandmaster .jod-rankup-card h2{font-size:clamp(42px,10vw,76px)!important;letter-spacing:4px!important;margin:18px 0!important}
+.jod-rankup-backdrop.grandmaster .jod-rankup-card p{font-size:clamp(16px,3.5vw,22px)!important;max-width:620px}
+.jod-rankup-card #jodRankUpClaim{width:min(440px,90vw);margin:28px auto 0;padding:17px 20px;border:1px solid #ffe7a0;border-radius:15px;background:linear-gradient(110deg,#ffcf58,#fff1bd,#e6a72d);color:#251707;font-size:15px;font-weight:1000;letter-spacing:1px;box-shadow:0 0 28px #ffd45a77;cursor:pointer}
+.jod-rankup-card #jodRankUpClaim[hidden]{display:none!important}
+.jod-rankup-dismiss{margin-top:26px;color:#b7bdd2;font-size:10px;letter-spacing:2px;font-weight:900}
+.jod-rankup-backdrop.grandmaster .jod-rankup-sparkles{font-size:22px;animation:jodGrandGlow 1.6s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){.jod-rankup-backdrop.grandmaster .jod-rankup-card,.jod-rankup-backdrop.grandmaster .jod-rankup-medal{animation:none!important}}
 </style>
 <script id="jod-rank-details-exclusive-reward-script">
 (function(){
@@ -4576,13 +4589,14 @@ body[class*="route-admin"] #adminOverviewMetrics{margin-bottom:18px!important}
   const modal=ensure();
   modal.querySelector('#jodRankDetailMedal').textContent=item[0];
   modal.querySelector('#jodRankDetailTitle').textContent=item[1];
-  modal.querySelector('#jodRankDetailThreshold').textContent='Monthly eligible purchase range: '+item[2];
+  modal.querySelector('#jodRankDetailThreshold').textContent='Lifetime eligible purchase / top-up: '+item[2];
   const reward=modal.querySelector('#jodRankDetailReward');
   if(key==='grandmaster'){
-   reward.innerHTML='<div class="jod-rank-reward-copy"><strong>EXCLUSIVE GRANDMASTER REWARD</strong><div>Unlock a free daily reward of 220 Free Fire Likes for your live-stream account. This exclusive benefit is available while your Grandmaster status remains active.</div></div>';
+   reward.innerHTML='<div class="jod-rank-reward-copy"><strong>EXCLUSIVE GRANDMASTER REWARD</strong><div>Free Likes Membership is available while your Grandmaster rank remains active. Submit your claim below; activation is subject to admin confirmation.</div><button type="button" class="btn" id="jodRankDetailClaim" style="width:100%;margin-top:14px">CLAIM FREE LIKES MEMBERSHIP</button><p id="jodRankDetailClaimStatus" aria-live="polite"></p></div>';
   }else{
    reward.innerHTML='<p>Keep progressing through the ranks. The exclusive reward is available at Grandmaster.</p>';
   }
+  if(key==='grandmaster'){modal.querySelector('#jodRankDetailClaim')?.addEventListener('click',async()=>{const btn=modal.querySelector('#jodRankDetailClaim');const status=modal.querySelector('#jodRankDetailClaimStatus');btn.disabled=true;btn.textContent='SUBMITTING…';try{const api=window.jodNeonClient;if(!api)throw new Error('Database connection is not ready');const r=await api.rpc('claim_grandmaster_reward');if(r.error)throw r.error;btn.textContent='CLAIM REQUEST SUBMITTED';status.textContent='Claim recorded. Activation is pending admin confirmation.';}catch(err){btn.disabled=false;btn.textContent='TRY CLAIM AGAIN';status.textContent=err.message||'Claim failed.';}});}
   modal.classList.add('open');document.body.style.overflow='hidden';
  });
 })();
