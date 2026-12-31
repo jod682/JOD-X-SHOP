@@ -755,6 +755,11 @@ html[data-jod-theme="goldish"] .guest-settings-note{background:#fff9e9;border-co
 html[data-jod-theme="neon"] .guest-settings-note{background:#0b1c29;border-color:#236b7d;color:#dffaff}
 @media(prefers-reduced-motion:reduce){.guest-settings-note *{scroll-behavior:auto}}
 </style>
+
+<style id="jod-live-rank-up-animations">
+.jod-rankup-backdrop{position:fixed;inset:0;z-index:100100;display:none;place-items:center;padding:20px;background:rgba(3,7,15,.72);backdrop-filter:blur(9px)}.jod-rankup-backdrop.open{display:grid;animation:jodRankFade .2s ease}.jod-rankup-card{position:relative;width:min(390px,100%);padding:28px 22px 22px;border:1px solid #b98b55;border-radius:22px;background:radial-gradient(circle at 50% 0,#5c3c20 0,transparent 48%),linear-gradient(145deg,#211b19,#101521);color:#fff;text-align:center;box-shadow:0 20px 65px #0009;animation:jodRankPop .38s cubic-bezier(.2,.8,.2,1)}.jod-rankup-medal{font-size:55px;margin:8px auto 14px;filter:drop-shadow(0 0 14px #d6a85a88);animation:jodMedalIn .65s ease}.jod-rankup-kicker{font-size:11px;letter-spacing:3px;font-weight:1000;color:#e8c28b}.jod-rankup-card h2{font-size:29px;letter-spacing:1px;margin:8px 0}.jod-rankup-card p{color:#d6d9e3;line-height:1.6}.jod-rankup-card button{margin-top:12px;width:100%;padding:12px;border:0;border-radius:11px;background:linear-gradient(110deg,#d5aa69,#fff0c9);color:#24170a;font-weight:1000}.jod-rankup-sparkles{color:#e9c57d;letter-spacing:8px}.jod-rankup-backdrop.grandmaster{background:radial-gradient(circle,#32204eaa,#03050deF 72%)}.jod-rankup-backdrop.grandmaster .jod-rankup-card{border:1px solid transparent;background:linear-gradient(#101321,#101321) padding-box,linear-gradient(120deg,#ff4c9a,#ffd45b,#64f7d0,#55aaff,#c47aff,#ff4c9a) border-box;box-shadow:0 0 45px #b76aff55,0 22px 80px #000b;animation:jodRankPop .4s ease,jodGrandGlow 2s ease-in-out infinite alternate}.jod-rankup-backdrop.grandmaster .jod-rankup-kicker,.jod-rankup-backdrop.grandmaster .jod-rankup-card h2{background:linear-gradient(90deg,#ff72ae,#ffe17b,#71f4d0,#8abaff,#d18bff);background-clip:text;color:transparent}.jod-rankup-backdrop.grandmaster .jod-rankup-medal{animation:jodMedalIn .7s ease,jodGrandMedal 2.2s ease-in-out infinite alternate;filter:drop-shadow(0 0 20px #d68cff)}@keyframes jodRankFade{from{opacity:0}to{opacity:1}}@keyframes jodRankPop{from{opacity:0;transform:translateY(16px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes jodMedalIn{from{opacity:0;transform:scale(.55) rotate(-18deg)}to{opacity:1;transform:scale(1) rotate(0)}}@keyframes jodGrandGlow{to{box-shadow:0 0 65px #b76aff88,0 22px 80px #000b}}@keyframes jodGrandMedal{to{transform:translateY(-5px) scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.jod-rankup-backdrop,.jod-rankup-card,.jod-rankup-medal{animation:none!important}}
+</style>
 <style id="jod-professional-admin-console">
 body[class*="route-admin"]{padding-bottom:0!important;background:#080d16!important}
 body[class*="route-admin"]>header,body[class*="route-admin"]>.bottom-nav,body[class*="route-admin"]>footer{display:none!important}
@@ -1554,16 +1559,37 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeJodCheckout();}
 <script>
 (function(){
  const ranks=[['🥉 Bronze',0,99],['🥈 Silver',100,500],['🥇 Gold',501,1200],['💠 Platinum',1201,2000],['💎 Diamond',2001,3500],['🔥 Heroic',3501,6000],['⚔️ Master',6001,19999],['👑 Grandmaster',20000,Infinity]];
- function rankFor(amount){let r=ranks[0];for(const x of ranks)if(amount>=x[1])r=x;return r;}
- const list=document.getElementById('top200List');
- if(list){let html='';for(let i=4;i<=200;i++){const spend=Math.max(100,Math.round(3800-(i-3)*17));const r=rankFor(spend);html+=`<div class="rank-row"><b>#${i}</b><span>Member #${String(i).padStart(3,'0')}<br><small>${r[0]}</small></span><strong>৳ ${spend.toLocaleString('en-BD')}</strong></div>`;}list.innerHTML=html;}
- const storedSpend=Number(localStorage.getItem('jodEligibleSpend')||0);const eligibleSpend=Number.isFinite(storedSpend)&&storedSpend>0?storedSpend:0;const myRank=rankFor(eligibleSpend);const mr=document.getElementById('myRankLabel'),ms=document.getElementById('myRankSpend'),mp=document.getElementById('myRankPosition'),ar=document.getElementById('accountRankName');
- if(mr)mr.textContent=myRank[0].toUpperCase();if(ms)ms.textContent='Total eligible spend: ৳'+eligibleSpend.toLocaleString('en-BD');if(mp)mp.textContent='#200+';if(ar)ar.textContent=myRank[0];
- const medal=document.getElementById('myRankMedal');if(medal)medal.textContent=myRank[0].split(' ')[0];const rankKey=['bronze','silver','gold','platinum','diamond','heroic','master','grandmaster'][ranks.indexOf(myRank)]||'bronze';const floatRank=document.getElementById('leaderboardMyRank');if(floatRank)floatRank.classList.add('rank-'+rankKey);const detail=document.getElementById('rankSystemMyRank');if(detail){detail.classList.add('rank-'+rankKey);const dm=document.getElementById('rankSystemMedal'),dl=document.getElementById('rankSystemLabel'),dp=document.getElementById('rankSystemProgress'),ds=document.getElementById('rankSystemSpend');if(dm)dm.textContent=myRank[0].split(' ')[0];if(dl)dl.textContent=myRank[0].toUpperCase();if(ds)ds.textContent='৳'+eligibleSpend.toLocaleString('en-BD');const next=ranks[ranks.indexOf(myRank)+1];if(dp)dp.textContent=next?'You need ৳'+Math.max(0,next[1]-eligibleSpend).toLocaleString('en-BD')+' more to reach '+next[0].split(' ')[1]+'.':'You have reached the highest rank — Grandmaster!';}
- // Wallet amount changes get a visible but short glow; no continuous animation or polling.
+ const keys=['bronze','silver','gold','platinum','diamond','heroic','master','grandmaster'];
+ function rankIndex(amount){let n=0;ranks.forEach((r,i)=>{if(amount>=r[1])n=i;});return n;}
+ function rankFor(amount){return ranks[rankIndex(amount)];}
+ function fmt(n){return '৳'+Number(n||0).toLocaleString('en-BD',{maximumFractionDigits:2});}
+ function monthStart(){const d=new Date();return new Date(d.getFullYear(),d.getMonth(),1).toISOString();}
+ function showRankUp(rank,oldRank,userId){
+  const grand=rank===7;let modal=document.getElementById('jodRankUpModal');
+  if(!modal){modal=document.createElement('div');modal.id='jodRankUpModal';modal.className='jod-rankup-backdrop';modal.innerHTML='<section class="jod-rankup-card" role="dialog" aria-modal="true" aria-labelledby="jodRankUpTitle"><div class="jod-rankup-sparkles" aria-hidden="true">✦　✧　✦</div><div class="jod-rankup-medal" id="jodRankUpMedal"></div><div class="jod-rankup-kicker" id="jodRankUpKicker">RANK UP</div><h2 id="jodRankUpTitle">BRONZE</h2><p id="jodRankUpText">Your rank has been updated.</p><button type="button" id="jodRankUpClose">CONTINUE</button></section>';document.body.append(modal);modal.querySelector('#jodRankUpClose').onclick=()=>modal.classList.remove('open');modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open');});}
+  modal.classList.toggle('grandmaster',grand);modal.querySelector('#jodRankUpMedal').textContent=ranks[rank][0].split(' ')[0];modal.querySelector('#jodRankUpTitle').textContent=ranks[rank][0].split(' ').slice(1).join(' ').toUpperCase();modal.querySelector('#jodRankUpKicker').textContent=grand?'CONGRATULATIONS':'RANK UP';modal.querySelector('#jodRankUpText').textContent=grand?'You reached the highest rank — GRANDMASTER!':'Your new rank is '+ranks[rank][0].split(' ').slice(1).join(' ')+'.';modal.classList.add('open');
+ }
+ window.jodRenderLiveRanks=async function(userId,txRows){
+  const now=new Date(),start=monthStart();const monthly=(txRows||[]).filter(t=>t.transaction_type==='deposit'&&['approved','completed'].includes(String(t.status||'').toLowerCase())&&new Date(t.created_at)>=new Date(start)).reduce((sum,t)=>sum+Number(t.amount||0),0);
+  const current=rankIndex(monthly),rank=ranks[current],key=keys[current];
+  const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+  set('myRankLabel',rank[0].split(' ').slice(1).join(' ').toUpperCase());set('myRankSpend','This month added: '+fmt(monthly));set('accountRankName',rank[0]);set('myRankMedal',rank[0].split(' ')[0]);set('myRankPosition','—');
+  const float=document.getElementById('leaderboardMyRank');if(float){keys.forEach(k=>float.classList.remove('rank-'+k));float.classList.add('rank-'+key);}
+  const detail=document.getElementById('rankSystemMyRank');if(detail){keys.forEach(k=>detail.classList.remove('rank-'+k));detail.classList.add('rank-'+key);set('rankSystemMedal',rank[0].split(' ')[0]);set('rankSystemLabel',rank[0].split(' ').slice(1).join(' ').toUpperCase());set('rankSystemSpend',fmt(monthly));const next=ranks[current+1];set('rankSystemProgress',next?'You need '+fmt(next[1]-monthly)+' more this month to reach '+next[0].split(' ').slice(1).join(' ')+'.':'You have reached the highest rank — Grandmaster!');}
+  if(userId){const storageKey='jod_rank_seen_'+userId;let previous=-1;try{previous=Number(localStorage.getItem(storageKey));}catch(e){}if(!Number.isFinite(previous)||previous<0){showRankUp(current,0,userId);}else if(current>previous){showRankUp(current,previous,userId);}try{localStorage.setItem(storageKey,String(current));}catch(e){}}
+  const list=document.getElementById('top200List');if(!list)return;
+  try{
+   const api=window.jodNeonClient;if(!api)throw new Error('Database connection is not ready');
+   const [tx,profiles]=await Promise.all([api.from('wallet_transactions').select('user_id,amount,created_at').eq('transaction_type','deposit').in('status',['approved','completed']).gte('created_at',start).limit(10000),api.from('customer_profiles').select('user_id,display_name,support_uid').limit(10000)]);
+   if(tx.error)throw tx.error;if(profiles.error)throw profiles.error;
+   const totals=new Map();(tx.data||[]).forEach(t=>totals.set(t.user_id,(totals.get(t.user_id)||0)+Number(t.amount||0)));
+   const users=(profiles.data||[]).map(p=>({p,total:totals.get(p.user_id)||0})).filter(x=>x.total>0).sort((a,b)=>b.total-a.total).slice(0,200);
+   list.textContent='';if(!users.length){list.textContent='এই মাসে এখনো কোনো অনুমোদিত টপ-আপ নেই।';return;}
+   users.forEach((x,i)=>{const row=document.createElement('div');row.className='rank-row';const pos=document.createElement('b');pos.textContent='#'+(i+1);const who=document.createElement('span');who.textContent=x.p.display_name||('Member '+String(x.p.support_uid||'').slice(-4));const small=document.createElement('small');small.textContent=rankFor(x.total)[0];who.append(document.createElement('br'),small);const amount=document.createElement('strong');amount.textContent=fmt(x.total);row.append(pos,who,amount);list.append(row);if(x.p.user_id===userId)set('myRankPosition','#'+(i+1));});
+  }catch(error){list.textContent='লাইভ লিডারবোর্ড লোড হয়নি: '+(error.message||'Database permission / connection issue');}
+ };
  const wallet=document.querySelector('.wallet-balance-card strong'),headerWallet=document.querySelector('.header-wallet');
  if(wallet&&window.MutationObserver){new MutationObserver(()=>{[wallet.closest('.wallet-balance-card'),headerWallet].filter(Boolean).forEach(el=>{el.classList.remove('wallet-changed');void el.offsetWidth;el.classList.add('wallet-changed');});}).observe(wallet,{childList:true,subtree:true,characterData:true});}
- // Light click feedback only, delegated once for low overhead.
  document.addEventListener('click',e=>{const el=e.target.closest('.btn,.card button,.bottom-nav a,.bottom-nav button,.category-chip,.panel-tab');if(!el)return;el.classList.remove('tap-glow');void el.offsetWidth;el.classList.add('tap-glow');window.setTimeout(()=>el.classList.remove('tap-glow'),360);},{passive:true});
 })();
 </script>
@@ -1862,7 +1888,7 @@ html[data-jod-theme="goldish"] #jodNeonAdminGate:after{
    const wb=document.querySelector('.wallet-balance-card strong');if(wb)wb.textContent=jodFmt(bal);
    const txs=tx.data||[],dep=txs.filter(x=>x.transaction_type==='deposit'&&['approved','completed'].includes(x.status)).reduce((a,x)=>a+Number(x.amount),0);
    const spend=orderRows.filter(o=>['completed','processing'].includes(String(o.status||'').toLowerCase())).reduce((a,o)=>a+Number(o.amount||0),0);
-   try{localStorage.setItem('jodEligibleSpend',String(spend));}catch(e){}
+   window.jodRenderLiveRanks?.(currentUser.id,txs);
    const stats=document.querySelectorAll('.wallet-stats b');if(stats[0])stats[0].textContent=jodFmt(dep);if(stats[1])stats[1].textContent=jodFmt(spend);if(stats[2])stats[2].textContent=String(txs.length);
    const d=document.getElementById('accountTotalDeposit');if(d)d.textContent=jodFmt(dep);const diamonds=document.getElementById('accountDiamondTopupTotal');if(diamonds)diamonds.textContent='0';const referrals=document.getElementById('accountReferralCount');if(referrals)referrals.textContent='0';const referralBonus=document.getElementById('accountReferralBonus');if(referralBonus)referralBonus.textContent=jodFmt(0);
    const history=document.querySelector('.wallet-history p');if(history)history.textContent=txs.length?txs.slice(0,8).map(x=>x.transaction_type+' • '+jodFmt(x.amount)+' • '+x.status).join(' | '):'এখনো কোনো লেনদেন নেই।';
