@@ -1031,66 +1031,7 @@ body.jod-admin-menu-open:after{pointer-events:none!important}
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="JODX | JOD X SHOP">
 <meta name="twitter:description" content="Bangladesh gaming and digital top-up store.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"JODX","alternateName":"JOD X SHOP","url":"https://jod-x-shop.jodxshop.workers.dev/","description":"Bangladesh gaming and digital top-up store."}</script><style>
-/* JOD route visibility repair: keep each service package grid visible on its own page. */
-body.route-diamonds main>#shop,
-body.route-likes main>#shop,
-body.route-guild-services main>#shop{display:block!important}
-body.route-diamonds #shop #diamond-store-area,
-body.route-diamonds #shop #diamonds,
-body.route-likes #shop #likes,
-body.route-guild-services #shop #guild-services{display:block!important;visibility:visible!important;opacity:1!important}
-body.route-diamonds #shop #diamonds .grid,
-body.route-likes #shop #likes .grid,
-body.route-guild-services #shop #guild-services .grid{display:grid!important;visibility:visible!important}
-body.route-diamonds #shop #diamonds .card,
-body.route-likes #shop #likes .card,
-body.route-guild-services #shop #guild-services .card{display:block!important;visibility:visible!important;opacity:1!important}
-body.route-diamonds #shop #passes{display:none!important}
-body.route-likes #shop #likes .group-heading,
-body.route-guild-services #shop #guild-services .group-heading{display:block!important}
-
-/* Goldish tournament page — isolated from the original Neon theme. */
-html[data-jod-theme="goldish"] #freefire-tournaments .panel-inner{
- background:linear-gradient(145deg,#fffefa 0%,#f8efd9 52%,#ead6a7 100%)!important;
- border:1px solid #d8b45d!important;
- color:#59421e!important;
- box-shadow:0 12px 34px #9b762a22, inset 0 1px 0 #fff!important;
-}
-html[data-jod-theme="goldish"] #freefire-tournaments .eyebrow{
- color:#9a6c16!important;text-shadow:0 1px 0 #fff!important;
-}
-html[data-jod-theme="goldish"] #freefire-tournaments .tournament-icon{
- filter:drop-shadow(0 4px 10px #bd8b2f66)!important;
-}
-html[data-jod-theme="goldish"] #freefire-tournaments h2{
- color:#8b6118!important;text-shadow:0 1px 0 #fff,0 3px 12px #c49a3d33!important;
-}
-html[data-jod-theme="goldish"] #freefire-tournaments .tournament-coming{
- color:#9b711e!important;font-weight:900!important;
- text-shadow:0 1px 0 #fff!important;
-}
-html[data-jod-theme="goldish"] #freefire-tournaments .tournament-message{
- background:linear-gradient(145deg,#fffefa,#f3e5c5)!important;
- border:1px solid #d9bd7d!important;color:#66502c!important;
- box-shadow:0 5px 18px #9d76251c!important;
-}
-html[data-jod-theme="goldish"] #freefire-tournaments .tournament-message h3,
-html[data-jod-theme="goldish"] #freefire-tournaments .tournament-message strong{
- color:#956816!important;text-shadow:0 1px 0 #fff!important;
-}
-html[data-jod-theme="goldish"] #freefire-tournaments .tournament-message p{
- color:#66502c!important;
-}
-html[data-jod-theme="goldish"] #freefire-tournaments .tournament-message hr{
- border-top-color:#d9bd7d!important;
-}
-html[data-jod-theme="goldish"] #freefire-tournaments .btn.secondary{
- background:linear-gradient(145deg,#fffefa,#ead7a9)!important;
- border:1px solid #c79a3c!important;color:#785316!important;
- box-shadow:0 3px 12px #a77b2828!important;
-}
-</style></head><body><div aria-label="JOD X SHOP cinematic introduction" class="cinematic-intro" id="cinematicIntro"><div class="intro-vignette"></div><div class="intro-light intro-light-a"></div><div class="intro-light intro-light-b"></div><div class="intro-content"><div class="intro-mark">J<span>✦</span></div><div class="intro-kicker">WELCOME TO THE ELITE ARENA</div><div class="intro-title">JOD <span>X SHOP</span></div><div class="intro-line"></div><div class="intro-sub">YOUR GAME. YOUR LEGACY.</div></div><button class="intro-skip" id="skipIntro" type="button">SKIP INTRO <span>↗</span></button><div class="intro-progress"><i></i></div></div><script id="jod-intro-single-safe-controller">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"JODX","alternateName":"JOD X SHOP","url":"https://jod-x-shop.jodxshop.workers.dev/","description":"Bangladesh gaming and digital top-up store."}</script></head><body><div aria-label="JOD X SHOP cinematic introduction" class="cinematic-intro" id="cinematicIntro"><div class="intro-vignette"></div><div class="intro-light intro-light-a"></div><div class="intro-light intro-light-b"></div><div class="intro-content"><div class="intro-mark">J<span>✦</span></div><div class="intro-kicker">WELCOME TO THE ELITE ARENA</div><div class="intro-title">JOD <span>X SHOP</span></div><div class="intro-line"></div><div class="intro-sub">YOUR GAME. YOUR LEGACY.</div></div><button class="intro-skip" id="skipIntro" type="button">SKIP INTRO <span>↗</span></button><div class="intro-progress"><i></i></div></div><script id="jod-intro-single-safe-controller">
 (function(){var intro=document.getElementById('cinematicIntro'),timer=null;function admin(){return (location.hash||'').toLowerCase().startsWith('#admin');}function close(){if(timer)clearTimeout(timer);timer=null;if(intro){intro.classList.add('hide');intro.style.setProperty('display','none','important');intro.style.setProperty('pointer-events','none','important');intro.style.setProperty('opacity','0','important');intro.style.setProperty('visibility','hidden','important');}}function show(){if(!intro||admin()){close();return;}intro.classList.remove('hide');intro.style.setProperty('display','grid','important');intro.style.removeProperty('pointer-events');intro.style.removeProperty('opacity');intro.style.removeProperty('visibility');if(timer)clearTimeout(timer);timer=setTimeout(close,4200);}show();document.getElementById('skipIntro')?.addEventListener('click',close);window.addEventListener('keydown',e=>{if(e.key==='Escape')close();});window.addEventListener('hashchange',()=>{if(admin())close();});window.jodAdminIntroPreview=show;})();
 </script>
 <header><div class="nav neon-header">
@@ -4867,36 +4808,6 @@ html[data-jod-theme="goldish"] .jod-rankup-backdrop.grandmaster .jod-rankup-meda
 @media(max-width:520px){#jodLivePodium .rank-card{padding:10px 4px!important}#jodLivePodium .rank-card strong{font-size:clamp(10px,2.6vw,13px)!important}}
 @media(prefers-reduced-motion:reduce){html[data-jod-theme="goldish"] #rank-system .tier-grandmaster,html[data-jod-theme="goldish"] #rank-system .tier-grandmaster:before,html[data-jod-theme="goldish"] .jod-rankup-backdrop.grandmaster *{animation:none!important}}
 </style>
-<script id="jod-service-route-render-repair">
-(function(){
- function renderServiceRoute(){
-  var key=(location.hash||"#home").slice(1)||"home";
-  if(!["diamonds","likes","guild-services"].includes(key))return;
-  var shop=document.getElementById("shop");
-  if(!shop)return;
-  shop.style.setProperty("display","block","important");
-  if(key==="diamonds"){
-   var area=document.getElementById("diamond-store-area");
-   var diamonds=document.getElementById("diamonds");
-   var passes=document.getElementById("passes");
-   if(!area||!diamonds)return;
-   area.style.setProperty("display","block","important");
-   var membership=area.classList.contains("show-membership")&&area.dataset.userSelectedTab==="true";
-   area.classList.toggle("show-membership",membership);
-   area.classList.toggle("show-topup",!membership);
-   diamonds.style.setProperty("display",membership?"none":"block","important");
-   diamonds.setAttribute("aria-hidden",String(membership));
-   if(passes){passes.style.setProperty("display",membership?"block":"none","important");passes.setAttribute("aria-hidden",String(!membership));}
-  }else{
-   var section=document.getElementById(key);
-   if(section){section.style.setProperty("display","block","important");section.style.setProperty("visibility","visible","important");section.style.setProperty("opacity","1","important");section.removeAttribute("aria-hidden");}
-  }
- }
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",renderServiceRoute);
- else renderServiceRoute();
- window.addEventListener("hashchange",function(){setTimeout(renderServiceRoute,0);});
-})();
-</script>
 </body></html>
 
 <style id="jod-buy-now-checkout-theme-isolation">
@@ -5155,35 +5066,4 @@ html[data-jod-theme="goldish"] #jodLivePodium .rank-card.third{
 #jodLivePodium .rank-card:not(.first) .rank-crown{display:none!important}
 #jodLivePodium .rank-card .rank-emblem{display:grid!important;place-items:center!important;min-height:45px!important;margin:2px 0 7px!important;font-size:38px!important;line-height:1.1!important;filter:drop-shadow(0 0 8px #71dcff55)!important}
 #jodLivePodium .rank-card.first .rank-emblem{font-size:48px!important;min-height:54px!important}
-</style>
-<style id="jod-service-pages-recovery-v2">
-body.route-diamonds main>#shop,body.route-likes main>#shop,body.route-guild-services main>#shop{display:block!important}
-body.route-diamonds main>#shop #diamond-store-area{display:block!important}
-body.route-diamonds main>#shop #diamonds,body.route-likes main>#shop #likes,body.route-guild-services main>#shop #guild-services{display:block!important;visibility:visible!important;opacity:1!important;height:auto!important;overflow:visible!important}
-body.route-diamonds main>#shop #diamonds .grid,body.route-likes main>#shop #likes .grid,body.route-guild-services main>#shop #guild-services .grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr))!important;gap:16px!important;visibility:visible!important;opacity:1!important;height:auto!important}
-body.route-diamonds main>#shop #diamonds .card,body.route-likes main>#shop #likes .card,body.route-guild-services main>#shop #guild-services .card{display:block!important;visibility:visible!important;opacity:1!important;height:auto!important;min-height:0!important}
-body.route-diamonds main>#shop #passes{display:none!important}
-body.route-likes main>#shop #likes .custom-likes-box{display:block!important}
-
-/* Grandmaster celebration: same complete rainbow treatment in Neon and Goldish. */
-html[data-jod-theme] .jod-rankup-backdrop.grandmaster{background:radial-gradient(ellipse at 50% 42%,rgba(83,53,132,.42),rgba(8,12,25,.94) 55%,rgba(2,4,10,.98))!important}
-html[data-jod-theme] .jod-rankup-backdrop.grandmaster .jod-rankup-card{position:relative!important;isolation:isolate!important;overflow:hidden!important;background:linear-gradient(145deg,#111827f7,#101321f7)!important;border:2px solid transparent!important;background-clip:padding-box!important;box-shadow:0 0 38px #ff62bb55,0 0 72px #8b5cff44,0 22px 80px #000b!important;animation:jodRankPop .4s ease,jodGrandGlow 2s ease-in-out infinite alternate!important}
-html[data-jod-theme] .jod-rankup-backdrop.grandmaster .jod-rankup-card:before{content:""!important;position:absolute!important;inset:0!important;padding:2px!important;border-radius:22px!important;background:linear-gradient(115deg,#ff4c9a,#ffd45b,#64f7d0,#55aaff,#c47aff,#ff4c9a)!important;background-size:320% 100%!important;z-index:2!important;pointer-events:none!important;animation:jodGrandRainbowBorder 4s linear infinite!important}
-html[data-jod-theme] .jod-rankup-backdrop.grandmaster .jod-rankup-kicker,html[data-jod-theme] .jod-rankup-backdrop.grandmaster .jod-rankup-card h2{background:linear-gradient(90deg,#ff72ae,#ffe17b,#71f4d0,#8abaff,#d18bff,#ff72ae)!important;background-size:260% 100%!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important;animation:gmRainbowTitle 4s linear infinite!important}
-html[data-jod-theme] .jod-rankup-backdrop.grandmaster .jod-rankup-medal{filter:drop-shadow(0 0 20px #d68cff)!important;animation:jodMedalIn .7s ease,jodGrandMedal 2.2s ease-in-out infinite alternate!important}
-html[data-jod-theme] .jod-rankup-backdrop.grandmaster .jod-rankup-sparkles{color:#ffe7a3!important;text-shadow:0 0 12px #ff72ae,0 0 22px #65eaff!important;animation:gmSparklePulse 1.6s ease-in-out infinite alternate!important}
-@keyframes jodGrandRainbowBorder{to{background-position:320% 0}}@keyframes gmRainbowTitle{to{background-position:260% 0}}@keyframes gmSparklePulse{from{opacity:.65;filter:brightness(1)}to{opacity:1;filter:brightness(1.6)}}
-
-/* Goldish hero: pearl champagne + soft ivory + pale gold, not plain white. */
-html[data-jod-theme="goldish"] .hero{background:radial-gradient(ellipse at 12% 0%,#fff7dc 0%,transparent 44%),linear-gradient(135deg,#fffefa 0%,#f7f0df 48%,#e9d9b8 100%)!important;border:1px solid #dec78f!important;color:#4d3b20!important;box-shadow:0 14px 38px #9b76251f,inset 0 1px #fff!important}
-html[data-jod-theme="goldish"] .hero h1,html[data-jod-theme="goldish"] .hero h2{color:#72511c!important;text-shadow:0 2px 12px #d7b66a33!important}
-html[data-jod-theme="goldish"] .hero p{color:#76664a!important}
-html[data-jod-theme="goldish"] .extra-panel .panel-inner,html[data-jod-theme="goldish"] .rank-detail-page .panel-inner{background:linear-gradient(145deg,#fffefa 0%,#f8f1e2 55%,#eee0c1 100%)!important;border-color:#ddc58f!important;color:#4d3b20!important}
-@media(prefers-reduced-motion:reduce){html[data-jod-theme] .jod-rankup-backdrop.grandmaster *,html[data-jod-theme="goldish"] .hero{animation:none!important}}
-</style><style id="jod-grandmaster-rainbow-border-content-fix">
-html[data-jod-theme] .jod-rankup-backdrop.grandmaster .jod-rankup-card{
- background:linear-gradient(145deg,#111827f7,#101321f7) padding-box,linear-gradient(115deg,#ff4c9a,#ffd45b,#64f7d0,#55aaff,#c47aff,#ff4c9a) border-box!important;
- background-size:auto,320% 100%!important;animation:jodRankPop .4s ease,jodGrandGlow 2s ease-in-out infinite alternate,jodGrandRainbowBorder 4s linear infinite!important;
-}
-html[data-jod-theme] .jod-rankup-backdrop.grandmaster .jod-rankup-card:before{display:none!important;content:none!important}
 </style>
