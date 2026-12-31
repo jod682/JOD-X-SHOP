@@ -1970,6 +1970,35 @@ html[data-jod-theme="goldish"] #jodNeonAdminGate:after{
    const makeAdminSection=(title)=>{const box=document.createElement('section');box.className='card';box.style.cssText='padding:14px;margin:8px 0';const h=document.createElement('h3');h.textContent=title;box.append(h);extras.append(box);return box;};
    const act=(label,fn)=>{const x=document.createElement('button');x.type='button';x.className='btn';x.textContent=label;x.style.margin='5px';x.onclick=fn;return x;};
    const findProfile=(key)=>(users.data||[]).find(u=>(u.support_uid||u.user_id)===String(key).trim()||u.user_id===String(key).trim());
+   // Advanced operations: direct package grant and withdrawal review.
+   const packageAdmin=makeAdminSection('Direct Package Grant / Customer Recharge');
+   const packageUser=field('Customer Support UID or User UUID');
+   const packageService=field('Service name (e.g. Free Fire Diamonds)');
+   const packageName=field('Exact package (e.g. 520 Diamonds)');
+   const packageUid=field('Player UID (optional; 6–13 digits)');
+   const packageAmount=field('Order amount ৳ (0 for free/admin grant)','number');
+   const packageNote=field('Admin note / fulfilment instruction');
+   const packageHelp=document.createElement('p');packageHelp.textContent='এখান থেকে নির্দিষ্ট কাস্টমারের নামে সরাসরি package order তৈরি হবে এবং তার My Orders-এ দেখা যাবে। Processing status-এ তৈরি হবে; ডেলিভারি শেষে Orders থেকে Completed করুন।';packageHelp.style.cssText='font-size:13px;color:var(--muted);line-height:1.5';
+   packageAdmin.append(packageHelp,packageUser,packageService,packageName,packageUid,packageAmount,packageNote,act('GRANT PACKAGE / CREATE ORDER',async()=>{
+    const person=findProfile(packageUser.value),amount=Number(packageAmount.value||0),uid=packageUid.value.trim()||null;
+    if(!person){alert('সঠিক Support UID অথবা User UUID দিন।');return;}
+    if(!packageService.value.trim()||!packageName.value.trim()){alert('Service name এবং Package name লিখুন।');return;}
+    if(!Number.isFinite(amount)||amount<0){alert('সঠিক amount দিন।');return;}
+    if(uid&&!/^[0-9]{6,13}$/.test(uid)){alert('Player UID ৬–১৩ সংখ্যার হতে হবে।');return;}
+    if(!confirm((person.display_name||'Customer')+'-কে '+packageName.value.trim()+' package দিতে চান?'))return;
+    try{const {data,error}=await client.rpc('admin_create_manual_order',{p_user_id:person.user_id,p_service_name:packageService.value.trim(),p_package_name:packageName.value.trim(),p_player_uid:uid,p_amount:amount,p_admin_note:packageNote.value.trim()||'Admin direct package grant'});if(error)throw error;alert('Package order তৈরি হয়েছে। Order ID: '+(data?.order_id||'Created'));await jodAdminLoad();}catch(e){alert('Package দেওয়া যায়নি: '+e.message);}
+   }));
+   const withdrawalAdmin=makeAdminSection('Withdrawal Requests / Payout Review');
+   const withdrawalList=await client.from('withdrawal_requests').select('*').order('created_at',{ascending:false}).limit(200);
+   if(withdrawalList.error){const err=document.createElement('p');err.textContent='Withdrawal data load হয়নি: '+withdrawalList.error.message;withdrawalAdmin.append(err);}else if(!(withdrawalList.data||[]).length){const empty=document.createElement('p');empty.textContent='কোনো withdrawal request নেই।';withdrawalAdmin.append(empty);}else (withdrawalList.data||[]).forEach(req=>{
+    const line=document.createElement('div');line.className='card';line.style.cssText='padding:10px;margin:8px 0';
+    const person=(users.data||[]).find(u=>u.user_id===req.user_id);
+    const info=document.createElement('p');info.textContent=(person?.display_name||'Customer')+' • '+jodFmt(req.amount)+' • '+req.method+' • '+req.account_number+' • '+req.status+' • '+new Date(req.created_at).toLocaleString();
+    line.append(info);
+    if(req.status==='pending'){const note=field('Review note');line.append(note,act('APPROVE PAYOUT',async()=>{if(!confirm('এই withdrawal approve করবেন?'))return;try{const {error}=await client.rpc('admin_review_withdrawal',{p_request_id:req.id,p_approve:true,p_note:note.value.trim()||'Approved by Admin'});if(error)throw error;alert('Withdrawal approved.');await jodAdminLoad();}catch(e){alert('Approve হয়নি: '+e.message);}}),act('REJECT PAYOUT',async()=>{if(!confirm('এই withdrawal reject করবেন?'))return;try{const {error}=await client.rpc('admin_review_withdrawal',{p_request_id:req.id,p_approve:false,p_note:note.value.trim()||'Rejected by Admin'});if(error)throw error;alert('Withdrawal rejected.');await jodAdminLoad();}catch(e){alert('Reject হয়নি: '+e.message);}}));}
+    withdrawalAdmin.append(line);
+   });
+
    const control=makeAdminSection('User Ban / Unban');const who=field('Support UID or User UUID');const why=field('Reason (optional)');const status=document.createElement('p');status.textContent='Account ban will block new orders, deposits and support requests.';control.append(who,why,status);
    const setBan=async banned=>{const person=findProfile(who.value);if(!person){alert('User not found. Support UID বা UUID দিন。');return;}try{const {error}=await client.rpc('admin_set_user_ban',{p_user_id:person.user_id,p_banned:banned,p_reason:why.value.trim()||'Admin action'});if(error)throw error;alert(banned?'User banned.':'User unbanned.');await jodAdminLoad();}catch(e){alert('Update failed: '+e.message);}};
    control.append(act('BAN USER',()=>setBan(true)),act('UNBAN USER',()=>setBan(false)));
