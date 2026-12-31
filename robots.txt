@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jod-x-shop.jodxshop.workers.dev/sitemap.xml
