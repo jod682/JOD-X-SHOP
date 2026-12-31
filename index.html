@@ -1685,7 +1685,7 @@ html[data-jod-theme="goldish"] #jodNeonAdminGate:after{
  const ADMIN_EMAIL='mojumdershahin040@gmail.com';
  const msg=document.getElementById('jodNeonAuthMessage');
  const PANEL_KEY='jodx_panel_admin_v1', SHOP_KEY='jodx_shop_package_admin_v1';
- let client=null,admin=false,currentUser=null,currentProfile=null,remotePanel=null,remoteShop=null,refreshTimer=null,presenceTimer=null,orderRefreshTimer=null;
+ let client=null,admin=false,currentUser=null,currentProfile=null,remotePanel=null,remoteShop=null,refreshTimer=null,presenceTimer=null,orderRefreshTimer=null,walletRefreshTimer=null;
  function say(t){if(msg)msg.textContent=t;}
  function showAuthError(error){
   const code=(error&&error.code)||error?.name||'neon_auth_error';
@@ -1828,13 +1828,15 @@ html[data-jod-theme="goldish"] #jodNeonAdminGate:after{
    say(admin?'Admin login সফল। Neon Cloud data sync হচ্ছে…':'Login সফল। Neon account প্রস্তুত।');
    loadCustomerProfile(user).then(()=>{updateAccountUI(user);if(currentProfile?.is_banned)say('এই account-এ Admin restriction আছে; নতুন order, deposit ও support request অনুমোদিত নয়।');});
    jodInstallSupport();jodLoadAccountData();if(admin)jodAdminLoad();
+   /* Keep wallet, transactions and order status fresh for every signed-in customer. */
+   if(!walletRefreshTimer)walletRefreshTimer=setInterval(()=>{if(currentUser&&document.visibilityState!=='hidden')jodLoadAccountData();},5000);
    if(!orderRefreshTimer)orderRefreshTimer=setInterval(()=>{if(currentUser&&location.hash==="#order-vault")jodLoadAccountData();},15000);
    loadCloud();
    if(admin&&!refreshTimer)refreshTimer=setInterval(()=>{loadCloud();window.jodAdminRefreshNotifications?.();},15000);
   }else{
    jodStartPresence(null);
    currentProfile=null;remotePanel=null;remoteShop=null;
-   if(refreshTimer){clearInterval(refreshTimer);refreshTimer=null;}if(orderRefreshTimer){clearInterval(orderRefreshTimer);orderRefreshTimer=null;}
+   if(refreshTimer){clearInterval(refreshTimer);refreshTimer=null;}if(orderRefreshTimer){clearInterval(orderRefreshTimer);orderRefreshTimer=null;}if(walletRefreshTimer){clearInterval(walletRefreshTimer);walletRefreshTimer=null;}
    say('Login করলে Account ও Order সুবিধা ব্যবহার করতে পারবেন। Admin Panel-এর জন্য নির্দিষ্ট Admin Gmail প্রয়োজন।');
   }
  }
@@ -1844,8 +1846,6 @@ html[data-jod-theme="goldish"] #jodNeonAdminGate:after{
  async function jodLoadAccountData(){
   if(!client||!currentUser)return;
   try{
-   const walletRow=await client.from('wallet_accounts').select('user_id').eq('user_id',currentUser.id).maybeSingle();if(walletRow.error)throw walletRow.error;
-   if(!walletRow.data){const seeded=await client.from('wallet_accounts').insert({user_id:currentUser.id,balance:0});if(seeded.error&&seeded.error.code!=='23505')throw seeded.error;}
    const [orders,wallet,tx]=await Promise.all([
     client.from('orders').select('*').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(1000),
     client.from('wallet_accounts').select('balance').eq('user_id',currentUser.id).maybeSingle(),
@@ -1872,8 +1872,11 @@ html[data-jod-theme="goldish"] #jodNeonAdminGate:after{
    if(list){list.textContent='';if(!orderRows.length){const empty=document.createElement('div');empty.className='jod-orders-empty';const title=document.createElement('strong');title.textContent='0 Orders';const note=document.createElement('span');note.textContent='আপনার কোনো অর্ডার এখনো নেই।';empty.append(title,note);list.append(empty);}else orderRows.forEach(o=>list.append(makeOrderCard(o)));}
    const liveList=document.getElementById('jodLiveOrdersList');
    if(liveList){liveList.textContent='';const liveRows=orderRows.filter(o=>['pending','processing'].includes(String(o.status||'').toLowerCase()));if(!liveRows.length){const empty=document.createElement('div');empty.className='jod-orders-empty';const title=document.createElement('strong');title.textContent='No active orders';const note=document.createElement('span');note.textContent='এখন কোনো চলমান অর্ডার নেই।';empty.append(title,note);liveList.append(empty);}else liveRows.forEach(o=>liveList.append(makeOrderCard(o)));}
-   const bal=Number(wallet.data?.balance||0);['accountWalletBalance','accountCurrentWallet'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=jodFmt(bal);});
+   if(!wallet.data)throw new Error('এই অ্যাকাউন্টের Wallet record পাওয়া যায়নি; নিরাপত্তার জন্য ০ টাকা ধরে নেওয়া হয়নি।');
+   const bal=Number(wallet.data.balance);if(!Number.isFinite(bal)||bal<0)throw new Error('Wallet balance সঠিকভাবে পড়া যায়নি।');
+   ['accountWalletBalance','accountCurrentWallet'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=jodFmt(bal);});
    const wb=document.querySelector('.wallet-balance-card strong');if(wb)wb.textContent=jodFmt(bal);
+   const headerBalance=document.querySelector('.header-wallet .wallet-text small');if(headerBalance)headerBalance.textContent=jodFmt(bal);
    const txs=tx.data||[],dep=txs.filter(x=>x.transaction_type==='deposit'&&['approved','completed'].includes(x.status)).reduce((a,x)=>a+Number(x.amount),0);
    const spend=orderRows.filter(o=>['completed','processing'].includes(String(o.status||'').toLowerCase())).reduce((a,o)=>a+Number(o.amount||0),0);
    window.jodRenderLiveRanks?.(currentUser.id,txs);
@@ -2192,7 +2195,7 @@ html[data-jod-theme="goldish"] #jodNeonAdminGate:after{
  (async function initNeon(){
   try{
    const neon=await import('https://esm.sh/@neon/neon-js');
-   client=neon.createClient({auth:{url:AUTH_URL},dataApi:{url:DATA_API_PROXY}});
+   client=neon.createClient({auth:{url:AUTH_URL},dataApi:{url:DATA_API_PROXY,options:{db:{schema:'jod_app'}}}});
    window.jodNeonClient=client;
    const oldPanelSave=window.savePanelAdmin;
    window.savePanelAdmin=function(){if(typeof oldPanelSave==='function')oldPanelSave();if(admin&&currentUser)saveSetting('panelStatus',panelStatus);};
