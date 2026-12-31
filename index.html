@@ -995,7 +995,7 @@ body.jod-admin-menu-open:after{pointer-events:none!important}
 .admin-notify-badge[hidden]{display:none!important}
 @media(max-width:760px){.admin-sidebar .admin-notify-badge{margin-left:auto;flex:0 0 auto}.admin-side-link{width:100%}}
 </style></head><body><div aria-label="JOD X SHOP cinematic introduction" class="cinematic-intro" id="cinematicIntro"><div class="intro-vignette"></div><div class="intro-light intro-light-a"></div><div class="intro-light intro-light-b"></div><div class="intro-content"><div class="intro-mark">J<span>✦</span></div><div class="intro-kicker">WELCOME TO THE ELITE ARENA</div><div class="intro-title">JOD <span>X SHOP</span></div><div class="intro-line"></div><div class="intro-sub">YOUR GAME. YOUR LEGACY.</div></div><button class="intro-skip" id="skipIntro" type="button">SKIP INTRO <span>↗</span></button><div class="intro-progress"><i></i></div></div><script id="jod-intro-single-safe-controller">
-(function(){var intro=document.getElementById('cinematicIntro'),timer=null;function admin(){return (location.hash||'').toLowerCase().startsWith('#admin');}function close(){if(timer)clearTimeout(timer);timer=null;if(intro){intro.classList.add('hide');intro.style.setProperty('display','none','important');intro.style.setProperty('pointer-events','none','important');intro.style.setProperty('opacity','0','important');intro.style.setProperty('visibility','hidden','important');}}function show(){if(!intro||admin()){close();return;}intro.classList.remove('hide');intro.style.setProperty('display','grid','important');intro.style.removeProperty('pointer-events');intro.style.removeProperty('opacity');intro.style.removeProperty('visibility');if(timer)clearTimeout(timer);timer=setTimeout(close,4600);}show();document.getElementById('skipIntro')?.addEventListener('click',close);window.addEventListener('keydown',e=>{if(e.key==='Escape')close();});window.addEventListener('hashchange',()=>{if(admin())close();});window.jodAdminIntroPreview=show;})();
+(function(){var intro=document.getElementById('cinematicIntro'),timer=null;function admin(){return (location.hash||'').toLowerCase().startsWith('#admin');}function close(){if(timer)clearTimeout(timer);timer=null;if(intro){intro.classList.add('hide');intro.style.setProperty('display','none','important');intro.style.setProperty('pointer-events','none','important');intro.style.setProperty('opacity','0','important');intro.style.setProperty('visibility','hidden','important');}}function show(){if(!intro||admin()){close();return;}intro.classList.remove('hide');intro.style.setProperty('display','grid','important');intro.style.removeProperty('pointer-events');intro.style.removeProperty('opacity');intro.style.removeProperty('visibility');if(timer)clearTimeout(timer);timer=setTimeout(close,1800);}show();document.getElementById('skipIntro')?.addEventListener('click',close);window.addEventListener('keydown',e=>{if(e.key==='Escape')close();});window.addEventListener('hashchange',()=>{if(admin())close();});window.jodAdminIntroPreview=show;})();
 </script>
 <header><div class="nav neon-header">
 <div class="logo">JOD <span>X SHOP</span></div>
@@ -1958,23 +1958,26 @@ html[data-jod-theme="goldish"] #jodNeonAdminGate:after{
    const walletKey=document.createElement('input');walletKey.placeholder='৫ অঙ্কের Support UID অথবা User UUID';walletKey.style.cssText='width:100%;padding:10px;margin:6px 0';
    const walletSearch=document.createElement('button');walletSearch.className='btn';walletSearch.type='button';walletSearch.textContent='FIND CUSTOMER';
    const walletResult=document.createElement('div');walletResult.style.cssText='padding:12px;border:1px solid #52677e;border-radius:10px;margin:8px 0;color:var(--muted)';walletResult.textContent='Support UID দিয়ে Customer খুঁজুন।';const walletHistory=document.createElement('div');walletHistory.style.cssText='padding:10px;margin:8px 0;border:1px solid #52677e;border-radius:10px';walletHistory.textContent='Customer নির্বাচন করলে Wallet transaction history এখানে দেখা যাবে।'; const walletSafety=document.createElement('p');walletSafety.textContent='Support UID শুধু Customer খোঁজার পরিচয় নম্বর। এটি দিয়ে নিজের Wallet-এ টাকা যোগ করা যায় না; Wallet adjustment-এর জন্য Admin authorization প্রয়োজন।';walletSafety.style.cssText='font-size:13px;color:var(--muted);line-height:1.5';
-   const walletAmount=document.createElement('input');walletAmount.type='number';walletAmount.step='0.01';walletAmount.placeholder='Amount ৳ (positive = add, negative = deduct)';walletAmount.style.cssText='width:100%;padding:10px;margin:6px 0';
+   const walletAmount=document.createElement('input');walletAmount.type='number';walletAmount.min='0.01';walletAmount.step='0.01';walletAmount.placeholder='Amount ৳';walletAmount.style.cssText='width:100%;padding:10px;margin:6px 0';
    const walletNote=document.createElement('input');walletNote.placeholder='Adjustment reason / note';walletNote.style.cssText='width:100%;padding:10px;margin:6px 0';
-   const walletApply=document.createElement('button');walletApply.className='btn';walletApply.type='button';walletApply.textContent='APPLY WALLET CHANGE';
+   const walletAdd=document.createElement('button');walletAdd.className='btn';walletAdd.type='button';walletAdd.textContent='＋ ADD MONEY';walletAdd.style.margin='5px';const walletDeduct=document.createElement('button');walletDeduct.className='btn secondary';walletDeduct.type='button';walletDeduct.textContent='− DEDUCT MONEY';walletDeduct.style.margin='5px';
    let walletPerson=null,walletBalance=0;
    walletSearch.onclick=async()=>{
     const key=walletKey.value.trim();if(!key){alert('Support UID বা User UUID দিন।');return;}
     walletSearch.disabled=true;walletResult.textContent='Customer খোঁজা হচ্ছে…';
     try{let query=client.from('customer_profiles').select('user_id,display_name,support_uid,is_banned');query=/^[0-9]{5}$/.test(key)?query.eq('support_uid',key):query.eq('user_id',key);const {data:person,error}=await query.maybeSingle();if(error)throw error;if(!person)throw new Error('এই Support UID / UUID দিয়ে কোনো customer পাওয়া যায়নি।');const {data:wallet,error:walletError}=await client.from('wallet_accounts').select('balance').eq('user_id',person.user_id).maybeSingle();if(walletError)throw walletError;walletPerson=person;walletBalance=Number(wallet?.balance||0);walletResult.textContent=(person.display_name||'Unnamed customer')+' • UID '+(person.support_uid||'Not assigned')+' • Current balance '+jodFmt(walletBalance)+' • '+(person.is_banned?'BANNED':'ACTIVE');const history=await client.from('wallet_transactions').select('transaction_type,amount,status,reference,admin_note,created_at').eq('user_id',person.user_id).order('created_at',{ascending:false}).limit(30);if(history.error)throw history.error;walletHistory.textContent='';const historyTitle=document.createElement('b');historyTitle.textContent='Recent wallet activity';walletHistory.append(historyTitle);if(!history.data?.length){const empty=document.createElement('p');empty.textContent='এখনো কোনো wallet transaction নেই।';walletHistory.append(empty);}else history.data.forEach(tx=>{const row=document.createElement('p');row.style.cssText='margin:7px 0;padding-top:7px;border-top:1px solid #77889944;font-size:13px';row.textContent=tx.transaction_type+' • '+jodFmt(tx.amount)+' • '+tx.status+' • '+(tx.reference||tx.admin_note||'—')+' • '+new Date(tx.created_at).toLocaleString();walletHistory.append(row);});}catch(e){walletPerson=null;walletResult.textContent=e.message;}finally{walletSearch.disabled=false;}
    };
-   walletApply.onclick=async()=>{
+   const applyWalletChange=async(direction)=>{
     if(!walletPerson){alert('আগে Support UID দিয়ে Customer খুঁজুন।');return;}
-    const n=Number(walletAmount.value);if(!Number.isFinite(n)||n===0){alert('শূন্য ছাড়া সঠিক amount দিন।');return;}
-    if(!confirm((n>0?'৳'+n+' যোগ':'৳'+Math.abs(n)+' কমানো')+' হবে। Continue?'))return;
-    walletApply.disabled=true;
-    try{const {data,error}=await client.rpc('admin_adjust_wallet',{p_user_id:walletPerson.user_id,p_amount:n,p_note:walletNote.value.trim()||'Admin wallet adjustment'});if(error)throw error;walletBalance=Number(data);walletResult.textContent=(walletPerson.display_name||'Customer')+' • UID '+(walletPerson.support_uid||'—')+' • Updated balance '+jodFmt(walletBalance);walletAmount.value='';walletNote.value='';alert('Wallet সফলভাবে আপডেট হয়েছে।');}catch(e){alert('Wallet update হয়নি: '+e.message);}finally{walletApply.disabled=false;}
-   };
-   walletTool.append(walletTitle,walletSafety,walletKey,walletSearch,walletResult,walletHistory,walletAmount,walletNote,walletApply);host.append(walletTool);
+    const amount=Number(walletAmount.value);if(!Number.isFinite(amount)||amount<=0){alert('শূন্যের বেশি সঠিক amount দিন।');return;}
+    const n=direction==='add'?amount:-amount;
+    if(!confirm((direction==='add'?'৳'+amount+' যোগ':'৳'+amount+' কমানো')+' হবে। Continue?'))return;
+    walletAdd.disabled=true;walletDeduct.disabled=true;
+    try{const {data,error}=await client.rpc('admin_adjust_wallet',{p_user_id:walletPerson.user_id,p_amount:n,p_note:walletNote.value.trim()||'Admin wallet '+direction});if(error)throw error;walletBalance=Number(data);walletResult.textContent=(walletPerson.display_name||'Customer')+' • UID '+(walletPerson.support_uid||'—')+' • Updated balance '+jodFmt(walletBalance);walletAmount.value='';walletNote.value='';alert('Wallet সফলভাবে আপডেট হয়েছে।');}catch(e){alert('Wallet update হয়নি: '+e.message);}finally{walletAdd.disabled=false;walletDeduct.disabled=false;}
+   };walletAdd.onclick=()=>applyWalletChange('add');walletDeduct.onclick=()=>applyWalletChange('deduct');
+   walletTool.append(walletTitle,walletSafety,walletKey,walletSearch,walletResult,walletHistory,walletAmount,walletNote,walletAdd,walletDeduct);host.append(walletTool);
+
+   const emailTool=document.createElement('section');emailTool.className='card';emailTool.style.cssText='padding:14px;margin:12px 0';const emailTitle=document.createElement('h3');emailTitle.textContent='Customer Email Center';const emailInfo=document.createElement('p');emailInfo.textContent='Customer-কে ইমেইল লিখে আপনার ডিভাইসের mail app-এ পাঠানোর জন্য খুলুন। Send করার আগে Gmail/Email app-এ review করে পাঠাতে হবে।';emailInfo.style.cssText='font-size:13px;color:var(--muted);line-height:1.5';const emailTo=field('Customer email address');emailTo.type='email';const emailSubject=field('Email subject');const emailBody=document.createElement('textarea');emailBody.placeholder='Write your message…';emailBody.style.cssText='width:100%;min-height:120px;padding:10px;margin:6px 0';const emailCompose=act('✉ COMPOSE EMAIL',()=>{const to=emailTo.value.trim();if(!to||!emailTo.checkValidity()){alert('সঠিক customer email দিন।');return;}const url='mailto:'+encodeURIComponent(to)+'?subject='+encodeURIComponent(emailSubject.value.trim())+'&body='+encodeURIComponent(emailBody.value);location.href=url;});emailTool.append(emailTitle,emailInfo,emailTo,emailSubject,emailBody,emailCompose);host.append(emailTool);
 
    heading('Account Controls • Reseller • Coupons • Stock');
    const extras=document.createElement('div');extras.id='jodNeonAdminExtras';extras.style.cssText='display:grid;gap:14px;margin-top:16px';host.append(extras);
@@ -4669,18 +4672,6 @@ html[data-jod-theme="neon"] footer#contact{color:#8299ae!important;border-color:
 html[data-jod-theme="goldish"] footer#contact{color:#806a43!important;border-color:#ddc58f!important}
 </style>
 
-<style id="jod-intro-disabled-permanently">
-/* Intro disabled: never let the full-screen intro block the shop or Admin Panel. */
-#cinematicIntro,#cinematicIntro *{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;animation:none!important;transition:none!important}
-</style>
-
-
-<style id="jod-intro-optional-default-off">
-/* Intro is OFF by default; only the explicit Admin preference can enable it. */
-#cinematicIntro{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
-html.jod-admin-intro-on #cinematicIntro{display:grid!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
-html.jod-admin-intro-on #cinematicIntro.hide{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
-</style>
 
 
 <style id="jod-admin-intro-remove-neon-brand-fix">
@@ -4697,27 +4688,8 @@ body[class*="route-admin"] .admin-brand-mark:before{content:"";position:absolute
 html[data-jod-theme="goldish"] body[class*="route-admin"] .admin-brand-mark:before{background:conic-gradient(from 0deg,#fff4bf,#d5a63f,#fffdf0,#b78325,#fff4bf);filter:drop-shadow(0 0 5px #d5a63faa)}
 @media(prefers-reduced-motion:reduce){body[class*="route-admin"] .admin-brand-mark:before{animation:none!important}}
 </style>
-<script id="jod-admin-intro-permanent-off-and-menu-fix">
-(function(){
- function apply(){
-  try{localStorage.setItem('jodAdminIntroPreferenceV2','0');localStorage.setItem('jodAdminIntroEnabled','0');}catch(e){}
-  var setting=document.getElementById('adminExperienceSettings');if(setting)setting.remove();
-  document.querySelectorAll('[data-admin-intro-link]').forEach(function(el){el.remove();});
-  var intro=document.getElementById('cinematicIntro');
-  if((location.hash||'').indexOf('#admin')===0){
-   document.documentElement.classList.remove('jod-admin-intro-on');
-   if(intro){intro.classList.add('hide');intro.style.setProperty('display','none','important');intro.style.setProperty('visibility','hidden','important');intro.style.setProperty('pointer-events','none','important');}
-  }
-  var btn=document.getElementById('jodAdminMenuToggle');
-  if(btn){
-   btn.innerHTML='<span></span><span></span><span></span>';
-   btn.setAttribute('aria-label','Open admin menu');
-   /* Menu open/close is controlled by the single drawer controller above. */
-  }
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();
- window.addEventListener('hashchange',apply);
-})();
+<script id="jod-admin-menu-label-fix">
+(function(){function apply(){var btn=document.getElementById('jodAdminMenuToggle');if(btn){btn.innerHTML='<span></span><span></span><span></span>';btn.setAttribute('aria-label','Open admin menu');}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();})();
 </script>
 
 <style id="jod-admin-final-drawer-brand-stability">
