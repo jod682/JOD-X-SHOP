@@ -4819,3 +4819,104 @@ html[data-jod-theme="goldish"] body[class*="route-admin"] .admin-brand-mark:befo
 body[class*="route-admin"] .admin-welcome>button{display:none!important}
 @media(prefers-reduced-motion:reduce){body[class*="route-admin"] .admin-brand-mark:before{animation:none!important}}
 </style>
+
+
+<style id="jod-leaderboard-podium-layout-final">
+/* Restore the classic three-step leaderboard podium: #1 highest, #2 lower, #3 lowest. */
+#jodLivePodium.leader-podium{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:end!important;
+  gap:clamp(7px,2vw,14px)!important;
+  min-height:252px!important;
+  padding:24px 2px 2px!important;
+}
+#jodLivePodium .rank-card{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  min-width:0!important;
+  margin:0!important;
+  transform:none!important;
+  animation:podiumMemberRise .62s cubic-bezier(.2,.75,.25,1) both!important;
+  will-change:transform,opacity;
+}
+#jodLivePodium .rank-card.second{
+  order:1!important;
+  min-height:158px!important;
+  animation-delay:.12s!important;
+  border-color:#b9c9dc!important;
+}
+#jodLivePodium .rank-card.first{
+  order:2!important;
+  min-height:202px!important;
+  transform:translateY(-13px)!important;
+  animation-delay:0s!important;
+  border-color:#ffd76a!important;
+  box-shadow:0 0 26px #ffd76a38,0 0 48px #ffd76a12!important;
+  background:linear-gradient(180deg,#4a3a1b 0%,#201b23 100%)!important;
+}
+#jodLivePodium .rank-card.third{
+  order:3!important;
+  min-height:137px!important;
+  animation-delay:.24s!important;
+  border-color:#bd875e!important;
+}
+#jodLivePodium .rank-card .rank-num{
+  font-size:clamp(20px,4vw,27px)!important;
+  line-height:1.1!important;
+}
+#jodLivePodium .rank-card .rank-crown{
+  display:grid!important;
+  place-items:center!important;
+  min-height:38px!important;
+  margin:7px 0!important;
+  font-size:clamp(23px,5vw,32px)!important;
+  line-height:1!important;
+  filter:drop-shadow(0 0 8px #ffd76a66)!important;
+}
+#jodLivePodium .rank-card strong{
+  max-width:100%!important;
+  overflow-wrap:anywhere!important;
+  text-align:center!important;
+  line-height:1.25!important;
+}
+#jodLivePodium .rank-card small{
+  display:block!important;
+  margin-top:5px!important;
+  text-align:center!important;
+  line-height:1.35!important;
+}
+@keyframes podiumMemberRise{
+  from{opacity:0;transform:translateY(22px)}
+  to{opacity:1;transform:translateY(0)}
+}
+#jodLivePodium .rank-card.first{animation-name:podiumWinnerRise!important}
+@keyframes podiumWinnerRise{
+  from{opacity:0;transform:translateY(12px) scale(.97)}
+  to{opacity:1;transform:translateY(-13px) scale(1)}
+}
+html[data-jod-theme="goldish"] #jodLivePodium .rank-card.first{
+  background:linear-gradient(180deg,#fff0bd 0%,#e6c66e 45%,#a77b2e 100%)!important;
+  color:#3c2b0d!important;
+  border-color:#f4d98b!important;
+  box-shadow:0 0 25px #d6ad4e66!important;
+}
+html[data-jod-theme="goldish"] #jodLivePodium .rank-card.second{
+  background:linear-gradient(180deg,#f7f2e7,#d9d0bd)!important;color:#3e3a31!important;
+}
+html[data-jod-theme="goldish"] #jodLivePodium .rank-card.third{
+  background:linear-gradient(180deg,#f3d5bd,#b87c50)!important;color:#422713!important;
+}
+@media(max-width:520px){
+  #jodLivePodium.leader-podium{min-height:218px!important;gap:6px!important;padding-top:18px!important}
+  #jodLivePodium .rank-card{padding:12px 5px!important}
+  #jodLivePodium .rank-card.second{min-height:140px!important}
+  #jodLivePodium .rank-card.first{min-height:178px!important;transform:translateY(-10px)!important}
+  #jodLivePodium .rank-card.third{min-height:122px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #jodLivePodium .rank-card,#jodLivePodium .rank-card.first{animation:none!important;will-change:auto}
+}
+</style>
