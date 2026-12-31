@@ -1072,6 +1072,37 @@ html[data-jod-theme="goldish"] .jod-rankup-backdrop.rank-master:not(.grandmaster
 html[data-jod-theme="goldish"] .jod-rankup-backdrop.rank-elite-master:not(.grandmaster) .jod-rankup-card{border-color:#b79b57!important;background:linear-gradient(135deg,#fffdf5,#e7e4d6,#e2eafa)!important}
 html[data-jod-theme="goldish"] .jod-rankup-backdrop.rank-elite-master:not(.grandmaster) .jod-rankup-card h2{color:#81702e!important}
 </style>
+<style id="jod-header-logo-clean-final">
+/* Header wordmark only. JOD stays a calm solid color; X SHOP carries the theme glow. */
+header .nav .logo .brand-jod{
+  color:#f2fbff!important;-webkit-text-fill-color:#f2fbff!important;
+  background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;
+  text-shadow:none!important;filter:none!important;animation:none!important;
+}
+html[data-jod-theme="neon"] header .nav .logo .brand-xshop{
+  color:#35eaff!important;-webkit-text-fill-color:#35eaff!important;
+  background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;
+  animation:jodHeaderXNeonClean 3.2s ease-in-out infinite!important;
+}
+html[data-jod-theme="goldish"] header .nav .logo .brand-jod{
+  color:#76551f!important;-webkit-text-fill-color:#76551f!important;
+  text-shadow:none!important;filter:none!important;animation:none!important;
+}
+html[data-jod-theme="goldish"] header .nav .logo .brand-xshop{
+  color:#b98522!important;-webkit-text-fill-color:#b98522!important;
+  background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;
+  animation:jodHeaderXGoldClean 3.2s ease-in-out infinite!important;
+}
+@keyframes jodHeaderXNeonClean{
+  0%,100%{filter:brightness(1);text-shadow:0 0 5px #35eaff88,0 0 12px #35eaff66}
+  50%{filter:brightness(1.16);text-shadow:0 0 7px #d8fbff,0 0 15px #35eaff,0 0 25px #00cfff88}
+}
+@keyframes jodHeaderXGoldClean{
+  0%,100%{filter:brightness(1);text-shadow:0 0 4px #d6ad5280,0 0 10px #d6ad5260}
+  50%{filter:brightness(1.18);text-shadow:0 0 6px #fff0bd,0 0 13px #d9ad4f,0 0 23px #bd872c88}
+}
+@media(prefers-reduced-motion:reduce){header .nav .logo .brand-jod,header .nav .logo .brand-xshop{animation:none!important}}
+</style>
 </head><body><div aria-label="JOD X SHOP cinematic introduction" class="cinematic-intro" id="cinematicIntro"><div class="intro-vignette"></div><div class="intro-light intro-light-a"></div><div class="intro-light intro-light-b"></div><div class="intro-content"><div class="intro-mark">J<span>✦</span></div><div class="intro-kicker">WELCOME TO THE ELITE ARENA</div><div class="intro-title">JOD <span>X SHOP</span></div><div class="intro-line"></div><div class="intro-sub">YOUR GAME. YOUR LEGACY.</div></div><button class="intro-skip" id="skipIntro" type="button">SKIP INTRO <span>↗</span></button><div class="intro-progress"><i></i></div></div><script id="jod-intro-single-safe-controller">
 (function(){var intro=document.getElementById('cinematicIntro'),timer=null;function admin(){return (location.hash||'').toLowerCase().startsWith('#admin');}function close(){if(timer)clearTimeout(timer);timer=null;if(intro){intro.classList.add('hide');intro.style.setProperty('display','none','important');intro.style.setProperty('pointer-events','none','important');intro.style.setProperty('opacity','0','important');intro.style.setProperty('visibility','hidden','important');}}function show(){if(!intro||admin()){close();return;}intro.classList.remove('hide');intro.style.setProperty('display','grid','important');intro.style.removeProperty('pointer-events');intro.style.removeProperty('opacity');intro.style.removeProperty('visibility');if(timer)clearTimeout(timer);timer=setTimeout(close,4200);}show();document.getElementById('skipIntro')?.addEventListener('click',close);window.addEventListener('keydown',e=>{if(e.key==='Escape')close();});window.addEventListener('hashchange',()=>{if(admin())close();});window.jodAdminIntroPreview=show;})();
 </script>
