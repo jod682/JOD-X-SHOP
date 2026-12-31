@@ -1238,6 +1238,8 @@ html[data-jod-theme="goldish"] .jod-guest-rank-prompt span{color:#735a31}
 <a class="admin-side-link" data-admin-view="resellers" href="#admin-main"><span>🤝</span> Reseller accounts</a>
 <a class="admin-side-link" data-admin-view="coupons" href="#admin-main"><span>🎟️</span> Coupons</a>
 <a class="admin-side-link" data-admin-view="stock" href="#admin-main"><span>🗃️</span> Panel stock</a>
+<a class="admin-side-link" data-admin-view="manual-package" href="#admin-main"><span>🎁</span> Direct package grant</a>
+<a class="admin-side-link" data-admin-view="withdrawals" href="#admin-main"><span>🏦</span> Withdrawal requests</a>
 <div class="admin-side-label">STORE CONFIGURATION</div>
 <a class="admin-side-link" data-admin-link="admin-panels" href="#admin-panels"><span>🎮</span> Panel catalogue</a>
 <a class="admin-side-link" data-admin-link="admin-diamonds" href="#admin-diamonds"><span>💎</span> Diamond &amp; membership</a>
@@ -2028,7 +2030,7 @@ html[data-jod-theme="goldish"] #jodNeonAdminGate:after{
    });
    const extrasHost=document.getElementById('jodNeonAdminExtras');
    if(extrasHost){
-    const extraMap={'User Ban / Unban':'customers','Support UID & Chat ID':'support-uid','Reseller Accounts':'resellers','Coupon Management':'coupons','Panel Stock':'stock'};
+    const extraMap={'User Ban / Unban':'customers','Support UID & Chat ID':'support-uid','Reseller Accounts':'resellers','Coupon Management':'coupons','Panel Stock':'stock','Direct Package Grant / Customer Recharge':'manual-package','Withdrawal Requests / Payout Review':'withdrawals'};
     [...extrasHost.children].forEach(card=>{
      const heading=card.querySelector('h3');const key=extraMap[heading?.textContent?.trim()];
      if(key){const page=document.querySelector('.jod-admin-view-page[data-admin-view-page="'+key+'"]')||(()=>{const p=document.createElement('section');p.className='jod-admin-view-page';p.dataset.adminViewPage=key;const t=document.createElement('h2');t.className='jod-admin-view-title';t.textContent=heading.textContent;p.append(t);host.append(p);return p;})();page.append(card);}
@@ -2038,7 +2040,7 @@ html[data-jod-theme="goldish"] #jodNeonAdminGate:after{
    window.jodAdminShowView=function(view){window.jodAdminCurrentView=view;
     document.querySelectorAll('.jod-admin-view-page').forEach(p=>p.hidden=p.dataset.adminViewPage!==view);
     document.querySelectorAll('[data-admin-view]').forEach(a=>a.classList.toggle('is-active',a.dataset.adminView===view));
-    const titles={customers:'Customer accounts', 'support-uid':'Support UID tools',orders:'Order management',deposits:'Deposit approvals',support:'Support inbox',wallet:'Wallet control',resellers:'Reseller accounts',coupons:'Coupon management',stock:'Panel stock'};
+    const titles={customers:'Customer accounts', 'support-uid':'Support UID tools',orders:'Order management',deposits:'Deposit approvals',support:'Support inbox',wallet:'Wallet control',resellers:'Reseller accounts',coupons:'Coupon management',stock:'Panel stock','manual-package':'Direct package grant',withdrawals:'Withdrawal requests'};
     const title=document.getElementById('adminPageHeading');if(title)title.textContent=titles[view]||'Store operations';
    };
    if(location.hash==='#admin-main')window.jodAdminShowView(window.jodAdminCurrentView||'customers');
