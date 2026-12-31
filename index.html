@@ -866,9 +866,10 @@ html[data-jod-theme="goldish"] body[class*="route-admin"] .admin-side-link.is-ac
 <script id="jod-admin-drawer-controller">(function(){
 function init(){
  const b=document.getElementById('jodAdminMenuToggle');if(!b)return;
- function close(){document.body.classList.remove('jod-admin-menu-open');b.setAttribute('aria-expanded','false');b.textContent='⋮';}
- b.textContent='⋮';
- b.addEventListener('click',()=>{const on=document.body.classList.toggle('jod-admin-menu-open');b.setAttribute('aria-expanded',String(on));b.textContent='⋮';});
+ function drawMenu(){b.innerHTML='<span></span><span></span><span></span>';}
+ function close(){document.body.classList.remove('jod-admin-menu-open');b.setAttribute('aria-expanded','false');drawMenu();}
+ drawMenu();
+ b.addEventListener('click',()=>{const on=document.body.classList.toggle('jod-admin-menu-open');b.setAttribute('aria-expanded',String(on));drawMenu();});
  document.addEventListener('click',e=>{if(!document.body.classList.contains('jod-admin-menu-open'))return;if(e.target.closest('.admin-sidebar')||e.target.closest('#jodAdminMenuToggle'))return;close();});
  window.addEventListener('hashchange',close);
  document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
@@ -1258,7 +1259,7 @@ html[data-jod-theme="goldish"] .jod-guest-rank-prompt span{color:#735a31}
 <div class="admin-home-grid" id="adminHomeGrid">
 <div class="admin-welcome"><div><span class="admin-kicker">BUSINESS OVERVIEW</span><h3>Store performance</h3><p>অর্ডার, কাস্টমার, ওয়ালেট এবং সার্ভিস ম্যানেজমেন্ট এক জায়গায়।</p></div><button class="btn secondary" type="button" onclick="window.jodAdminRefresh&amp;&amp;window.jodAdminRefresh()">↻ Refresh overview</button></div>
 <div class="admin-kpi-grid" id="adminOverviewMetrics"><div class="admin-kpi"><small>ORDERS LOADING</small><strong>—</strong><span>Recent records</span></div><div class="admin-kpi"><small>CUSTOMERS</small><strong>—</strong><span>Recent records</span></div><div class="admin-kpi"><small>PENDING DEPOSITS</small><strong>—</strong><span>Awaiting review</span></div><div class="admin-kpi"><small>WALLET BALANCE</small><strong>—</strong><span>Loaded accounts</span></div></div>
-<div class="admin-overview-grid"><section class="admin-chart-card"><div class="admin-card-heading"><div><b>Order activity</b><small>গত ১৪ দিনের অর্ডার ওঠানামা</small></div><span>LIVE DATA</span></div><div id="adminOrdersChartSummary" class="admin-chart-summary">ডেটা লোড হচ্ছে…</div><div id="adminOrdersChart" class="admin-bars"><p>Admin data লোড হলে গ্রাফ দেখাবে।</p></div></section></div>
+<div class="admin-overview-grid"><section class="admin-chart-card"><div class="admin-card-heading"><div><b>Order activity</b><small>গত ১৪ দিনের অর্ডার ওঠানামা</small></div><span>LIVE DATA</span></div><div id="adminOrdersChartSummary" class="admin-chart-summary">ডেটা লোড হচ্ছে…</div><div id="adminOrdersChart" class="admin-bars"><p>Admin data লোড হলে গ্রাফ দেখাবে।</p></div></section></div><section class="admin-chart-card admin-recent-card"><div class="admin-card-heading"><div><b>Recent orders</b><small>সর্বশেষ কাস্টমার অর্ডার</small></div><a href="#admin-main" data-admin-view="orders">সব অর্ডার দেখুন ↗</a></div><div id="adminRecentOrders" class="admin-recent-orders">অর্ডার লোড হচ্ছে…</div></section>
 <div class="admin-module-heading"><div><b>MANAGEMENT MODULES</b><small>Choose an area to manage</small></div></div>
 <div class="admin-module-grid"><a href="#admin-main"><span>👥</span><b>Customers &amp; orders</b><small>Accounts, order status, deposits</small></a><a href="#admin-main"><span>৳</span><b>Wallet &amp; payments</b><small>Balances and transaction review</small></a><a href="#admin-products"><span>💎</span><b>Diamond packages</b><small>Products, pricing and visibility</small></a><a href="#admin-products"><span>👍</span><b>Like packages</b><small>Products, pricing and visibility</small></a><a href="#admin-panels"><span>🎮</span><b>Panel catalogue</b><small>Availability, duration and price</small></a><a href="#admin-main"><span>🎟️</span><b>Coupons &amp; reseller</b><small>Promotions and reseller controls</small></a><a href="#admin-main"><span>📦</span><b>Stock management</b><small>Panel inventory records</small></a><a href="#admin-soon"><span>📊</span><b>Reports &amp; audit</b><small>Admin activity and records</small></a></div>
 <section class="admin-experience-card" id="adminExperienceSettings" aria-labelledby="adminExperienceTitle">
@@ -4365,6 +4366,28 @@ document.addEventListener('pointerdown',e=>{
 },{passive:true});
 })();
 </script>
+
+<style id="jod-admin-dashboard-data-layout">
+body.jod-neon-admin-route #adminRecentOrders{display:grid;gap:0}
+body.jod-neon-admin-route .admin-recent-order-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 3px;border-bottom:1px solid #2a3b50}
+body.jod-neon-admin-route .admin-recent-order-row:last-child{border-bottom:0}
+body.jod-neon-admin-route .admin-recent-order-row>div{display:grid;gap:5px;min-width:0}
+body.jod-neon-admin-route .admin-recent-order-row small{color:#92a8bd;font-size:11px;overflow-wrap:anywhere}
+body.jod-neon-admin-route .admin-recent-order-row>div:last-child{text-align:right;white-space:nowrap}
+body.jod-neon-admin-route .admin-order-detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}
+body.jod-neon-admin-route .admin-order-detail-grid>div{min-width:0;padding:9px;border:1px solid #2a4055;border-radius:9px;background:#0b1724}
+body.jod-neon-admin-route .admin-order-detail-grid small{display:block;font-size:9px;color:#8ea7bd;letter-spacing:.6px;margin-bottom:5px}
+body.jod-neon-admin-route .admin-order-detail-grid b{display:block;font-size:11px;overflow-wrap:anywhere}
+body.jod-neon-admin-route .admin-order-payment-info{padding:10px;margin:8px 0;border:1px solid #2b5365;border-radius:9px;color:#c5d6e6;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+#jodAdminMenuToggle{display:flex!important;flex-direction:column;justify-content:center;align-items:center;gap:4px;width:48px;height:48px;padding:0}
+#jodAdminMenuToggle span{display:block;height:2px;border-radius:3px;background:currentColor;width:20px}
+#jodAdminMenuToggle span:nth-child(2){width:15px;align-self:center;opacity:.85}
+#jodAdminMenuToggle span:nth-child(3){width:10px;align-self:center;opacity:.7}
+html[data-jod-theme="goldish"] body.jod-neon-admin-route .admin-order-detail-grid>div{background:#fffaf0;border-color:#ddc994}
+html[data-jod-theme="goldish"] body.jod-neon-admin-route .admin-order-detail-grid small,html[data-jod-theme="goldish"] body.jod-neon-admin-route .admin-recent-order-row small{color:#816b43}
+html[data-jod-theme="goldish"] body.jod-neon-admin-route .admin-order-payment-info{background:#fffaf0;border-color:#ddc994;color:#5a4727}
+@media(max-width:650px){body.jod-neon-admin-route .admin-order-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body.jod-neon-admin-route .admin-recent-order-row{align-items:flex-start}}
+</style>
 </body></html>
 
 <style id="jod-buy-now-checkout-theme-isolation">
