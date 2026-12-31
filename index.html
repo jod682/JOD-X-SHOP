@@ -842,6 +842,7 @@ html[data-jod-theme="goldish"] .jod-theme-switch{background:#fffaf0;border-color
 html[data-jod-theme="goldish"] .jod-theme-switch button.active{color:#8b641c;text-shadow:0 0 8px #e5ca83}
 .admin-tab-panel.admin-full-page{display:none}
 body.route-admin-diamonds #adminTabDiamonds,body.route-admin-likes #adminTabLikes,body.route-admin-guild #adminTabGuild{display:block!important}
+body.route-admin-icons #adminTabIcons{display:block!important}
 body[class*="route-admin"] #adminTabMain,body[class*="route-admin"] #adminTabPanels,body[class*="route-admin"] #adminTabProducts,body[class*="route-admin"] #adminTabSoon{display:none}
 body.route-admin-main #adminTabMain,body.route-admin-panels #adminTabPanels,body.route-admin-products #adminTabProducts,body.route-admin-soon #adminTabSoon{display:block!important}
 .admin-catalog-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0 18px}
@@ -2970,7 +2971,7 @@ html[data-jod-theme="goldish"] #jodSettingsPanel .jod-themed-select-option:hover
 @media(prefers-reduced-motion:reduce){#jodRankAboveHead,#jodRankPromotion *{animation:none!important;transition:none!important}}
 </style>
 
-<script id="jod-rank-head-and-promotion">
+<script id="jod-rank-head-and-promotion-script">
 (function(){
  const rankOrder=['BRONZE','SILVER','GOLD','PLATINUM','DIAMOND','HEROIC','MASTER','GRANDMASTER'];
  const medal={BRONZE:'🥉',SILVER:'🥈',GOLD:'🥇',PLATINUM:'💠',DIAMOND:'💎',HEROIC:'🔥',MASTER:'⚔️',GRANDMASTER:'👑'};
