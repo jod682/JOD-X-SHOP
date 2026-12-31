@@ -4532,3 +4532,45 @@ html[data-jod-theme="goldish"] footer#contact{color:#806a43!important;border-col
 html.jod-admin-intro-on #cinematicIntro{display:grid!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
 html.jod-admin-intro-on #cinematicIntro.hide{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 </style>
+
+
+<style id="jod-admin-intro-remove-neon-brand-fix">
+/* Admin only: remove the intro controls and keep the workspace direct. */
+body[class*="route-admin"] #adminExperienceSettings,
+body[class*="route-admin"] [data-admin-intro-link]{display:none!important}
+/* Hamburger: three clear horizontal bars; hide the trigger while the drawer is open. */
+body[class*="route-admin"] .jod-admin-menu-toggle{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;padding:9px!important;font-size:0!important;line-height:0!important}
+body[class*="route-admin"] .jod-admin-menu-toggle span{display:block!important;width:20px!important;height:2px!important;border-radius:3px!important;background:currentColor!important;flex:0 0 2px!important}
+body[class*="route-admin"].jod-admin-menu-open .jod-admin-menu-toggle{visibility:hidden!important;pointer-events:none!important}
+body[class*="route-admin"] .admin-brand-mark{position:relative!important;isolation:isolate!important;overflow:visible!important}
+body[class*="route-admin"] .admin-brand-mark:before{content:"";position:absolute;inset:-5px;border-radius:50%;padding:2px;background:conic-gradient(from 0deg,#21eaff,#8d55ff,#ff4bd8,#21eaff);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:jodAdminNeonOrbit 2.6s linear infinite;filter:drop-shadow(0 0 5px #31eaffaa) drop-shadow(0 0 9px #a855f7aa);pointer-events:none;z-index:-1}
+@keyframes jodAdminNeonOrbit{to{transform:rotate(360deg)}}
+html[data-jod-theme="goldish"] body[class*="route-admin"] .admin-brand-mark:before{background:conic-gradient(from 0deg,#fff4bf,#d5a63f,#fffdf0,#b78325,#fff4bf);filter:drop-shadow(0 0 5px #d5a63faa)}
+@media(prefers-reduced-motion:reduce){body[class*="route-admin"] .admin-brand-mark:before{animation:none!important}}
+</style>
+<script id="jod-admin-intro-permanent-off-and-menu-fix">
+(function(){
+ function apply(){
+  try{localStorage.setItem('jodAdminIntroPreferenceV2','0');localStorage.setItem('jodAdminIntroEnabled','0');}catch(e){}
+  var setting=document.getElementById('adminExperienceSettings');if(setting)setting.remove();
+  document.querySelectorAll('[data-admin-intro-link]').forEach(function(el){el.remove();});
+  var intro=document.getElementById('cinematicIntro');
+  if((location.hash||'').indexOf('#admin')===0){
+   document.documentElement.classList.remove('jod-admin-intro-on');
+   if(intro){intro.classList.add('hide');intro.style.setProperty('display','none','important');intro.style.setProperty('visibility','hidden','important');intro.style.setProperty('pointer-events','none','important');}
+  }
+  var btn=document.getElementById('jodAdminMenuToggle');
+  if(btn){
+   btn.innerHTML='<span></span><span></span><span></span>';
+   btn.setAttribute('aria-label','Open admin menu');
+   btn.addEventListener('click',function(){
+    if(document.body.classList.contains('jod-admin-menu-open')){
+     document.body.classList.remove('jod-admin-menu-open');btn.setAttribute('aria-expanded','false');
+    }
+   },true);
+  }
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();
+ window.addEventListener('hashchange',apply);
+})();
+</script>
