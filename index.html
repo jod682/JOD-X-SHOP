@@ -4603,7 +4603,7 @@ body[class*="route-admin"] #adminOverviewMetrics{margin-bottom:18px!important}
   }else{
    reward.innerHTML='<p>Keep progressing through the ranks. The exclusive reward is available at Grandmaster.</p>';
   }
-  if(key==='grandmaster'){modal.querySelector('#jodRankDetailClaim').onclick=async()=>{const btn=modal.querySelector('#jodRankDetailClaim');const status=modal.querySelector('#jodRankDetailClaimStatus');btn.disabled=true;btn.textContent='SUBMITTING…';try{const api=window.jodNeonClient;if(!api)throw new Error('Database connection is not ready');const r=await api.rpc('claim_grandmaster_reward');if(r.error)throw r.error;btn.textContent='CLAIM REQUEST SUBMITTED';status.textContent='Claim recorded. Activation is pending admin confirmation.';}catch(err){btn.disabled=false;btn.textContent='TRY CLAIM AGAIN';status.textContent=err.message||'Claim failed.';};}
+  if(key==='grandmaster'){modal.querySelector('#jodRankDetailClaim').onclick=async()=>{const btn=modal.querySelector('#jodRankDetailClaim');const status=modal.querySelector('#jodRankDetailClaimStatus');btn.disabled=true;btn.textContent='SUBMITTING…';try{const api=window.jodNeonClient;if(!api)throw new Error('Database connection is not ready');const r=await api.rpc('claim_grandmaster_reward');if(r.error)throw r.error;btn.textContent='CLAIM REQUEST SUBMITTED';status.textContent='Claim recorded. Activation is pending admin confirmation.';}catch(err){btn.disabled=false;btn.textContent='TRY CLAIM AGAIN';status.textContent=err.message||'Claim failed.';}};}
   modal.classList.toggle('grandmaster',key==='grandmaster');modal.classList.add('open');document.body.style.overflow='hidden';
  });
 })();
