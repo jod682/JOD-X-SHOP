@@ -1103,6 +1103,34 @@ html[data-jod-theme="goldish"] header .nav .logo .brand-xshop{
 }
 @media(prefers-reduced-motion:reduce){header .nav .logo .brand-jod,header .nav .logo .brand-xshop{animation:none!important}}
 </style>
+<style id="jod-admin-route-theme-isolation-fix">
+/* Stabilize Admin route visibility and isolate its theme from storefront-wide theme selectors. */
+body.jod-neon-admin-route .admin-wrap{display:block!important;position:relative;z-index:2;width:100%;max-width:none!important;min-height:100svh;box-sizing:border-box}
+body.jod-neon-admin-route .admin-wrap .admin-box{display:block!important;max-width:none!important;min-height:100svh;box-sizing:border-box}
+body.jod-neon-admin-route .admin-wrap #jodNeonAdminGate{display:block!important}
+body.jod-neon-admin-route.jod-neon-admin .admin-wrap #jodNeonAdminGate{display:none!important}
+body.jod-neon-admin-route.jod-neon-admin .admin-wrap .admin-shell{display:grid!important}
+body.jod-neon-admin-route:not(.jod-neon-admin) .admin-wrap .admin-shell,
+body.jod-neon-admin-route:not(.jod-neon-admin) .admin-wrap .admin-head,
+body.jod-neon-admin-route:not(.jod-neon-admin) .admin-wrap .admin-notice{display:none!important}
+body.jod-neon-admin-route .admin-wrap :where(.admin-shell,.admin-sidebar,.admin-workspace,.admin-kpi,.admin-chart-card,.admin-quick-card,.admin-module-grid a,.admin-catalog-card,.admin-row,.admin-product-section){box-sizing:border-box;min-width:0}
+body.jod-neon-admin-route .admin-wrap .admin-workspace{overflow-x:hidden}
+html[data-jod-theme="goldish"] body.jod-neon-admin-route.jod-neon-admin .admin-shell{background:#f7f3e9!important;color:#342b1c!important}
+html[data-jod-theme="goldish"] body.jod-neon-admin-route.jod-neon-admin .admin-sidebar{background:#fffdf7!important;border-color:#e3d5b5!important}
+html[data-jod-theme="goldish"] body.jod-neon-admin-route.jod-neon-admin .admin-workspace{background:#f7f3e9!important;color:#342b1c!important}
+html[data-jod-theme="goldish"] body.jod-neon-admin-route.jod-neon-admin .admin-topbar,
+html[data-jod-theme="goldish"] body.jod-neon-admin-route.jod-neon-admin .admin-module-heading{color:#493817!important;border-color:#e4d6b8!important}
+html[data-jod-theme="goldish"] body.jod-neon-admin-route.jod-neon-admin .admin-kpi,
+html[data-jod-theme="goldish"] body.jod-neon-admin-route.jod-neon-admin .admin-chart-card,
+html[data-jod-theme="goldish"] body.jod-neon-admin-route.jod-neon-admin .admin-quick-card,
+html[data-jod-theme="goldish"] body.jod-neon-admin-route.jod-neon-admin .admin-module-grid a,
+html[data-jod-theme="goldish"] body.jod-neon-admin-route.jod-neon-admin .admin-catalog-card,
+html[data-jod-theme="goldish"] body.jod-neon-admin-route.jod-neon-admin .admin-row{background:linear-gradient(145deg,#fffefa,#f1e8d3)!important;color:#493817!important;border-color:#dfcda5!important;box-shadow:0 4px 14px #9b76251a!important}
+html[data-jod-theme="goldish"] body.jod-neon-admin-route.jod-neon-admin .admin-shell :where(h1,h2,h3,h4,b,strong){color:#493817}
+html[data-jod-theme="goldish"] body.jod-neon-admin-route.jod-neon-admin .admin-shell :where(p,small,label,span){text-shadow:none!important}
+html[data-jod-theme="neon"] body.jod-neon-admin-route.jod-neon-admin .admin-shell{background:#090f19!important;color:#edf4ff!important}
+@media(max-width:700px){body.jod-neon-admin-route.jod-neon-admin .admin-shell{grid-template-columns:minmax(0,1fr)!important}body.jod-neon-admin-route.jod-neon-admin .admin-workspace{width:100%;overflow-x:hidden}}
+</style>
 </head><body><div aria-label="JOD X SHOP cinematic introduction" class="cinematic-intro" id="cinematicIntro"><div class="intro-vignette"></div><div class="intro-light intro-light-a"></div><div class="intro-light intro-light-b"></div><div class="intro-content"><div class="intro-mark">J<span>✦</span></div><div class="intro-kicker">WELCOME TO THE ELITE ARENA</div><div class="intro-title">JOD <span>X SHOP</span></div><div class="intro-line"></div><div class="intro-sub">YOUR GAME. YOUR LEGACY.</div></div><button class="intro-skip" id="skipIntro" type="button">SKIP INTRO <span>↗</span></button><div class="intro-progress"><i></i></div></div><script id="jod-intro-single-safe-controller">
 (function(){var intro=document.getElementById('cinematicIntro'),timer=null;function admin(){return (location.hash||'').toLowerCase().startsWith('#admin');}function close(){if(timer)clearTimeout(timer);timer=null;if(intro){intro.classList.add('hide');intro.style.setProperty('display','none','important');intro.style.setProperty('pointer-events','none','important');intro.style.setProperty('opacity','0','important');intro.style.setProperty('visibility','hidden','important');}}function show(){if(!intro||admin()){close();return;}intro.classList.remove('hide');intro.style.setProperty('display','grid','important');intro.style.removeProperty('pointer-events');intro.style.removeProperty('opacity');intro.style.removeProperty('visibility');if(timer)clearTimeout(timer);timer=setTimeout(close,4200);}show();document.getElementById('skipIntro')?.addEventListener('click',close);window.addEventListener('keydown',e=>{if(e.key==='Escape')close();});window.addEventListener('hashchange',()=>{if(admin())close();});window.jodAdminIntroPreview=show;})();
 </script>
