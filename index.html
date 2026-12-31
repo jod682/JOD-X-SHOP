@@ -4815,6 +4815,55 @@ html[data-jod-theme="goldish"] .jod-rankup-backdrop.grandmaster .jod-rankup-meda
 @media(max-width:520px){#jodLivePodium .rank-card{padding:10px 4px!important}#jodLivePodium .rank-card strong{font-size:clamp(10px,2.6vw,13px)!important}}
 @media(prefers-reduced-motion:reduce){html[data-jod-theme="goldish"] #rank-system .tier-grandmaster,html[data-jod-theme="goldish"] #rank-system .tier-grandmaster:before,html[data-jod-theme="goldish"] .jod-rankup-backdrop.grandmaster *{animation:none!important}}
 </style>
+
+<!-- JOD X SHOP: independent storefront service visibility fallback -->
+<style id="jod-service-sections-final-visibility">
+body.route-diamonds main #shop,
+body.route-likes main #shop,
+body.route-guild-services main #shop{display:block!important;visibility:visible!important;opacity:1!important}
+body.route-diamonds main #shop #diamond-store-area{display:block!important;visibility:visible!important;opacity:1!important}
+body.route-diamonds main #shop #diamond-store-area #diamonds{display:block!important;visibility:visible!important;opacity:1!important}
+body.route-likes main #shop #likes,
+body.route-guild-services main #shop #guild-services{display:block!important;visibility:visible!important;opacity:1!important}
+body.route-diamonds main #shop #diamond-store-area #passes{display:none!important}
+body.route-diamonds main #shop #diamond-store-area.show-membership #diamonds{display:none!important}
+body.route-diamonds main #shop #diamond-store-area.show-membership #passes{display:block!important}
+body.route-diamonds main #shop #diamonds .grid,
+body.route-likes main #shop #likes .grid,
+body.route-guild-services main #shop #guild-services .grid{display:grid!important;visibility:visible!important;opacity:1!important}
+body.route-diamonds main #shop #diamonds .card,
+body.route-likes main #shop #likes .card,
+body.route-guild-services main #shop #guild-services .card{display:block!important;visibility:visible!important;opacity:1!important}
+</style>
+<script id="jod-service-route-final-fallback">
+(function(){
+ function revealService(){
+  var key=(location.hash||'#home').slice(1);
+  if(!['diamonds','likes','guild-services'].includes(key))return;
+  var shop=document.getElementById('shop');
+  if(!shop)return;
+  shop.style.setProperty('display','block','important');
+  var store=document.getElementById('diamond-store-area');
+  if(store)store.style.setProperty('display',key==='diamonds'?'block':'none','important');
+  ['diamonds','likes','guild-services'].forEach(function(id){
+   var section=document.getElementById(id);
+   if(!section)return;
+   var active=id===key;
+   if(id==='diamonds')active=key==='diamonds'&&!store?.classList.contains('show-membership');
+   section.style.setProperty('display',active?'block':'none','important');
+   section.style.setProperty('visibility',active?'visible':'hidden','important');
+   section.setAttribute('aria-hidden',String(!active));
+  });
+  if(key==='diamonds'&&store?.classList.contains('show-membership')){
+   var passes=document.getElementById('passes');
+   if(passes){passes.style.setProperty('display','block','important');passes.style.setProperty('visibility','visible','important');passes.setAttribute('aria-hidden','false');}
+  }
+ }
+ window.addEventListener('hashchange',function(){setTimeout(revealService,0);});
+ document.addEventListener('DOMContentLoaded',revealService);
+ revealService();
+})();
+</script>
 </body></html>
 
 <style id="jod-buy-now-checkout-theme-isolation">
