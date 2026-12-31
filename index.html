@@ -4718,7 +4718,51 @@ html[data-jod-theme="goldish"] .logo .brand-xshop{color:#e7c56f!important;animat
 html[data-jod-theme="goldish"] .intro-title{color:#8b6525!important;text-shadow:0 0 10px #c99a3855!important}
 html[data-jod-theme="goldish"] .intro-title span{background:none!important;background-image:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#d9ad4f!important;-webkit-text-fill-color:#d9ad4f!important;text-shadow:0 0 7px #d9ad4f,0 0 18px #e9c96fbb,0 0 34px #c8952d77!important;animation:jodBrandGold 2.8s ease-in-out infinite!important}
 @media(prefers-reduced-motion:reduce){.logo .brand-letter,.intro-title span{animation:none!important}}
-</style></body></html>
+</style><style id="jod-header-brand-and-admin-route-fix">
+/* Main website header logo only — leave the intro untouched. */
+html[data-jod-theme="neon"] header .nav .logo .brand-jod{
+  color:#a78bfa!important;-webkit-text-fill-color:#a78bfa!important;
+  text-shadow:0 0 7px #a78bfa,0 0 17px #8b5cf6,0 0 30px #7c3aedaa!important;
+  animation:jodHeaderPurpleGlow 2.8s ease-in-out infinite!important;
+}
+html[data-jod-theme="neon"] header .nav .logo .brand-xshop{
+  color:#39eaff!important;-webkit-text-fill-color:#39eaff!important;
+  text-shadow:0 0 7px #39eaff,0 0 18px #00cfff,0 0 34px #00cfffaa!important;
+  animation:jodHeaderCyanGlow 2.8s ease-in-out infinite!important;
+}
+html[data-jod-theme="goldish"] header .nav .logo .brand-jod{
+  color:#a9781e!important;-webkit-text-fill-color:#a9781e!important;
+  text-shadow:0 0 6px #d7ae52,0 0 16px #bd9137aa!important;
+  animation:jodHeaderGoldGlow 3s ease-in-out infinite!important;
+}
+html[data-jod-theme="goldish"] header .nav .logo .brand-xshop{
+  color:#f2c75c!important;-webkit-text-fill-color:#f2c75c!important;
+  text-shadow:0 0 7px #f2c75c,0 0 18px #e5ad32,0 0 34px #c88a18aa!important;
+  animation:jodHeaderGoldGlow 2.8s ease-in-out infinite!important;
+}
+header .nav .logo .brand-gap{color:transparent!important;-webkit-text-fill-color:transparent!important}
+@keyframes jodHeaderPurpleGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35)}}
+@keyframes jodHeaderCyanGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.4)}}
+@keyframes jodHeaderGoldGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35)}}
+
+/* Admin route isolation: only the selected admin screen is visible. */
+body.route-admin #adminHomeGrid{display:block!important}
+body.route-admin #adminTabMain,body.route-admin #adminTabPanels,body.route-admin #adminTabProducts,
+body.route-admin #adminTabSoon,body.route-admin #adminTabDiamonds,body.route-admin #adminTabLikes,
+body.route-admin #adminTabGuild{display:none!important}
+body.route-admin-main #adminHomeGrid,body.route-admin-panels #adminHomeGrid,
+body.route-admin-products #adminHomeGrid,body.route-admin-soon #adminHomeGrid,
+body.route-admin-diamonds #adminHomeGrid,body.route-admin-likes #adminHomeGrid,
+body.route-admin-guild #adminHomeGrid,body.route-admin-icons #adminHomeGrid{display:none!important}
+body.route-admin-main #adminTabMain,body.route-admin-panels #adminTabPanels,
+body.route-admin-products #adminTabProducts,body.route-admin-soon #adminTabSoon,
+body.route-admin-diamonds #adminTabDiamonds,body.route-admin-likes #adminTabLikes,
+body.route-admin-guild #adminTabGuild{display:block!important}
+@media(prefers-reduced-motion:reduce){
+ header .nav .logo .brand-letter{animation:none!important}
+}
+</style>
+</body></html>
 
 <style id="jod-buy-now-checkout-theme-isolation">
 /* Dedicated Buy Now checkout theme isolation: Goldish must not inherit the original Neon payment shell. */
