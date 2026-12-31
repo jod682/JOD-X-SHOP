@@ -4439,6 +4439,61 @@ html[data-jod-theme="goldish"] .tier-reward,html[data-jod-theme="goldish"] .jod-
 .leaderboard-my-rank-float.rank-elite-master{border-color:#63c7d8;background:linear-gradient(110deg,#103445,#151d31 58%,#21163a);box-shadow:0 8px 28px #0009,0 0 16px #39c4d533}
 .leaderboard-my-rank-float.rank-elite-master .float-rank-copy small,.leaderboard-my-rank-float.rank-elite-master .float-rank-copy strong,.leaderboard-my-rank-float.rank-elite-master .float-rank-position{color:#9deafa}
 </style>
+
+<style id="jod-final-ui-polish-20261231">
+/* Smooth, lightweight interactions without changing the established layout. */
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+.btn,.category-chip,.panel-wide-chip,.bottom-nav a,.bottom-nav button,.admin-module-grid a,.admin-side-link,.admin-kpi,.admin-chart-card{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,background-color .22s ease,color .22s ease!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.category-chip,.panel-wide-chip,.bottom-nav a,.bottom-nav button,.admin-module-grid a,.admin-side-link,.admin-kpi,.admin-chart-card{transition:none!important}}
+/* Five home service icons: equal size, only a subtle increase. */
+#shop .category-shortcuts .category-chip .category-icon,
+#shop .panel-wide-chip .category-icon{font-size:46px!important;line-height:1.12!important;min-width:46px!important;min-height:46px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+.bottom-nav .nav-ico{font-size:23px!important;line-height:1.12!important}
+/* Restore the independent original Neon intro and the bright white-gold Goldish intro. */
+html[data-jod-theme="neon"] .cinematic-intro{background:#050810!important;isolation:isolate!important}
+html[data-jod-theme="neon"] .intro-vignette{background:radial-gradient(ellipse at center,#07334b 0,#10182a 34%,#050810 75%)!important;animation:introVignette 4.2s ease both!important}
+html[data-jod-theme="neon"] .intro-light-a{background:#22dfff!important;opacity:.25!important}
+html[data-jod-theme="neon"] .intro-light-b{background:#8b7cff!important;opacity:.25!important}
+html[data-jod-theme="neon"] .intro-mark{background:transparent!important;border-color:#39eaff!important;color:#eaffff!important;box-shadow:0 0 35px #20dfff44,inset 0 0 24px #20dfff22!important}
+html[data-jod-theme="neon"] .intro-kicker{color:#6eeaff!important}
+html[data-jod-theme="neon"] .intro-title{color:#f2fbff!important;text-shadow:0 5px 35px #000,0 0 25px #24dfff55!important}
+html[data-jod-theme="neon"] .intro-title span{background:linear-gradient(100deg,#efffff,#34dcff,#a5a0ff)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important}
+html[data-jod-theme="neon"] .intro-sub{color:#bafaff!important}
+html[data-jod-theme="neon"] .intro-line{background:linear-gradient(90deg,transparent,#25e7ff,#a18cff,transparent)!important}
+html[data-jod-theme="neon"] .intro-skip{background:#0b1b29!important;color:#c9faff!important;border-color:#28dff0!important}
+html[data-jod-theme="neon"] .intro-progress{background:#102434!important}
+html[data-jod-theme="neon"] .intro-progress i{background:linear-gradient(90deg,#22dfff,#8b7cff,#55ffd2)!important}
+html[data-jod-theme="goldish"] .cinematic-intro{background:radial-gradient(ellipse at 50% 45%,#fffdf7 0,#f7edda 52%,#e8d5a8 100%)!important;color:#493516!important}
+html[data-jod-theme="goldish"] .intro-vignette{background:radial-gradient(ellipse at center,#fffdf5 0,#f7e9c6 58%,#e8d39b 100%)!important}
+html[data-jod-theme="goldish"] .intro-light-a{background:#e4bd62!important;opacity:.28!important}
+html[data-jod-theme="goldish"] .intro-light-b{background:#fff!important;opacity:.35!important}
+html[data-jod-theme="goldish"] .intro-mark{background:linear-gradient(145deg,#fffefa,#f0dfb5)!important;border-color:#bd9137!important;color:#986b1d!important;box-shadow:0 0 30px #c69a4d44,inset 0 0 20px #fff!important}
+html[data-jod-theme="goldish"] .intro-kicker,html[data-jod-theme="goldish"] .intro-sub{color:#85621f!important}
+html[data-jod-theme="goldish"] .intro-title{color:#493414!important;text-shadow:0 2px 18px #c9a65c55!important}
+html[data-jod-theme="goldish"] .intro-title span{background:linear-gradient(100deg,#8c641a,#e8c66e,#fff0c1,#a87921)!important;background-size:220% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important}
+html[data-jod-theme="goldish"] .intro-line{background:linear-gradient(90deg,transparent,#b88a2e,#f2dfaa,#b88a2e,transparent)!important}
+html[data-jod-theme="goldish"] .intro-skip{background:#fffaf0!important;color:#75551c!important;border-color:#c8a75e!important}
+html[data-jod-theme="goldish"] .intro-progress{background:#e7d8b5!important}
+html[data-jod-theme="goldish"] .intro-progress i{background:linear-gradient(90deg,#9d711f,#e7c76e,#fff0bf)!important}
+/* Admin: all navigation lives in the three-dot drawer on desktop and mobile. */
+body[class*="route-admin"] .admin-shell{display:block!important;grid-template-columns:minmax(0,1fr)!important;min-height:100svh}
+body[class*="route-admin"] .admin-workspace{width:100%!important;max-width:1680px!important;margin:0 auto!important;min-width:0!important}
+body[class*="route-admin"] .admin-sidebar{position:fixed!important;left:0!important;top:0!important;bottom:0!important;width:min(310px,88vw)!important;height:100dvh!important;max-height:100dvh!important;display:flex!important;overflow-y:auto!important;transform:translateX(-110%)!important;transition:transform .24s ease!important;z-index:140!important;box-shadow:18px 0 55px #0009!important;padding:18px 14px!important}
+body[class*="route-admin"].jod-admin-menu-open .admin-sidebar{transform:translateX(0)!important}
+body[class*="route-admin"].jod-admin-menu-open:after{content:"";position:fixed;inset:0;background:#020711b8;backdrop-filter:blur(3px);z-index:130;pointer-events:auto}
+body[class*="route-admin"] .jod-admin-menu-toggle{display:flex!important;position:relative!important;z-index:150!important;flex:0 0 44px!important;width:44px!important;height:44px!important;align-items:center!important;justify-content:center!important;flex-direction:column!important;gap:4px!important;border:1px solid #2d7890!important;border-radius:13px!important;background:linear-gradient(145deg,#102a3b,#0a1524)!important;color:#eaffff!important;box-shadow:0 0 15px #20dfff22!important}
+body[class*="route-admin"] .jod-admin-menu-toggle span{display:block!important;width:5px!important;height:5px!important;border-radius:50%!important;background:currentColor!important;opacity:1!important}
+html[data-jod-theme="goldish"] body[class*="route-admin"] .jod-admin-menu-toggle{background:linear-gradient(145deg,#fffefa,#ead5a2)!important;border-color:#c9a653!important;color:#76501a!important;box-shadow:0 3px 15px #b78a302e!important}
+body[class*="route-admin"] #adminHomeGrid .admin-module-heading,
+body[class*="route-admin"] #adminHomeGrid .admin-module-grid,
+body[class*="route-admin"] #adminHomeGrid .admin-experience-card,
+body[class*="route-admin"] #adminHomeGrid .admin-recent-card{display:none!important}
+body[class*="route-admin"] #adminHomeGrid{display:block!important}
+body[class*="route-admin"] #adminOverviewMetrics{margin-bottom:18px!important}
+@media(max-width:760px){body[class*="route-admin"] .admin-workspace{padding:13px 11px 34px!important}body[class*="route-admin"] .admin-topbar{flex-wrap:nowrap!important;align-items:center!important;gap:10px!important}body[class*="route-admin"] .admin-top-actions{width:auto!important;flex:1!important;justify-content:flex-end!important}body[class*="route-admin"] .admin-topbar h2{font-size:19px!important}}
+@media(prefers-reduced-motion:reduce){body[class*="route-admin"] .admin-sidebar{transition:none!important}}
+</style>
+
 </body></html>
 
 <style id="jod-buy-now-checkout-theme-isolation">
