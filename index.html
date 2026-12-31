@@ -870,24 +870,23 @@ html[data-jod-theme="goldish"] body[class*="route-admin"] .admin-side-link.is-ac
 </style>
 <script id="jod-admin-drawer-controller">(function(){
 function init(){
- const b=document.getElementById('jodAdminMenuToggle');if(!b)return;
+ const b=document.getElementById('jodAdminMenuToggle');if(!b||b.dataset.jodBound==='1')return;b.dataset.jodBound='1';
  function drawMenu(){b.innerHTML='<span></span><span></span><span></span>';}
- function close(){document.body.classList.remove('jod-admin-menu-open');b.setAttribute('aria-expanded','false');drawMenu();}
+ function close(){document.body.classList.remove('jod-admin-menu-open');b.setAttribute('aria-expanded','false');}
  drawMenu();
- b.addEventListener('click',()=>{const on=document.body.classList.toggle('jod-admin-menu-open');b.setAttribute('aria-expanded',String(on));drawMenu();});
+ b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const on=!document.body.classList.contains('jod-admin-menu-open');document.body.classList.toggle('jod-admin-menu-open',on);b.setAttribute('aria-expanded',String(on));});
  document.addEventListener('click',e=>{if(!document.body.classList.contains('jod-admin-menu-open'))return;if(e.target.closest('.admin-sidebar')||e.target.closest('#jodAdminMenuToggle'))return;close();});
  window.addEventListener('hashchange',close);
  document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
- document.querySelectorAll('[data-admin-view]').forEach(a=>a.addEventListener('click',async e=>{
-  if(!a.hasAttribute('data-admin-view')){close();return;}
-  e.preventDefault();const view=a.dataset.adminView;window.jodAdminCurrentView=view;close();
+ document.addEventListener('click',async e=>{
+  const a=e.target.closest('[data-admin-view]');if(!a)return;
+  e.preventDefault();e.stopPropagation();const view=a.dataset.adminView;window.jodAdminCurrentView=view;close();
   try{
    if(typeof window.jodAdminShowView!=='function'&&typeof window.jodAdminRefresh==='function')await window.jodAdminRefresh();
    if(location.hash!=='#admin-main')location.hash='admin-main';
-   if(typeof window.jodAdminShowView==='function')window.jodAdminShowView(view);
-   else {const host=document.getElementById('jodNeonAdminData');if(host)host.textContent='Admin data initialize হয়নি। Refresh করে আবার চেষ্টা করুন।';}
+   window.jodAdminShowView?.(view);
   }catch(err){console.error('Admin view navigation:',err);}
- }));
+ });
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();</script>
@@ -989,6 +988,12 @@ html[data-jod-theme="goldish"] .jod-guest-rank-prompt span{color:#735a31}
 .checkout-submit{margin-top:8px!important;padding:11px 15px!important}
 #jodCheckout .checkout-wallet-balance a{display:none!important}
 @media(max-width:520px){.checkout-overlay{padding:8px 10px 18px!important}.checkout-panel{padding:13px!important}.checkout-summary{margin:7px 0!important}}
+</style><style id="jod-admin-drawer-stability-and-notifications">
+.jod-admin-menu-toggle{position:relative!important;z-index:130!important;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body.jod-admin-menu-open:after{pointer-events:none!important}
+.admin-notify-badge{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;padding:0 6px;margin-left:auto;border-radius:999px;background:#e74b62;color:#fff;font-size:10px;font-weight:900;line-height:1}
+.admin-notify-badge[hidden]{display:none!important}
+@media(max-width:760px){.admin-sidebar .admin-notify-badge{margin-left:auto;flex:0 0 auto}.admin-side-link{width:100%}}
 </style></head><body><div aria-label="JOD X SHOP cinematic introduction" class="cinematic-intro" id="cinematicIntro"><div class="intro-vignette"></div><div class="intro-light intro-light-a"></div><div class="intro-light intro-light-b"></div><div class="intro-content"><div class="intro-mark">J<span>✦</span></div><div class="intro-kicker">WELCOME TO THE ELITE ARENA</div><div class="intro-title">JOD <span>X SHOP</span></div><div class="intro-line"></div><div class="intro-sub">YOUR GAME. YOUR LEGACY.</div></div><button class="intro-skip" id="skipIntro" type="button">SKIP INTRO <span>↗</span></button><div class="intro-progress"><i></i></div></div><script id="jod-intro-single-safe-controller">
 (function(){var intro=document.getElementById('cinematicIntro'),timer=null;function admin(){return (location.hash||'').toLowerCase().startsWith('#admin');}function close(){if(timer)clearTimeout(timer);timer=null;if(intro){intro.classList.add('hide');intro.style.setProperty('display','none','important');intro.style.setProperty('pointer-events','none','important');intro.style.setProperty('opacity','0','important');intro.style.setProperty('visibility','hidden','important');}}function show(){if(!intro||admin()){close();return;}intro.classList.remove('hide');intro.style.setProperty('display','grid','important');intro.style.removeProperty('pointer-events');intro.style.removeProperty('opacity');intro.style.removeProperty('visibility');if(timer)clearTimeout(timer);timer=setTimeout(close,4600);}show();document.getElementById('skipIntro')?.addEventListener('click',close);window.addEventListener('keydown',e=>{if(e.key==='Escape')close();});window.addEventListener('hashchange',()=>{if(admin())close();});window.jodAdminIntroPreview=show;})();
 </script>
@@ -1203,21 +1208,24 @@ html[data-jod-theme="goldish"] .jod-guest-rank-prompt span{color:#735a31}
 <div class="admin-shell">
 <aside class="admin-sidebar" aria-label="Admin navigation">
 <div class="admin-brand"><span class="admin-brand-mark"><span>✦</span>J</span><div><b>JOD X SHOP</b><small>ADMIN CONSOLE</small></div></div>
+<div class="admin-side-label">QUICK ACCESS</div>
+<a class="admin-side-link" data-admin-view="wallet" href="#admin-main"><span>💳</span> Customer Money Management <b class="admin-notify-badge" data-admin-notify="money" hidden>0</b></a>
+<a class="admin-side-link" data-admin-view="deposits" href="#admin-main"><span>🔔</span> Approval Management <b class="admin-notify-badge" data-admin-notify="approvals" hidden>0</b></a>
 <div class="admin-side-label">OVERVIEW</div>
 <a class="admin-side-link is-active" data-admin-link="admin" href="#admin"><span>▦</span> Dashboard</a>
 <div class="admin-side-label">CUSTOMERS &amp; ORDERS</div>
 <a class="admin-side-link" data-admin-view="customers" href="#admin-main"><span>👥</span> Customer accounts</a>
 <a class="admin-side-link" data-admin-view="support-uid" href="#admin-main"><span>🪪</span> Support UID tools</a>
-<a class="admin-side-link" data-admin-view="orders" href="#admin-main"><span>📦</span> Order management</a>
-<a class="admin-side-link" data-admin-view="deposits" href="#admin-main"><span>৳</span> Deposit approvals</a>
-<a class="admin-side-link" data-admin-view="support" href="#admin-main"><span>💬</span> Support inbox</a>
+<a class="admin-side-link" data-admin-view="orders" href="#admin-main"><span>📦</span> Order management <b class="admin-notify-badge" data-admin-notify="orders" hidden>0</b></a>
+<a class="admin-side-link" data-admin-view="deposits" href="#admin-main"><span>৳</span> Deposit requests <b class="admin-notify-badge" data-admin-notify="deposits" hidden>0</b></a>
+<a class="admin-side-link" data-admin-view="support" href="#admin-main"><span>💬</span> Support inbox <b class="admin-notify-badge" data-admin-notify="support" hidden>0</b></a>
 <div class="admin-side-label">FINANCE &amp; BUSINESS</div>
 <a class="admin-side-link" data-admin-view="wallet" href="#admin-main"><span>💳</span> Wallet control</a>
 <a class="admin-side-link" data-admin-view="resellers" href="#admin-main"><span>🤝</span> Reseller accounts</a>
 <a class="admin-side-link" data-admin-view="coupons" href="#admin-main"><span>🎟️</span> Coupons</a>
 <a class="admin-side-link" data-admin-view="stock" href="#admin-main"><span>🗃️</span> Panel stock</a>
 <a class="admin-side-link" data-admin-view="manual-package" href="#admin-main"><span>🎁</span> Direct package grant</a>
-<a class="admin-side-link" data-admin-view="withdrawals" href="#admin-main"><span>🏦</span> Withdrawal requests</a>
+<a class="admin-side-link" data-admin-view="withdrawals" href="#admin-main"><span>🏦</span> Withdrawal requests <b class="admin-notify-badge" data-admin-notify="withdrawals" hidden>0</b></a>
 <div class="admin-side-label">STORE CONFIGURATION</div>
 <a class="admin-side-link" data-admin-link="admin-panels" href="#admin-panels"><span>🎮</span> Panel catalogue</a>
 <a class="admin-side-link" data-admin-link="admin-diamonds" href="#admin-diamonds"><span>💎</span> Diamond &amp; membership</a>
@@ -1816,7 +1824,7 @@ html[data-jod-theme="goldish"] #jodNeonAdminGate:after{
    jodInstallSupport();jodLoadAccountData();if(admin)jodAdminLoad();
    if(!orderRefreshTimer)orderRefreshTimer=setInterval(()=>{if(currentUser&&location.hash==="#order-vault")jodLoadAccountData();},15000);
    loadCloud();
-   if(admin&&!refreshTimer)refreshTimer=setInterval(()=>{loadCloud();jodAdminLoad();},30000);
+   if(admin&&!refreshTimer)refreshTimer=setInterval(()=>{loadCloud();window.jodAdminRefreshNotifications?.();},15000);
   }else{
    jodStartPresence(null);
    currentProfile=null;remotePanel=null;remoteShop=null;
@@ -2048,7 +2056,21 @@ html[data-jod-theme="goldish"] #jodNeonAdminGate:after{
    if(location.hash==='#admin-main')window.jodAdminShowView(window.jodAdminCurrentView||'customers');
   }catch(e){host.textContent='Admin data load হয়নি: '+e.message;console.error(e);}
  }
- window.jodAdminRefresh=jodAdminLoad;
+ window.jodAdminRefreshNotifications=async function(){
+  if(!admin||!client)return;
+  try{
+   const [dep,ord,sup,wd]=await Promise.all([
+    client.from('wallet_transactions').select('id',{count:'exact',head:true}).eq('transaction_type','deposit').eq('status','pending'),
+    client.from('orders').select('id',{count:'exact',head:true}).in('status',['pending','processing']),
+    client.from('support_messages').select('id',{count:'exact',head:true}).in('status',['open','in_progress']),
+    client.from('withdrawal_requests').select('id',{count:'exact',head:true}).eq('status','pending')
+   ]);
+   const counts={deposits:dep.error?0:(dep.count||0),orders:ord.error?0:(ord.count||0),support:sup.error?0:(sup.count||0),withdrawals:wd.error?0:(wd.count||0)};
+   counts.money=counts.deposits+counts.withdrawals;counts.approvals=counts.money;
+   Object.entries(counts).forEach(([key,n])=>{document.querySelectorAll('[data-admin-notify="'+key+'"]').forEach(el=>{el.textContent=String(n);el.hidden=n===0;});});
+  }catch(err){console.warn('Admin notification refresh failed:',err);}
+ };
+ window.jodAdminRefresh=jodAdminLoad; window.jodAdminRefreshNotifications?.();
  // Do not rebuild the Admin DOM on a timer: that erased inputs and reset the selected view.
  if(window.jodAdminAutoRefreshTimer){clearInterval(window.jodAdminAutoRefreshTimer);window.jodAdminAutoRefreshTimer=null;}
  window.addEventListener('hashchange',()=>{
