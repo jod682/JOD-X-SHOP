@@ -410,6 +410,16 @@ body.route-freefire-tournaments main>#freefire-tournaments{display:block!importa
 #freefire-tournaments .tournament-message h3{color:var(--cyan);margin:8px 0}
 #freefire-tournaments .tournament-message p{margin:10px 0}
 #freefire-tournaments .tournament-message hr{border:0;border-top:1px solid #34506a;margin:20px 0}
+
+/* JOD X SHOP logo: independent per-letter motion, with strictly separated theme glow. */
+.logo{gap:1px!important;letter-spacing:1.2px!important}
+.logo .brand-letter{display:inline-block;animation:jodBrandNeon 2.8s ease-in-out infinite;will-change:filter,text-shadow}
+.logo .brand-letter:nth-of-type(1){animation-delay:0s}.logo .brand-letter:nth-of-type(2){animation-delay:.12s}.logo .brand-letter:nth-of-type(3){animation-delay:.24s}.logo .brand-letter:nth-of-type(5){animation-delay:.36s}.logo .brand-letter:nth-of-type(7){animation-delay:.48s}.logo .brand-letter:nth-of-type(8){animation-delay:.60s}.logo .brand-letter:nth-of-type(9){animation-delay:.72s}.logo .brand-letter:nth-of-type(10){animation-delay:.84s}
+.logo .brand-gap{display:inline-block;width:.24em;animation:none!important;text-shadow:none!important}
+@keyframes jodBrandNeon{0%,100%{filter:brightness(1);text-shadow:0 0 5px #35eaff,0 0 13px #35eaff99,0 0 24px #8b5cff55}50%{filter:brightness(1.35);text-shadow:0 0 8px #fff,0 0 18px #35eaff,0 0 34px #35eaff,0 0 52px #a45cffaa}}
+html[data-jod-theme="goldish"] .logo .brand-letter{color:#b8872e!important;animation:jodBrandGold 2.8s ease-in-out infinite!important}
+html[data-jod-theme="goldish"] .logo .brand-gap{color:transparent!important}
+@keyframes jodBrandGold{0%,100%{filter:brightness(1);text-shadow:0 0 4px #c99a38aa,0 0 12px #d9b65a77,0 0 22px #f4df9a44}50%{filter:brightness(1.3);text-shadow:0 0 6px #fff4c7,0 0 15px #e4bd58,0 0 30px #c8952d,0 0 44px #f6df9a99}}
 </style><style>
 /* JOD X SHOP service layout refinements */
 #shop .category-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 14px}
@@ -1012,7 +1022,7 @@ body.jod-admin-menu-open:after{pointer-events:none!important}
 (function(){var intro=document.getElementById('cinematicIntro'),timer=null;function admin(){return (location.hash||'').toLowerCase().startsWith('#admin');}function close(){if(timer)clearTimeout(timer);timer=null;if(intro){intro.classList.add('hide');intro.style.setProperty('display','none','important');intro.style.setProperty('pointer-events','none','important');intro.style.setProperty('opacity','0','important');intro.style.setProperty('visibility','hidden','important');}}function show(){if(!intro||admin()){close();return;}intro.classList.remove('hide');intro.style.setProperty('display','grid','important');intro.style.removeProperty('pointer-events');intro.style.removeProperty('opacity');intro.style.removeProperty('visibility');if(timer)clearTimeout(timer);timer=setTimeout(close,4200);}show();document.getElementById('skipIntro')?.addEventListener('click',close);window.addEventListener('keydown',e=>{if(e.key==='Escape')close();});window.addEventListener('hashchange',()=>{if(admin())close();});window.jodAdminIntroPreview=show;})();
 </script>
 <header><div class="nav neon-header">
-<div class="logo">JOD <span>X SHOP</span></div>
+<div class="logo" aria-label="JOD X SHOP"><span class="brand-letter">J</span><span class="brand-letter">O</span><span class="brand-letter">D</span><span class="brand-gap"> </span><span class="brand-letter">X</span><span class="brand-gap"> </span><span class="brand-letter">S</span><span class="brand-letter">H</span><span class="brand-letter">O</span><span class="brand-letter">P</span></div>
 <div class="jod-theme-switch" role="group" aria-label="Website theme"><button type="button" data-theme-choice="neon" onclick="jodSetTheme('neon')">NEON</button><span>/</span><button type="button" data-theme-choice="goldish" onclick="jodSetTheme('goldish')">GOLDISH</button></div><div class="header-actions">
 
 <a class="header-wallet" data-route="wallet" href="#wallet"><span class="wallet-icon">◈</span><span class="wallet-text"><b>MY WALLET</b><small>৳ 0.00</small></span></a>
@@ -1779,6 +1789,14 @@ html[data-jod-theme="goldish"] #jodNeonAdminGate:after{
     await client.from('customer_profiles').update({display_name:user.name||null,avatar_url:user.image||null,updated_at:new Date().toISOString()}).eq('user_id',user.id);
     currentProfile.display_name=user.name||null;
    }
+   const incoming=(new URLSearchParams(location.search).get('ref')||'').trim().toUpperCase();
+   if(incoming&&currentProfile?.user_id&&incoming!==String(currentProfile.referral_code||'').toUpperCase()&&!currentProfile.referred_by_code){
+    const referrer=await client.from('customer_profiles').select('user_id').eq('referral_code',incoming).maybeSingle();
+    if(!referrer.error&&referrer.data&&referrer.data.user_id!==user.id){
+     const saved=await client.from('customer_profiles').update({referred_by_code:incoming,updated_at:new Date().toISOString()}).eq('user_id',user.id).is('referred_by_code',null);
+     if(!saved.error)currentProfile.referred_by_code=incoming;
+    }
+   }
   }catch(error){console.warn('Customer profile sync:',error);}
  }
  window.jodNeonSaveProfile=async function(name,phone){
@@ -1830,6 +1848,10 @@ html[data-jod-theme="goldish"] #jodNeonAdminGate:after{
   const heading=document.querySelector('.reference-account .account-user-heading');
   if(user&&heading&&!identity){identity=document.createElement('small');identity.id='jodAccountIdentity';identity.className='jod-account-identity';heading.querySelector('div')?.append(identity);}
   if(identity)identity.textContent=user?(user.email||'Google account'):'';
+  const referralCode=String(currentProfile?.referral_code||'').toUpperCase();
+  const referralCodeView=document.getElementById('accountReferralCodeView');if(referralCodeView)referralCodeView.value=referralCode;
+  const referralLinkView=document.getElementById('accountReferralLinkView');if(referralLinkView)referralLinkView.value=referralCode?location.origin+location.pathname+'?ref='+encodeURIComponent(referralCode)+'#account':'';
+  const incomingReferral=new URLSearchParams(location.search).get('ref');const referralInput=document.getElementById('accountReferral');if(referralInput&&incomingReferral&&!signedIn)referralInput.value=incomingReferral.toUpperCase();
  }
  function setUser(user){
   currentUser=user||null;
