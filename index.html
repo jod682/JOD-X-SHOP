@@ -1031,6 +1031,20 @@ html[data-jod-theme="goldish"] #jodLivePodium .rank-card.first .rank-num,html[da
 html[data-jod-theme="goldish"] #jodLivePodium .rank-card.first strong{color:#172b3d!important;text-shadow:none!important}
 html[data-jod-theme="goldish"] #jodLivePodium .rank-card.first small{color:#526173!important}
 @media(max-width:520px){#jodLivePodium .rank-card.first strong{font-size:clamp(14px,3.8vw,17px)!important}}
+
+<style id="jod-goldish-tournament-contrast-fix">
+/* Goldish tournament page: keep the dark arena card, but restore readable contrast. */
+html[data-jod-theme="goldish"] #freefire-tournaments .tournament-inner{color:#302817!important}
+html[data-jod-theme="goldish"] #freefire-tournaments .tournament-inner .eyebrow{color:#9a711d!important;text-shadow:0 1px 0 #fff8!important}
+html[data-jod-theme="goldish"] #freefire-tournaments .tournament-inner h2{color:#302817!important;text-shadow:none!important}
+html[data-jod-theme="goldish"] #freefire-tournaments .tournament-coming{background:linear-gradient(110deg,#f0dfb2,#fff4d6,#e7d09a)!important;border:1px solid #c8a75e!important;color:#493718!important;box-shadow:0 5px 18px #a17b3022!important}
+html[data-jod-theme="goldish"] #freefire-tournaments .tournament-message{background:linear-gradient(155deg,#14263a 0%,#101c2d 100%)!important;border:1px solid #c7a75f!important;color:#f4ead2!important;box-shadow:0 12px 30px #49371822!important}
+html[data-jod-theme="goldish"] #freefire-tournaments .tournament-message h3{color:#ffe2a0!important;text-shadow:none!important}
+html[data-jod-theme="goldish"] #freefire-tournaments .tournament-message p,
+html[data-jod-theme="goldish"] #freefire-tournaments .tournament-message strong{color:#f4ead2!important;text-shadow:none!important}
+html[data-jod-theme="goldish"] #freefire-tournaments .tournament-message hr{border:0;border-top:1px solid #ffffff2b!important}
+html[data-jod-theme="goldish"] #freefire-tournaments .tournament-inner>.btn{background:linear-gradient(145deg,#fffdf6,#ead7a8)!important;color:#674b19!important;border:1px solid #c9a75c!important;box-shadow:0 4px 14px #9b762b22!important}
+</style>
 </style>
 </head><body><div aria-label="JOD X SHOP cinematic introduction" class="cinematic-intro" id="cinematicIntro"><div class="intro-vignette"></div><div class="intro-light intro-light-a"></div><div class="intro-light intro-light-b"></div><div class="intro-content"><div class="intro-mark">J<span>✦</span></div><div class="intro-kicker">WELCOME TO THE ELITE ARENA</div><div class="intro-title">JOD <span>X SHOP</span></div><div class="intro-line"></div><div class="intro-sub">YOUR GAME. YOUR LEGACY.</div></div><button class="intro-skip" id="skipIntro" type="button">SKIP INTRO <span>↗</span></button><div class="intro-progress"><i></i></div></div><script id="jod-intro-single-safe-controller">
 (function(){var intro=document.getElementById('cinematicIntro'),timer=null;function admin(){return (location.hash||'').toLowerCase().startsWith('#admin');}function close(){if(timer)clearTimeout(timer);timer=null;if(intro){intro.classList.add('hide');intro.style.setProperty('display','none','important');intro.style.setProperty('pointer-events','none','important');intro.style.setProperty('opacity','0','important');intro.style.setProperty('visibility','hidden','important');}}function show(){if(!intro||admin()){close();return;}intro.classList.remove('hide');intro.style.setProperty('display','grid','important');intro.style.removeProperty('pointer-events');intro.style.removeProperty('opacity');intro.style.removeProperty('visibility');if(timer)clearTimeout(timer);timer=setTimeout(close,4200);}show();document.getElementById('skipIntro')?.addEventListener('click',close);window.addEventListener('keydown',e=>{if(e.key==='Escape')close();});window.addEventListener('hashchange',()=>{if(admin())close();});window.jodAdminIntroPreview=show;})();
