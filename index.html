@@ -867,6 +867,10 @@ html[data-jod-theme="goldish"] body[class*="route-admin"] .admin-sidebar,html[da
 html[data-jod-theme="goldish"] body[class*="route-admin"] .admin-kpi,html[data-jod-theme="goldish"] body[class*="route-admin"] .admin-chart-card,html[data-jod-theme="goldish"] body[class*="route-admin"] .admin-quick-card,html[data-jod-theme="goldish"] body[class*="route-admin"] .admin-catalog-card,html[data-jod-theme="goldish"] body[class*="route-admin"] .admin-layout-preview-card{background:linear-gradient(145deg,#fffdf7,#f4e7c8)!important;border-color:#d7b96d!important;color:#493512!important}
 html[data-jod-theme="goldish"] body[class*="route-admin"] .admin-side-link{color:#725521!important}
 html[data-jod-theme="goldish"] body[class*="route-admin"] .admin-side-link.is-active{background:#f4e4b9!important;color:#493512!important;border-color:#cba64e!important}
+
+/* Keep the operator console visually separate: no storefront navigation from admin UI. */
+body.jod-neon-admin-route .admin-head a[href="#shop"],body.jod-neon-admin-route .admin-topbar a[href="#shop"],body.jod-neon-admin-route .admin-sidebar a[href="#shop"],body.jod-neon-admin-route .admin-page-top a[href="#shop"]{display:none!important}
+body.jod-neon-admin-route #adminOverviewMetrics .admin-kpi[data-private="wallet"]{display:none!important}
 </style>
 <script id="jod-admin-drawer-controller">(function(){
 function init(){
@@ -1203,7 +1207,7 @@ body.jod-admin-menu-open:after{pointer-events:none!important}
   </div>
 </section>
 </main><section class="admin-wrap" id="admin"><div class="admin-box">
-<div class="admin-head"><div><div class="eyebrow">JOD X 999 STYLE • JOD X SHOP CONTROL CENTER</div><h2>ADMIN PANEL</h2><p class="admin-help">এক জায়গা থেকে ইউজার, ওয়ালেট, প্যানেল, Like ও Diamond package পরিচালনা করুন।</p></div><a class="btn secondary" href="#shop">← BACK TO SHOP</a></div>
+<div class="admin-head"><div><div class="eyebrow">JOD X 999 STYLE • JOD X SHOP CONTROL CENTER</div><h2>ADMIN PANEL</h2><p class="admin-help">এক জায়গা থেকে ইউজার, ওয়ালেট, প্যানেল, Like ও Diamond package পরিচালনা করুন।</p></div></div>
 <div class="admin-notice">Neon Cloud Admin: Orders, Wallet, Support, Users, Reseller, Coupons ও Stock secure admin login দিয়ে পরিচালিত হয়।</div>
 <div class="admin-shell">
 <aside class="admin-sidebar" aria-label="Admin navigation">
@@ -1235,12 +1239,12 @@ body.jod-admin-menu-open:after{pointer-events:none!important}
 <div class="admin-side-label">SYSTEM</div>
 <a class="admin-side-link" href="#admin" data-admin-intro-link><span>✨</span> Intro &amp; appearance</a>
 <a class="admin-side-link" data-admin-link="admin-soon" href="#admin-soon"><span>📊</span> Reports &amp; audit</a>
-<a class="admin-side-link" href="#shop"><span>↗</span> View storefront</a>
+
 
 <div class="admin-sidebar-foot"><i></i> Secure admin session</div>
 </aside>
 <div class="admin-workspace">
-<div class="admin-topbar"><button type="button" class="jod-admin-menu-toggle" id="jodAdminMenuToggle" aria-label="Open admin menu" aria-expanded="false">⋮</button><div><small>JOD X SHOP / CONTROL CENTER</small><h2 id="adminPageHeading">Overview</h2></div><div class="admin-top-actions"><div class="jod-theme-switch admin-theme-switch" role="group" aria-label="Admin theme"><button type="button" data-theme-choice="neon" onclick="jodSetTheme('neon')">NEON</button><span>/</span><button type="button" data-theme-choice="goldish" onclick="jodSetTheme('goldish')">GOLDISH</button></div><span class="admin-session-pill"><i></i> ADMIN SESSION</span><a class="btn secondary" href="#shop">View store ↗</a></div></div>
+<div class="admin-topbar"><button type="button" class="jod-admin-menu-toggle" id="jodAdminMenuToggle" aria-label="Open admin menu" aria-expanded="false">⋮</button><div><small>JOD X SHOP / CONTROL CENTER</small><h2 id="adminPageHeading">Overview</h2></div><div class="admin-top-actions"><div class="jod-theme-switch admin-theme-switch" role="group" aria-label="Admin theme"><button type="button" data-theme-choice="neon" onclick="jodSetTheme('neon')">NEON</button><span>/</span><button type="button" data-theme-choice="goldish" onclick="jodSetTheme('goldish')">GOLDISH</button></div><span class="admin-session-pill"><i></i> ADMIN SESSION</span></div></div>
 <div class="admin-home-grid" id="adminHomeGrid">
 <div class="admin-welcome"><div><span class="admin-kicker">BUSINESS OVERVIEW</span><h3>Store performance</h3><p>অর্ডার, কাস্টমার, ওয়ালেট এবং সার্ভিস ম্যানেজমেন্ট এক জায়গায়।</p></div><button class="btn secondary" type="button" onclick="window.jodAdminRefresh&amp;&amp;window.jodAdminRefresh()">↻ Refresh overview</button></div>
 <div class="admin-kpi-grid" id="adminOverviewMetrics"><div class="admin-kpi"><small>ORDERS LOADING</small><strong>—</strong><span>Recent records</span></div><div class="admin-kpi"><small>CUSTOMERS</small><strong>—</strong><span>Recent records</span></div><div class="admin-kpi"><small>PENDING DEPOSITS</small><strong>—</strong><span>Awaiting review</span></div><div class="admin-kpi"><small>WALLET BALANCE</small><strong>—</strong><span>Loaded accounts</span></div></div>
@@ -1545,6 +1549,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeJodCheckout();}
  function fmt(n){return '৳'+Number(n||0).toLocaleString('en-BD',{maximumFractionDigits:2});}
  function monthStart(){const d=new Date();return new Date(d.getFullYear(),d.getMonth(),1).toISOString();}
  function showRankUp(rank,oldRank,userId){
+  /* Admin actions must never display a customer's rank-up celebration to the operator. */
+  if(document.body.classList.contains('jod-neon-admin')||document.body.classList.contains('jod-neon-admin-route'))return;
   const grand=rank===8;
   if(document.documentElement.dataset.jodTheme==='goldish'&&!grand)return;let modal=document.getElementById('jodRankUpModal');
   if(!modal){modal=document.createElement('div');modal.id='jodRankUpModal';modal.className='jod-rankup-backdrop';modal.innerHTML='<section class="jod-rankup-card" role="dialog" aria-modal="true" aria-labelledby="jodRankUpTitle"><div class="jod-rankup-sparkles" aria-hidden="true">✦　✧　✦</div><div class="jod-rankup-medal" id="jodRankUpMedal"></div><div class="jod-rankup-kicker" id="jodRankUpKicker">RANK UP</div><h2 id="jodRankUpTitle">BRONZE</h2><p id="jodRankUpText">Your rank has been updated.</p><button type="button" id="jodRankUpClose">CONTINUE</button></section>';document.body.append(modal);modal.querySelector('#jodRankUpClose').onclick=()=>modal.classList.remove('open');modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open');});}
@@ -1908,7 +1914,7 @@ html[data-jod-theme="goldish"] #jodNeonAdminGate:after{
      const orderRows=orders.data||[], userRows=users.data||[], txRows=tx.data||[], walletRows=wallets.data||[];
      const walletTotal=walletRows.reduce((sum,w)=>sum+Number(w.balance||0),0);
      const money=jodFmt(walletTotal);
-     const completedRevenue=orderRows.filter(o=>o.status==='completed').reduce((n,o)=>n+Number(o.amount||0),0);const pendingOrders=orderRows.filter(o=>['pending','processing'].includes(String(o.status||'').toLowerCase())).length;const openTickets=(support.data||[]).filter(m=>['open','in_progress'].includes(String(m.status||'').toLowerCase())).length;const cards=[['মোট অর্ডার',allOrdersCount.count??0,'সব সময়ের মোট অর্ডার'],['আজকের অর্ডার',todayOrdersCount.count??0,'আজ রাত ১২টা থেকে'],['Pending / Processing',pendingOrders,'সর্বশেষ ১,০০০ অর্ডার'],['মোট কাস্টমার',allCustomersCount.count??0,'Neon প্রোফাইল'],['অপেক্ষমাণ ডিপোজিট',pendingDepositsCount.count??0,'রিভিউ বাকি'],['Completed sales',jodFmt(completedRevenue),'সর্বশেষ ১,০০০ অর্ডার'],['মোট ওয়ালেট ব্যালেন্স',money,'সর্বশেষ ১,০০০ অ্যাকাউন্ট'],['Open support tickets',openTickets,'সর্বশেষ ১০০ মেসেজ']];
+     const completedRevenue=orderRows.filter(o=>o.status==='completed').reduce((n,o)=>n+Number(o.amount||0),0);const pendingOrders=orderRows.filter(o=>['pending','processing'].includes(String(o.status||'').toLowerCase())).length;const openTickets=(support.data||[]).filter(m=>['open','in_progress'].includes(String(m.status||'').toLowerCase())).length;const cards=[['মোট অর্ডার',allOrdersCount.count??0,'সব সময়ের মোট অর্ডার'],['আজকের অর্ডার',todayOrdersCount.count??0,'আজ রাত ১২টা থেকে'],['Pending / Processing',pendingOrders,'সর্বশেষ ১,০০০ অর্ডার'],['মোট কাস্টমার',allCustomersCount.count??0,'Neon প্রোফাইল'],['অপেক্ষমাণ ডিপোজিট',pendingDepositsCount.count??0,'রিভিউ বাকি'],['Completed sales',jodFmt(completedRevenue),'সর্বশেষ ১,০০০ অর্ডার'],['Open support tickets',openTickets,'সর্বশেষ ১০০ মেসেজ']];
      metricHost.textContent='';
      cards.forEach(([label,value,sub])=>{const card=document.createElement('div');card.className='admin-kpi';const small=document.createElement('small');small.textContent=label;const strong=document.createElement('strong');strong.textContent=String(value);const span=document.createElement('span');span.textContent=sub;card.append(small,strong,span);metricHost.append(card);});
      const chart=document.getElementById('adminOrdersChart');
