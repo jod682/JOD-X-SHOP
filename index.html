@@ -5126,3 +5126,28 @@ html[data-jod-theme="goldish"] #jodLivePodium .rank-card.third{
 #jodLivePodium .rank-card .rank-emblem{display:grid!important;place-items:center!important;min-height:45px!important;margin:2px 0 7px!important;font-size:38px!important;line-height:1.1!important;filter:drop-shadow(0 0 8px #71dcff55)!important}
 #jodLivePodium .rank-card.first .rank-emblem{font-size:48px!important;min-height:54px!important}
 </style>
+<style id="jod-service-pages-recovery-v2">
+body.route-diamonds main>#shop,body.route-likes main>#shop,body.route-guild-services main>#shop{display:block!important}
+body.route-diamonds main>#shop #diamond-store-area{display:block!important}
+body.route-diamonds main>#shop #diamonds,body.route-likes main>#shop #likes,body.route-guild-services main>#shop #guild-services{display:block!important;visibility:visible!important;opacity:1!important;height:auto!important;overflow:visible!important}
+body.route-diamonds main>#shop #diamonds .grid,body.route-likes main>#shop #likes .grid,body.route-guild-services main>#shop #guild-services .grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr))!important;gap:16px!important;visibility:visible!important;opacity:1!important;height:auto!important}
+body.route-diamonds main>#shop #diamonds .card,body.route-likes main>#shop #likes .card,body.route-guild-services main>#shop #guild-services .card{display:block!important;visibility:visible!important;opacity:1!important;height:auto!important;min-height:0!important}
+body.route-diamonds main>#shop #passes{display:none!important}
+body.route-likes main>#shop #likes .custom-likes-box{display:block!important}
+
+/* Grandmaster celebration: same complete rainbow treatment in Neon and Goldish. */
+html[data-jod-theme] .jod-rankup-backdrop.grandmaster{background:radial-gradient(ellipse at 50% 42%,rgba(83,53,132,.42),rgba(8,12,25,.94) 55%,rgba(2,4,10,.98))!important}
+html[data-jod-theme] .jod-rankup-backdrop.grandmaster .jod-rankup-card{position:relative!important;isolation:isolate!important;overflow:hidden!important;background:linear-gradient(145deg,#111827f7,#101321f7)!important;border:2px solid transparent!important;background-clip:padding-box!important;box-shadow:0 0 38px #ff62bb55,0 0 72px #8b5cff44,0 22px 80px #000b!important;animation:jodRankPop .4s ease,jodGrandGlow 2s ease-in-out infinite alternate!important}
+html[data-jod-theme] .jod-rankup-backdrop.grandmaster .jod-rankup-card:before{content:""!important;position:absolute!important;inset:0!important;padding:2px!important;border-radius:22px!important;background:linear-gradient(115deg,#ff4c9a,#ffd45b,#64f7d0,#55aaff,#c47aff,#ff4c9a)!important;background-size:320% 100%!important;z-index:2!important;pointer-events:none!important;animation:jodGrandRainbowBorder 4s linear infinite!important}
+html[data-jod-theme] .jod-rankup-backdrop.grandmaster .jod-rankup-kicker,html[data-jod-theme] .jod-rankup-backdrop.grandmaster .jod-rankup-card h2{background:linear-gradient(90deg,#ff72ae,#ffe17b,#71f4d0,#8abaff,#d18bff,#ff72ae)!important;background-size:260% 100%!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important;animation:gmRainbowTitle 4s linear infinite!important}
+html[data-jod-theme] .jod-rankup-backdrop.grandmaster .jod-rankup-medal{filter:drop-shadow(0 0 20px #d68cff)!important;animation:jodMedalIn .7s ease,jodGrandMedal 2.2s ease-in-out infinite alternate!important}
+html[data-jod-theme] .jod-rankup-backdrop.grandmaster .jod-rankup-sparkles{color:#ffe7a3!important;text-shadow:0 0 12px #ff72ae,0 0 22px #65eaff!important;animation:gmSparklePulse 1.6s ease-in-out infinite alternate!important}
+@keyframes jodGrandRainbowBorder{to{background-position:320% 0}}@keyframes gmRainbowTitle{to{background-position:260% 0}}@keyframes gmSparklePulse{from{opacity:.65;filter:brightness(1)}to{opacity:1;filter:brightness(1.6)}}
+
+/* Goldish hero: pearl champagne + soft ivory + pale gold, not plain white. */
+html[data-jod-theme="goldish"] .hero{background:radial-gradient(ellipse at 12% 0%,#fff7dc 0%,transparent 44%),linear-gradient(135deg,#fffefa 0%,#f7f0df 48%,#e9d9b8 100%)!important;border:1px solid #dec78f!important;color:#4d3b20!important;box-shadow:0 14px 38px #9b76251f,inset 0 1px #fff!important}
+html[data-jod-theme="goldish"] .hero h1,html[data-jod-theme="goldish"] .hero h2{color:#72511c!important;text-shadow:0 2px 12px #d7b66a33!important}
+html[data-jod-theme="goldish"] .hero p{color:#76664a!important}
+html[data-jod-theme="goldish"] .extra-panel .panel-inner,html[data-jod-theme="goldish"] .rank-detail-page .panel-inner{background:linear-gradient(145deg,#fffefa 0%,#f8f1e2 55%,#eee0c1 100%)!important;border-color:#ddc58f!important;color:#4d3b20!important}
+@media(prefers-reduced-motion:reduce){html[data-jod-theme] .jod-rankup-backdrop.grandmaster *,html[data-jod-theme="goldish"] .hero{animation:none!important}}
+</style>
