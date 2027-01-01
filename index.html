@@ -4871,7 +4871,7 @@ body[class*="route-admin"] #adminOverviewMetrics{margin-bottom:18px!important}
   const button=e.target.closest('[data-rank-detail]');if(!button)return;
   const key=button.getAttribute('data-rank-detail'),item=data[key];if(!item)return;
   const modal=ensure();
-  modal.querySelector('#jodRankDetailMedal').textContent=item[0];
+  const medalNode=modal.querySelector('#jodRankDetailMedal');if(key==='grandmaster'){medalNode.innerHTML='<svg class="jod-grandmaster-crown" viewBox="0 0 190 145" role="img" aria-label="Jeweled Grandmaster crown"><defs><linearGradient id="jodGmCrownGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff8bd"/><stop offset=".3" stop-color="#ffd34f"/><stop offset=".62" stop-color="#b86b16"/><stop offset=".85" stop-color="#ffe68a"/><stop offset="1" stop-color="#8c4b13"/></linearGradient></defs><path d="M18 43 L48 65 L65 13 L94 58 L126 13 L143 65 L174 43 L158 116 Q95 137 32 116Z" fill="url(#jodGmCrownGold)" stroke="#fff0a6" stroke-width="5" stroke-linejoin="round"/><path d="M31 105 Q95 124 159 105 L154 122 Q95 141 36 122Z" fill="#e5ad38" stroke="#8d5618" stroke-width="3"/><g stroke="#fff" stroke-width="1.5"><path d="M65 14l9 12-9 12-9-12Z" fill="#ff4f92"/><path d="M126 14l9 12-9 12-9-12Z" fill="#54eaff"/><path d="M94 55l12 14-12 14-12-14Z" fill="#b88cff"/><circle cx="48" cy="64" r="7" fill="#55f0bc"/><circle cx="143" cy="64" r="7" fill="#ff9c43"/><circle cx="74" cy="105" r="6" fill="#66c8ff"/><circle cx="116" cy="105" r="6" fill="#ff6bc5"/><circle cx="95" cy="112" r="7" fill="#ffe86b"/></g></svg>';}else{medalNode.textContent=item[0];}
   modal.querySelector('#jodRankDetailTitle').textContent=item[1];
   modal.querySelector('#jodRankDetailThreshold').textContent='Lifetime eligible purchase / top-up: '+item[2];
   const reward=modal.querySelector('#jodRankDetailReward');
@@ -5121,7 +5121,7 @@ body.route-guild-services main #shop #guild-services .card{display:block!importa
   modal.classList.toggle('grandmaster',key==='grandmaster');
   const titleNode=modal.querySelector('#jodRankDetailTitle'),medalNode=modal.querySelector('#jodRankDetailMedal'),threshold=modal.querySelector('#jodRankDetailThreshold'),reward=modal.querySelector('#jodRankDetailReward');
   if(titleNode)titleNode.textContent=title.toUpperCase();
-  if(medalNode)medalNode.textContent=medal;
+  if(medalNode){if(key==='grandmaster'){const crown=document.querySelector('#jodRankUpMedal .gm-crown-art');if(crown)medalNode.innerHTML=crown.outerHTML;else medalNode.innerHTML='<svg class="jod-grandmaster-crown" viewBox="0 0 190 145" role="img" aria-label="Jeweled Grandmaster crown"><defs><linearGradient id="jodGmCrownGold2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff8bd"/><stop offset=".3" stop-color="#ffd34f"/><stop offset=".62" stop-color="#b86b16"/><stop offset=".85" stop-color="#ffe68a"/><stop offset="1" stop-color="#8c4b13"/></linearGradient></defs><path d="M18 43 L48 65 L65 13 L94 58 L126 13 L143 65 L174 43 L158 116 Q95 137 32 116Z" fill="url(#jodGmCrownGold2)" stroke="#fff0a6" stroke-width="5" stroke-linejoin="round"/><path d="M31 105 Q95 124 159 105 L154 122 Q95 141 36 122Z" fill="#e5ad38" stroke="#8d5618" stroke-width="3"/><g stroke="#fff" stroke-width="1.5"><path d="M65 14l9 12-9 12-9-12Z" fill="#ff4f92"/><path d="M126 14l9 12-9 12-9-12Z" fill="#54eaff"/><path d="M94 55l12 14-12 14-12-14Z" fill="#b88cff"/><circle cx="48" cy="64" r="7" fill="#55f0bc"/><circle cx="143" cy="64" r="7" fill="#ff9c43"/><circle cx="74" cy="105" r="6" fill="#66c8ff"/><circle cx="116" cy="105" r="6" fill="#ff6bc5"/><circle cx="95" cy="112" r="7" fill="#ffe86b"/></g></svg>';}else medalNode.textContent=medal;}
   if(threshold)threshold.textContent=spend;
   if(reward){
    reward.innerHTML='<div class="jod-rank-reward-copy"><strong>YOUR JOD X SHOP RANK PROFILE</strong><div class="jod-my-rank-identity"><span>FULL ACCOUNT ID</span><b></b><span>SUPPORT UID</span><b></b></div></div>';
@@ -5246,6 +5246,75 @@ html[data-jod-theme="goldish"] #top200List .rank-place-10{
 }
 @media(prefers-reduced-motion:reduce){
   #jodLivePodium .rank-card,#top200List .rank-row{animation:none!important}
+}
+</style>
+
+<style id="jod-rank-system-overlap-and-grandmaster-restoration">
+/* Rank-system My Rank is an in-flow card, not a second fixed footer. */
+body.route-rank-system #rankSystemMyRank{
+  position:relative!important;inset:auto!important;left:auto!important;right:auto!important;
+  bottom:auto!important;top:auto!important;transform:none!important;
+  display:flex!important;width:100%!important;max-width:100%!important;
+  margin:22px 0 8px!important;box-sizing:border-box!important;z-index:1!important;
+}
+body.route-rank-system #rankSystemMyRank .jod-guest-rank-prompt{display:none!important}
+body.route-rank-system #rankSystemMyRank .float-rank-copy{min-width:0!important}
+body.route-rank-system #rankSystemMyRank .float-rank-copy span{white-space:normal!important;overflow-wrap:anywhere!important}
+/* Restore a clearly visible rainbow sweep and glow on the Grandmaster tier. */
+.rank-tier.tier-grandmaster{position:relative!important;isolation:isolate!important;overflow:hidden!important}
+.rank-tier.tier-grandmaster:before{
+  content:""!important;position:absolute!important;inset:0!important;z-index:0!important;
+  border-radius:inherit!important;pointer-events:none!important;
+  background:linear-gradient(105deg,#ffd76a 0%,#ff79c8 22%,#9a7bff 43%,#55eaff 63%,#65f0ba 80%,#ffd76a 100%)!important;
+  background-size:300% 100%!important;opacity:.30!important;filter:none!important;
+  animation:grandmasterShine 3.2s linear infinite!important;
+}
+.rank-tier.tier-grandmaster:after{
+  content:""!important;position:absolute!important;inset:0!important;z-index:0!important;
+  pointer-events:none!important;border-radius:inherit!important;
+  background:linear-gradient(110deg,transparent 15%,#fff9 48%,transparent 78%)!important;
+  transform:translateX(-140%)!important;animation:grandmasterCardSweep 3.8s ease-in-out infinite!important;
+}
+.rank-tier.tier-grandmaster>*{position:relative!important;z-index:1!important}
+@keyframes grandmasterCardSweep{0%,48%{transform:translateX(-140%)}82%,100%{transform:translateX(140%)}}
+.rank-tier.tier-grandmaster .tier-medal{font-size:39px!important;filter:drop-shadow(0 0 9px #ffd45a)!important;animation:grandmasterCrownFloat 2.2s ease-in-out infinite!important}
+@keyframes grandmasterCrownFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.06)}}
+/* The My Rank Grandmaster popup uses the same rainbow treatment and jeweled crown. */
+#jodRankDetailModal.grandmaster .jod-rank-detail-card{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  background:radial-gradient(circle at 50% 38%,#5b347d 0,#17152d 42%,#050711 80%)!important;
+  border:1px solid #f7d66e!important;
+  box-shadow:inset 0 0 70px #a04cff22,0 0 45px #f7d66e55!important;
+}
+#jodRankDetailModal.grandmaster .jod-rank-detail-card:before{
+  content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;
+  pointer-events:none!important;opacity:.28!important;
+  background:linear-gradient(115deg,#ffd76a,#ff79c8,#8d7aff,#55eaff,#65f0ba,#ffd76a)!important;
+  background-size:350% 100%!important;animation:grandmasterShine 3s linear infinite!important;
+}
+#jodRankDetailModal.grandmaster .jod-rank-detail-medal{
+  display:grid!important;place-items:center!important;
+  width:min(220px,52vw)!important;height:min(170px,40vw)!important;
+  margin:0 auto 10px!important;font-size:clamp(100px,22vw,170px)!important;
+  animation:jodGrandMedal 1.8s ease-in-out infinite alternate!important;
+}
+#jodRankDetailModal.grandmaster .jod-grandmaster-crown,
+#jodRankDetailModal.grandmaster .gm-crown-art{
+  display:block!important;width:100%!important;height:100%!important;overflow:visible!important;
+  filter:drop-shadow(0 0 14px #ffd45a) drop-shadow(0 0 26px #d85bff88)!important;
+}
+#jodRankDetailModal.grandmaster .jod-rank-detail-card h2{
+  background:linear-gradient(90deg,#ff72ae,#ffe17b,#71f4d0,#8abaff,#d18bff)!important;
+  background-size:250% 100%!important;background-clip:text!important;color:transparent!important;
+  animation:grandmasterShine 3s linear infinite!important;
+}
+html[data-jod-theme="goldish"] .rank-tier.tier-grandmaster:before,
+html[data-jod-theme="goldish"] #jodRankDetailModal.grandmaster .jod-rank-detail-card:before{opacity:.24!important}
+@media(prefers-reduced-motion:reduce){
+ .rank-tier.tier-grandmaster:before,.rank-tier.tier-grandmaster:after,
+ .rank-tier.tier-grandmaster .tier-medal,
+ #jodRankDetailModal.grandmaster .jod-rank-detail-medal,
+ #jodRankDetailModal.grandmaster .jod-rank-detail-card h2{animation:none!important}
 }
 </style>
 </body></html>
