@@ -1782,6 +1782,8 @@ applyShopAdmin();
 const adminSearch=document.getElementById('adminSearch');if(adminSearch)adminSearch.addEventListener('input',()=>renderAdminRows(adminSearch.value));
 const adminReset=document.getElementById('adminReset');if(adminReset)adminReset.addEventListener('click',()=>{if(confirm('সব লোকাল অ্যাডমিন পরিবর্তন মুছে ডিফল্ট সেটিংসে ফিরবেন?')){localStorage.removeItem(PANEL_STATUS_KEY);Object.keys(panelStatus).forEach(k=>delete panelStatus[k]);renderPanelCatalog();renderAdminRows();}});
 window.addEventListener('hashchange',route);document.addEventListener('DOMContentLoaded',route);route();
+/* Reliable mobile Leaderboard navigation fallback, adapted from the earlier stable route flow. */
+document.addEventListener('click',function(e){const link=e.target.closest('.bottom-nav a[data-route="leaderboard"]');if(!link)return;e.preventDefault();if(location.hash!=='#leaderboard')location.hash='#leaderboard';setTimeout(()=>{if(location.hash==='#leaderboard'){route();const page=document.getElementById('leaderboard');if(page)page.style.setProperty('display','block','important');if(typeof window.jodRenderLiveRanks==='function')window.jodRenderLiveRanks(null,null);}},0);},true);
 
 const source=document.getElementById('gravityToggle'),target=document.getElementById('settingsGravity');
 function syncGravity(){if(target)target.setAttribute('aria-pressed',String(document.body.classList.contains('gravity-mode')));if(source)source.setAttribute('aria-pressed',String(document.body.classList.contains('gravity-mode')))}
