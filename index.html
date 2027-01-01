@@ -5477,6 +5477,26 @@ body.jod-customer-authenticated:not(.route-rank-system) #rankSystemMyRank{displa
  #rankSystemMyRank{bottom:calc(88px + env(safe-area-inset-bottom))!important;padding:10px 12px!important;min-height:62px!important}
 }
 </style>
+
+<!-- Temporary isolation: remove only the Leaderboard's My Rank detail popup. -->
+<style id="jod-disable-leaderboard-my-rank-popup">
+#jodRankDetailModal,
+.jod-rank-detail-backdrop{display:none!important;visibility:hidden!important;pointer-events:none!important}
+</style>
+<script id="jod-disable-leaderboard-my-rank-popup-script">
+(function(){
+  function removeLeaderboardRankPopup(){
+    document.querySelectorAll('#jodRankDetailModal,.jod-rank-detail-backdrop').forEach(function(node){
+      if(node && node.parentNode) node.parentNode.removeChild(node);
+    });
+    document.body.classList.remove('rank-detail-open','jod-rank-detail-open');
+    document.documentElement.classList.remove('rank-detail-open','jod-rank-detail-open');
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',removeLeaderboardRankPopup,{once:true});
+  else removeLeaderboardRankPopup();
+  new MutationObserver(removeLeaderboardRankPopup).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
 </body></html>
 
 <style id="jod-buy-now-checkout-theme-isolation">
