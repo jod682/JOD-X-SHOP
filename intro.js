@@ -9,7 +9,7 @@
   if (!intro) return;
 
   var skipButton = document.getElementById("skipIntro");
-  var finished = false;
+  var finished = !!window.__jodIntroWasClosed;
   var closing = false;
   var autoTimer = 0;
   var closeTimer = 0;
@@ -24,6 +24,7 @@
   function announceClosed() {
     if (finished) return;
     finished = true;
+    window.__jodIntroWasClosed = true;
     clearTimers();
     intro.style.setProperty("display", "none", "important");
     intro.style.setProperty("pointer-events", "none", "important");
@@ -54,6 +55,11 @@
     }
     closeIntro(true);
   }
+
+  window.jodIntroSkipNow = skipIntro;
+  window.__jodIntroControllerReady = true;
+
+  if (finished) return;
 
   function isAdminRoute() {
     return (window.location.hash || "").toLowerCase().indexOf("#admin") === 0;
@@ -87,6 +93,7 @@
   window.jodAdminIntroPreview = function () {
     if (!intro || !finished) return;
     finished = false;
+    window.__jodIntroWasClosed = false;
     closing = false;
     clearTimers();
     intro.classList.remove("hide");
