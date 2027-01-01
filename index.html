@@ -5116,7 +5116,7 @@ body.route-guild-services main #shop #guild-services .card{display:block!importa
   const spend=(card.id==='leaderboardMyRank'?document.getElementById('myRankSpend'):document.getElementById('rankSystemProgress'))?.textContent?.trim()||'';
   const supportUid=document.getElementById('accountSupportUidShort')?.textContent?.trim()||document.getElementById('accountSupportUid')?.textContent?.trim()||'Not assigned';
   const accountId=user.id||user.userId||'Not available';
-  let trigger=document.createElement('button');trigger.type='button';trigger.dataset.rankDetail=key;trigger.hidden=true;document.body.appendChild(trigger);trigger.click();trigger.remove();
+  let trigger=document.createElement('button');trigger.type='button';trigger.dataset.rankDetail=key;trigger.setAttribute('aria-hidden','true');trigger.style.cssText='position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;pointer-events:none';document.body.appendChild(trigger);trigger.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}));trigger.remove();
   const modal=document.getElementById('jodRankDetailModal');if(!modal)return;
   modal.classList.toggle('grandmaster',key==='grandmaster');
   const titleNode=modal.querySelector('#jodRankDetailTitle'),medalNode=modal.querySelector('#jodRankDetailMedal'),threshold=modal.querySelector('#jodRankDetailThreshold'),reward=modal.querySelector('#jodRankDetailReward');
@@ -5397,6 +5397,30 @@ html[data-jod-theme="goldish"] #jodRankDetailModal.grandmaster .jod-rank-detail-
  #jodRankDetailModal.grandmaster .jod-rank-detail-card:after,
  #rank-system .rank-tier.tier-grandmaster .tier-medal,
  #jodRankDetailModal.grandmaster .jod-rank-detail-medal{animation:none!important}
+}
+</style>
+
+<style id="jod-my-rank-popup-visibility-fix">
+/* Keep the My Rank dialog above the leaderboard and make its open state visible on mobile. */
+#jodRankDetailModal.jod-rank-detail-backdrop{
+ position:fixed!important;inset:0!important;z-index:2147483000!important;
+ display:none!important;align-items:center!important;justify-content:center!important;
+ width:100vw!important;min-height:100vh!important;min-height:100dvh!important;
+ padding:16px!important;overflow-y:auto!important;
+ background:rgba(2,5,15,.88)!important;backdrop-filter:blur(12px)!important;
+}
+#jodRankDetailModal.jod-rank-detail-backdrop.open{
+ display:flex!important;visibility:visible!important;opacity:1!important;
+ pointer-events:auto!important;
+}
+#jodRankDetailModal .jod-rank-detail-card{
+ position:relative!important;z-index:1!important;display:flex!important;
+ flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ width:min(560px,100%)!important;max-height:calc(100dvh - 32px)!important;
+ overflow-y:auto!important;border-radius:26px!important;
+}
+#jodRankDetailModal.grandmaster.open .jod-rank-detail-card{
+ border-radius:26px!important;overflow:hidden!important;
 }
 </style>
 </body></html>
