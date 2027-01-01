@@ -4,7 +4,7 @@
 
 .panel-banner{position:relative;overflow:hidden;border:1px solid #28dfff66;border-radius:22px;padding:26px 24px;margin:18px 0 28px;min-height:170px;background:linear-gradient(110deg,#071b32,#102b4a 48%,#21113c);box-shadow:0 12px 35px #0007,0 0 22px #00d9ff22}.panel-banner:before{content:"";position:absolute;inset:-60% -20%;background:linear-gradient(110deg,transparent 40%,#ffffff16 50%,transparent 60%);transform:translateX(-45%);animation:bannerSweep 6s ease-in-out infinite}.panel-banner:after{content:"✦  ✧  ✦";position:absolute;right:20px;top:18px;color:#8ff8ff88;font-size:30px;letter-spacing:12px;animation:bannerSpark 3s ease-in-out infinite}.panel-banner h2{font-size:clamp(27px,5vw,43px);margin:9px 0 5px;text-shadow:0 0 18px #00d9ff66}.panel-banner p{color:#d4e8ff;margin:0 0 15px}.panel-banner b{font-size:10px;letter-spacing:2px;color:#8ff8ff}.banner-kicker{font-size:10px;font-weight:900;letter-spacing:2px;color:#8ff8ff}.banner-root{background:linear-gradient(110deg,#190c28,#32133e 52%,#10152c);border-color:#d65bff66}.banner-iphone{background:linear-gradient(110deg,#071d39,#112e63 55%,#25154c);border-color:#8c9dff77}.banner-pc{background:linear-gradient(110deg,#1b1010,#431c23 52%,#11172b);border-color:#ff6b6b77}@keyframes bannerSweep{0%,55%,100%{transform:translateX(-55%)}75%{transform:translateX(55%)}}@keyframes bannerSpark{50%{opacity:.35;transform:translateY(-5px)}}.panel-product-card{min-height:220px;display:flex;flex-direction:column}.panel-product-card .price{margin-top:auto}.panel-product-card .btn{width:100%;text-align:center;margin-top:10px}.panel-product-card .tag{margin-top:2px}.panel-detail-table{width:100%;border-collapse:collapse;margin:18px 0}.panel-detail-table td{padding:13px 12px;border-bottom:1px solid #2a3b55}.panel-detail-table td:last-child{text-align:right;color:var(--gold);font-weight:900}.panel-source-note{font-size:11px;color:#91a0b7;margin-top:14px}.panel-detail-title{font-size:clamp(25px,5vw,36px);margin:10px 0}.panel-detail-sub{color:#aabbd2}.panel-detail .grid{grid-template-columns:repeat(3,1fr)}@media(max-width:760px){.panel-detail .grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:480px){.panel-detail .grid{grid-template-columns:1fr}.panel-banner{padding:22px 17px;min-height:150px}}
 
-
+/* FINAL PANEL CARD FIX: remove oversized circular/blurred overlays */
 .card{isolation:isolate;overflow:hidden}
 .card:before,.card:after{content:none!important;display:none!important}
 .card>*{position:relative;z-index:1}
@@ -17,7 +17,7 @@
 @media(max-width:760px){.panel-category-page .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.panel-category-page .card{padding:16px;min-width:0}.panel-category-page .card h3{font-size:17px;line-height:1.25}.panel-category-page .card p{font-size:12px}}
 @media(max-width:360px){.panel-category-page .grid{grid-template-columns:1fr}}
 
-
+/* Exclusive universal panel */
 .special-feature-strip{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
 .special-feature-strip b{font-size:12px;letter-spacing:1px;padding:7px 10px;border-radius:9px;color:#d9fbff;background:linear-gradient(120deg,#073b4a,#192d54);border:1px solid #37e9df;box-shadow:0 0 10px #00e8df35}
 .detail-features b{font-size:14px;padding:10px 14px}
@@ -29,7 +29,7 @@
 body.route-admin main>.hero,body.route-admin main>#shop,body.route-admin main>.extra-panel,body.route-admin main>#order,body.route-admin main>#freefire-panel,body.route-admin main>.panel-subpage{display:none!important}body.route-admin .admin-wrap{display:block}
 .admin-package-edit{min-width:220px}.admin-pack-line{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:6px 0}.admin-pack-line input{min-width:0;padding:9px;font-size:12px}.discount-pill{display:inline-block;margin:9px 0;padding:6px 10px;border-radius:999px;background:#4b1722;border:1px solid #ff647e;color:#ffd5dc;font-weight:900;font-size:12px}.discount-inline{display:inline-block;padding:3px 7px;border-radius:7px;background:#4b1722;color:#ffd5dc;font-size:11px;font-weight:900}.old-price{color:#9ba6b8;text-decoration:line-through;margin-right:6px}@media(max-width:650px){.admin-pack-line{grid-template-columns:1fr 1fr}}
 
-
+/* Animated artwork-style banners for every panel card and detail page */
 .panel-art-banner{position:relative;isolation:isolate;overflow:hidden;min-height:142px;border-radius:18px;margin:0 0 14px;padding:18px;display:flex;align-items:center;gap:14px;background:linear-gradient(120deg,#071b2c,#171044,#062c31,#25103c);background-size:260% 260%;animation:panelAurora 9s ease-in-out infinite;border:1px solid rgba(70,245,225,.42);box-shadow:inset 0 0 28px rgba(45,225,255,.12),0 8px 24px rgba(0,0,0,.18)}
 .panel-art-banner:before{content:"";position:absolute;inset:-60%;z-index:-1;background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.18) 50%,transparent 58%);transform:translateX(-65%) rotate(12deg);animation:panelShine 5.5s ease-in-out infinite}
 .panel-art-banner:after{content:"";position:absolute;width:180px;height:180px;border:1px solid rgba(65,255,224,.22);border-radius:50%;right:-48px;top:-70px;box-shadow:0 0 0 16px rgba(65,255,224,.035),0 0 0 34px rgba(180,70,255,.035);animation:panelOrbit 12s linear infinite}
@@ -40,7 +40,7 @@ body.route-admin main>.hero,body.route-admin main>#shop,body.route-admin main>.e
 @keyframes panelAurora{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}@keyframes panelShine{0%,20%{transform:translateX(-75%) rotate(12deg)}65%,100%{transform:translateX(75%) rotate(12deg)}}@keyframes panelFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}@keyframes panelOrbit{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.panel-art-banner,.panel-art-banner:before,.panel-art-banner:after,.panel-art-icon{animation:none!important}}
 
-
+/* Full-screen manual payment checkout */
 .checkout-overlay{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(2,7,16,.88);backdrop-filter:blur(10px);overflow-y:auto}
 .checkout-overlay.open{display:flex}
 .checkout-panel{position:relative;width:min(100%,560px);max-height:94vh;overflow:auto;background:linear-gradient(160deg,#101b2b,#070d18 72%);border:1px solid rgba(34,220,255,.5);border-radius:22px;padding:22px;box-shadow:0 0 35px rgba(0,210,255,.18)}
@@ -50,7 +50,7 @@ body.route-admin main>.hero,body.route-admin main>#shop,body.route-admin main>.e
 .checkout-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.checkout-fields label{display:block;color:#dce8f4;font-size:13px;margin:8px 0 5px}.checkout-fields input,.checkout-fields textarea{width:100%;box-sizing:border-box;background:#081321;color:#fff;border:1px solid #30475d;border-radius:10px;padding:12px;outline:none}.checkout-fields input:focus,.checkout-fields textarea:focus{border-color:#38eaff}.checkout-fields .wide{grid-column:1/-1}.checkout-submit{width:100%;margin-top:16px}.checkout-hint{font-size:12px;color:#a9bacb!important}.checkout-copy{border:1px solid #4adff2;background:#102638;color:#7ff4ff;border-radius:9px;padding:8px 12px;cursor:pointer}
 @media(max-width:520px){.checkout-panel{padding:18px 14px;border-radius:17px}.checkout-fields{grid-template-columns:1fr}.checkout-fields .wide{grid-column:auto}}
 
-
+/* JOD X SHOP — BLACK & GOLD CINEMATIC EDITION */
 :root{--bg:#070707;--panel:#14110b;--line:#514124;--cyan:#d7ad52;--gold:#f5cc72;--muted:#b9b0a0;--white:#fff9eb}
 html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 50% -10%,#493514 0,transparent 38%),radial-gradient(ellipse at 95% 45%,#30220d 0,transparent 30%),#070707;color:var(--white)}
 body:before{background:radial-gradient(ellipse at 18% 25%,#d4a54418,transparent 32%),radial-gradient(ellipse at 82% 40%,#f5d17a12,transparent 35%),radial-gradient(ellipse at 48% 85%,#8a5c1712,transparent 32%);animation:goldBackdrop 12s ease-in-out infinite}
@@ -70,13 +70,13 @@ header{background:rgba(8,7,5,.91);border-bottom:1px solid #8d6c2b66;backdrop-fil
 .gravity-toggle{border-color:#80602d;background:#1a140a;color:#f5dfa9;box-shadow:0 0 14px #d5a44722}.gravity-toggle[aria-pressed=true]{border-color:#e6bd67;color:#f4d58b;box-shadow:0 0 18px #d5a44755}.gravity-toggle .dot{background:#9c7b43}.gravity-toggle[aria-pressed=true] .dot{background:#f1cb73;box-shadow:0 0 12px #f1cb73}
 .info,.formbox,.extra-panel .panel-inner,.settings-card{background:linear-gradient(145deg,#21190d,#100d08);border-color:#604a27}.rank-card{border-color:#80612e;background:#171108}.rank-card.first{background:linear-gradient(145deg,#604719,#21190b);border-color:#f1ce79;box-shadow:0 0 28px #d6a84a33}.rank-card.second{background:linear-gradient(145deg,#383126,#17130c)}.rank-card.third{background:linear-gradient(145deg,#50351d,#21140b)}.rank-row{background:#100d08;border-color:#4d3a20}.rank-row b{color:#e7bd67}
 input,select,textarea{background:#0b0906;border-color:#594526}input:focus,select:focus,textarea:focus{border-color:#e2b85d}.notice,.muted-note{color:#b6aa91}footer{border-color:#3c2d18;color:#9d927b}
-
+/* Cinematic opening sequence: lightweight CSS animation, no large autoplay video download */
 .cinematic-intro.hide{opacity:0;visibility:hidden;pointer-events:none}.intro-light{position:absolute;width:65vw;height:65vw;border-radius:50%;filter:blur(75px);opacity:.25;mix-blend-mode:screen}.intro-content{position:relative;text-align:center;padding:24px;animation:introReveal 3.8s cubic-bezier(.2,.8,.2,1) both}
 @keyframes introReveal{0%{opacity:0;transform:translateY(28px) scale(.94);filter:blur(12px)}35%{opacity:1;filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1)}}@keyframes introLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes introProgress{to{width:100%}}@keyframes introVignette{0%{transform:scale(1.2);opacity:.3}100%{transform:scale(1);opacity:1}}@keyframes introLightA{to{transform:translate(40vw,22vh) scale(1.2);opacity:.4}}@keyframes introLightB{to{transform:translate(-30vw,-20vh) scale(1.25);opacity:.38}}
 @media(max-width:600px){}
 @media(prefers-reduced-motion:reduce){.cinematic-intro,.cinematic-intro *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
-
+/* JOD X SHOP — NEON BLACK THEME (main website only; cinematic intro intentionally unchanged) */
 :root{--bg:#050910;--panel:#0b1420;--line:#16445a;--cyan:#35eaff;--gold:#8bffcf;--muted:#a9b9ca;--white:#f2fbff}
 body{background:radial-gradient(ellipse at 12% 5%,#06364a 0,transparent 34%),radial-gradient(ellipse at 88% 28%,#211044 0,transparent 32%),radial-gradient(ellipse at 50% 100%,#062c30 0,transparent 38%),#050910;color:var(--white)}
 body:before{background:radial-gradient(ellipse at 18% 25%,#00d9ff20,transparent 32%),radial-gradient(ellipse at 82% 40%,#9b5cff20,transparent 35%),radial-gradient(ellipse at 48% 85%,#00f5a012,transparent 32%);animation:neonBackdrop 10s ease-in-out infinite}
@@ -152,7 +152,7 @@ input,select,textarea{background:#07111d;border-color:#24566b}input:focus,select
 .account-security>span{font-size:20px}.account-security p{margin:0;color:#9fb5c7;font-size:12px;line-height:1.65}.account-security strong{color:#67efff}
 @media(max-width:520px){.account-hero{align-items:flex-start}.account-avatar{width:54px;height:54px;border-radius:16px;font-size:27px}.account-actions{grid-template-columns:1fr}.account-feature-grid{gap:7px}.account-feature{padding:14px 4px}.account-feature small{font-size:10px}}
 
-
+/* FINAL NEON BLACK HEADER, WALLET, ACCOUNT AND GRAVITY POLISH */
 :root{--bg:#050810;--panel:#0c1422;--line:#17445a;--cyan:#38eaff;--gold:#38eaff;--muted:#a9bfd0;--white:#f2fbff}
 body{background:radial-gradient(ellipse at 12% 8%,#062b42 0,transparent 34%),radial-gradient(ellipse at 88% 22%,#171044 0,transparent 30%),#050810;color:#f2fbff}
 header{background:rgba(4,9,18,.96);border-bottom:1px solid #1c6077;box-shadow:0 5px 24px #00cfff14}
@@ -201,7 +201,7 @@ header{background:rgba(4,9,18,.96);border-bottom:1px solid #1c6077;box-shadow:0 
 .account-rank-row{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:13px;border-radius:12px;background:#0a1c2a;color:#a9bfd0}
 .account-rank-row strong{color:#bfefff}
 .account-tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-
+/* Account tools: keep equal card sizing and place Referral centered on its own lower row */
 .account-tool-grid{align-items:stretch;column-gap:12px;row-gap:12px}
 .account-tool-card{min-width:0;display:flex;flex-direction:column}
 .account-tool-card .btn{margin-top:auto;min-height:42px}
@@ -227,7 +227,7 @@ body.gravity-mode .card:nth-child(3n+1){animation-delay:-1.7s!important}
 @media(prefers-reduced-motion:reduce){.neon-header .logo span{animation:none!important}body.gravity-mode .card{animation:none!important}}
 
 
-
+/* CINEMATIC INTRO — original full animation restored; only gold colors changed to neon */
 .cinematic-intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:#050810;isolation:isolate;transition:opacity .85s ease,visibility .85s ease}.cinematic-intro.hide{opacity:0;visibility:hidden;pointer-events:none}
 .intro-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center,#07334b 0,#10182a 34%,#050810 75%);animation:introVignette 4.2s ease both}
 .intro-light{position:absolute;width:65vw;height:65vw;border-radius:50%;filter:blur(75px);opacity:.25;mix-blend-mode:screen}
@@ -253,7 +253,7 @@ body.gravity-mode .card:nth-child(3n+1){animation-delay:-1.7s!important}
 @media(max-width:600px){.intro-kicker{letter-spacing:3px;font-size:9px}.intro-sub{letter-spacing:2.5px}.intro-skip{right:15px;bottom:20px}}
 @media(prefers-reduced-motion:reduce){.cinematic-intro,.cinematic-intro *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
-
+/* ADMIN MULTI-PAGE NEON HUB + LIGHT INTERACTION */
 .admin-home-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:22px 0 8px}
 .admin-orb-card{min-height:0;aspect-ratio:1/1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:11px;padding:18px;text-decoration:none;color:#effcff;border:1px solid #38eaff88;background:radial-gradient(circle at 50% 35%,#153c55,#10152a 58%,#080e19);box-shadow:0 0 22px #00dfff25,inset 0 0 25px #00dfff12;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
 .admin-orb-card b{font-size:clamp(12px,1.4vw,16px);letter-spacing:.7px}.admin-orb-card small{font-size:11px;color:#a8c8d8}.admin-orb-card em{font-size:10px;font-style:normal;font-weight:900;color:#55eaff;letter-spacing:1px}.admin-orb-icon{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:36px;background:radial-gradient(circle,#16445d,#081522);border:1px solid #4ceaff;box-shadow:0 0 18px #00dfff66,inset 0 0 18px #00dfff22}
@@ -273,15 +273,15 @@ body[class*="route-admin"] .admin-wrap{max-width:1180px}body[class*="route-admin
 @media(max-width:760px){.admin-home-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.admin-orb-card{min-height:0;border-radius:50%;padding:12px;gap:8px}.admin-orb-icon{width:60px;height:60px;font-size:29px}.admin-orb-card small{font-size:10px}.rank-guide{grid-template-columns:1fr}}
 @media(max-width:390px){.admin-home-grid{gap:8px}.admin-orb-card{min-height:0}.admin-orb-card b{font-size:11px}.admin-orb-icon{width:52px;height:52px;font-size:25px}.header-actions{gap:5px}.gravity-toggle{padding:6px 7px;font-size:8px}.header-wallet{padding:6px 7px}.wallet-text b{font-size:7px}}
 
-
+/* Rank detail / coming soon pages and compact interactions */
 body.route-rank-system main>.hero,body.route-rank-system main>#shop,body.route-rank-system main>#leaderboard,body.route-rank-system main>#wallet,body.route-rank-system main>#account,body.route-rank-system main>#coming-soon,body.route-rank-system main>#order,body.route-rank-system main>#freefire-panel,body.route-rank-system main>.panel-subpage{display:none!important}body.route-rank-system main>#rank-system{display:block!important}
 body.route-coming-soon main>.hero,body.route-coming-soon main>#shop,body.route-coming-soon main>#leaderboard,body.route-coming-soon main>#rank-system,body.route-coming-soon main>#wallet,body.route-coming-soon main>#account,body.route-coming-soon main>#order,body.route-coming-soon main>#freefire-panel,body.route-coming-soon main>.panel-subpage{display:none!important}body.route-coming-soon main>#coming-soon{display:block!important}
 .rank-detail-link{margin:8px 0 18px}.rank-next-card{margin:20px 0;padding:22px;border:1px solid #00d9ff66;border-radius:18px;background:linear-gradient(145deg,#102b35,#10182a);box-shadow:0 0 18px #00d9ff18}.rank-next-card small{color:#9fb4c9;letter-spacing:1px}.rank-next-card h3{font-size:25px;margin:10px 0}.rank-next-card>strong{font-size:23px;color:#00f5a0}.rank-next-card p{line-height:1.6;color:#d5e2ef}.rank-progress-track{height:10px;background:#273449;border-radius:99px;overflow:hidden;margin:16px 0 8px}.rank-progress-track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#00d9ff,#00f5a0);border-radius:99px;transition:width .25s}.rank-guide-full{margin-top:12px}.rank-guide-full>div{padding:13px 15px}.rank-guide-title{margin-top:24px}.coming-soon-page{text-align:center;padding:45px 22px}.coming-soon-page .symbol{font-size:55px}.coming-soon-page p{color:var(--muted)}.tap-glow{box-shadow:0 0 0 2px #00f5a055,0 0 16px #00d9ff55!important;filter:brightness(1.08)}
 
-
+/* Free-Fire-inspired leaderboard footer rank and escalating tier visuals */
 .leaderboard-my-rank-float{display:none;position:fixed;z-index:60;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,calc(100% - 28px));align-items:center;gap:13px;padding:13px 16px;border:1px solid #39eaffaa;border-radius:18px;background:linear-gradient(110deg,rgba(9,24,39,.97),rgba(19,17,42,.97));box-shadow:0 0 24px #00dfff44,0 10px 32px #0009;backdrop-filter:blur(12px)}body.route-leaderboard .leaderboard-my-rank-float{display:flex}.leaderboard-my-rank-float{text-decoration:none;color:inherit;cursor:pointer}.leaderboard-my-rank-float:active{filter:brightness(1.12)}body.route-rank-system .rank-system-my-rank{display:flex}.float-rank-medal{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#172235;font-size:29px}.float-rank-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:2px}.float-rank-copy small{font-size:9px;letter-spacing:1.7px;color:#7deaff;font-weight:900}.float-rank-copy strong{font-size:16px}.float-rank-copy span{font-size:10px;color:#9eafc2} .float-rank-position{font-size:clamp(10px,2.4vw,14px);max-width:92px;text-align:right;line-height:1.2;overflow-wrap:anywhere;color:#fff;text-shadow:0 0 12px #36dfff}.rank-detail-link{display:inline-block;margin-top:18px}.rank-system-list{display:grid;gap:11px;margin:22px 0}.rank-tier{min-height:92px;display:flex;align-items:center;gap:16px;padding:17px 19px;border:1px solid #314052;border-radius:17px;background:linear-gradient(110deg,#111a28,#0b111c);transition:transform .16s,border-color .16s,box-shadow .16s}.rank-tier:hover{transform:translateY(-2px)}.tier-medal{font-size:34px;width:48px;text-align:center}.rank-tier>div{display:flex;flex:1;flex-direction:column;gap:5px}.rank-tier b{font-size:18px;letter-spacing:.5px}.rank-tier small{color:#a9b7c9;font-size:13px}.rank-tier em{font-size:9px;font-style:normal;font-weight:900;letter-spacing:1px;color:#9db2c8}.tier-bronze{border-color:#765039;background:linear-gradient(110deg,#24180f,#10131b)}.tier-silver{border-color:#8795a5;background:linear-gradient(110deg,#202a35,#10131b)}.tier-gold{border-color:#9a762b;background:linear-gradient(110deg,#2b210c,#10131b)}.tier-platinum{border-color:#3689a1;background:linear-gradient(110deg,#102b38,#10131b)}.tier-diamond{border-color:#2589b9;background:linear-gradient(110deg,#092c48,#10131b);box-shadow:0 0 12px #20bfff18}.tier-heroic{border-color:#c44b35;background:linear-gradient(110deg,#35130f,#10131b);box-shadow:0 0 16px #ff4b2a22;animation:heroicBreath 6s ease-in-out infinite}.tier-master{border-color:#9a62e9;background:linear-gradient(110deg,#26133d,#10131b);box-shadow:0 0 20px #9d54ff33;animation:masterPulse 4.2s ease-in-out infinite}.tier-grandmaster{position:relative;isolation:isolate;border:1px solid #f6c95b;background:linear-gradient(110deg,#3b2307,#17102c 55%,#082d3d);box-shadow:0 0 18px #ffd35a88,0 0 42px #a64dff55,inset 0 0 24px #ffcf5a22;animation:grandmasterAura 2.8s ease-in-out infinite}.tier-grandmaster:before{content:"";position:absolute;inset:-3px;border-radius:19px;background:linear-gradient(110deg,#ffd76a,#ff7be5,#55eaff,#ffd76a);background-size:300% 100%;z-index:-1;filter:blur(8px);opacity:.65;animation:grandmasterShine 4s linear infinite}.tier-grandmaster b{color:#ffe39a;text-shadow:0 0 10px #ffd45a,0 0 22px #ff9d35}.tier-grandmaster .tier-medal{filter:drop-shadow(0 0 9px #ffd45a)}.tier-grandmaster em{color:#ffe49b;text-shadow:0 0 12px #ffca52}@keyframes grandmasterAura{0%,100%{box-shadow:0 0 14px #ffd35a66,0 0 28px #a64dff44,inset 0 0 20px #ffcf5a18}50%{box-shadow:0 0 25px #ffd35acc,0 0 58px #a64dff88,0 0 78px #00dfff33,inset 0 0 32px #ffcf5a33}}@keyframes grandmasterShine{to{background-position:300% 0}}@media(max-width:600px){.leaderboard-my-rank-float{bottom:calc(76px + env(safe-area-inset-bottom));padding:11px 13px}.rank-tier{min-height:82px;padding:14px}.rank-tier b{font-size:16px}.tier-medal{font-size:30px;width:40px}}
 
-
+/* Rank-matched floating My Rank card: same palette as the rank tier itself. */
 .leaderboard-title-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}.leaderboard-rules-btn{font-size:11px;padding:10px 12px;white-space:nowrap}.account-rank-system-link{display:block;text-align:center;margin-top:9px}
 .leaderboard-my-rank-float{border-color:#765039;background:linear-gradient(110deg,#382315,#21160f 58%,#17120f);box-shadow:0 8px 28px #0009,inset 0 0 0 1px #9b6a4533;backdrop-filter:blur(10px)}
 .leaderboard-my-rank-float .float-rank-medal{background:#4a2d1b;color:#e0a875}.leaderboard-my-rank-float .float-rank-copy small{color:#d49b6b}.leaderboard-my-rank-float .float-rank-copy strong{color:#e8b98e;text-shadow:none}.leaderboard-my-rank-float .float-rank-position{color:#e8b98e;text-shadow:none}
@@ -297,7 +297,7 @@ body.route-coming-soon main>.hero,body.route-coming-soon main>#shop,body.route-c
 @media(max-width:600px){.leaderboard-title-row{align-items:flex-start}.leaderboard-rules-btn{font-size:9px;padding:9px 8px}.leaderboard-title-row h2{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.leaderboard-my-rank-float.rank-heroic,.leaderboard-my-rank-float.rank-master,.leaderboard-my-rank-float.rank-grandmaster{animation:none}.tier-heroic,.tier-master,.tier-grandmaster{animation:none}.tier-grandmaster:before{animation:none}}
 
-
+/* Add Money + Free Services additions */
 .addmoney-page{max-width:760px;margin:24px auto;padding:clamp(16px,3vw,28px);border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,rgba(18,25,39,.96),rgba(9,13,24,.98));box-shadow:0 18px 55px #0003}
 .addmoney-hero{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px;border-radius:20px;background:linear-gradient(115deg,#075d65,#3c168e);margin-bottom:18px;color:#fff}.addmoney-hero h2{margin:8px 0 4px}.addmoney-hero p{margin:0;color:#e3f5ff}.addmoney-icon{font-size:46px;min-width:76px;height:76px;display:grid;place-items:center;border-radius:20px;background:#ffffff20;border:1px solid #ffffff35}
 .addmoney-form-card{padding:20px;border:1px solid var(--line);border-radius:19px;background:rgba(255,255,255,.035)}.addmoney-form-card label{display:block;margin:13px 0 7px;font-weight:750}.addmoney-form-card input{width:100%;box-sizing:border-box;padding:15px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.07);color:var(--white);font:inherit}.amount-input{font-size:25px;font-weight:850}.amount-presets{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}.amount-presets button,.payment-choice{border:1px solid var(--line);border-radius:999px;padding:11px 5px;background:transparent;color:var(--white);font-weight:800;cursor:pointer}.amount-presets button.active,.payment-choice.active{background:linear-gradient(110deg,#42109b,#753ce0);border-color:#9867ff;box-shadow:0 0 14px #7e42e955}.coupon-row{display:grid;grid-template-columns:1fr auto;gap:8px}.coupon-row button{border-radius:12px;padding:0 18px;background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--white);font-weight:800}.payment-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.payment-choice{border-radius:14px;padding:13px}.merchant-number{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.06);font-weight:850}.merchant-number button{border:0;background:transparent;color:#62d9ff;font-weight:850;cursor:pointer}.addmoney-submit{width:100%;margin-top:16px}.pay-brand-row{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:16px}.pay-brand{min-height:54px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.06);font-size:12px;font-weight:850;text-align:center}.addmoney-trust{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.addmoney-trust div{padding:13px 8px;text-align:center;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.04)}.addmoney-trust b,.addmoney-trust small{display:block}.addmoney-trust small{font-size:11px;color:var(--muted);margin-top:4px}.addmoney-safe{margin-top:14px;padding:14px;border:1px solid #269a6c66;border-radius:15px;background:#15945b12}.addmoney-note{font-size:12px;color:var(--muted);line-height:1.6;margin-top:14px}
@@ -305,18 +305,18 @@ body.route-coming-soon main>.hero,body.route-coming-soon main>#shop,body.route-c
 @media(max-width:560px){.amount-presets{gap:5px}.amount-presets button{font-size:12px;padding:10px 2px}.addmoney-form-card{padding:14px}.addmoney-hero{padding:16px}.free-service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.free-service-art{height:116px;font-size:52px}.free-service-copy{padding:10px}.custom-order-card{align-items:flex-start}.custom-order-icon{width:78px;min-width:78px;height:90px;font-size:36px}.addmoney-trust{gap:6px}.addmoney-trust div{padding:10px 4px}}
 
 
-
+/* Unified subtle premium neon atmosphere */
 body{background-color:#050912;background-image:radial-gradient(ellipse at 12% 12%,rgba(0,210,255,.15),transparent 38%),radial-gradient(ellipse at 88% 34%,rgba(0,255,190,.11),transparent 36%),radial-gradient(ellipse at 48% 88%,rgba(65,90,255,.10),transparent 42%),linear-gradient(180deg,#050912,#070b14 55%,#050912);background-attachment:fixed}
 .section,.extra-panel,.product-group,.free-services-section,.other-items-section{position:relative}
 .card,.extra-panel .panel-inner,.info,.formbox,.custom-order-card,.category-chip{box-shadow:0 8px 26px rgba(0,0,0,.28),0 0 18px rgba(35,220,255,.075)}
 .free-services-section .group-heading{text-align:left!important;padding-left:clamp(8px,3vw,34px)}
-
+/* Dedicated single-purpose pages */
 .free-service-page{display:none;max-width:1120px;margin:24px auto 38px;padding:26px 20px;min-height:52vh}
 .free-service-page .panel-inner{min-height:250px;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at 50% 30%,rgba(0,225,255,.12),transparent 60%),linear-gradient(145deg,#101a2a,#080e19);border:1px solid #28627a;border-radius:22px;box-shadow:0 0 28px rgba(35,220,255,.12)}
 .free-service-page h2{font-size:clamp(28px,5vw,42px);letter-spacing:2px;color:#68edff;text-shadow:0 0 22px #35eaff66;margin:12px 0}
 body.route-free-profile main>*:not(#free-profile),body.route-free-guild main>*:not(#free-guild),body.route-free-bio main>*:not(#free-bio){display:none!important}
 body.route-free-profile #free-profile,body.route-free-guild #free-guild,body.route-free-bio #free-bio{display:block!important}
-
+/* Strict route isolation: only the selected page can be visible. */
 body[class*="route-"] main>*{display:none!important}
 body.route-home main>.hero{display:grid!important}
 body.route-home main>#shop{display:block!important}
@@ -335,13 +335,13 @@ body.route-wallet .wallet-balance-card{cursor:pointer}
 body:not(.route-home) main>#shop .free-services-section,body:not(.route-home) main>#shop .other-items-section{display:none!important}
 body.route-diamonds main>#shop .free-services-section,body.route-diamonds main>#shop .other-items-section,body.route-likes main>#shop .free-services-section,body.route-likes main>#shop .other-items-section,body.route-passes main>#shop .free-services-section,body.route-passes main>#shop .other-items-section,body.route-guild-services main>#shop .free-services-section,body.route-guild-services main>#shop .other-items-section{display:none!important}
 
-
+/* Final polish: category shortcuts only on home/shop; clear, prominent contact actions. */
 .custom-order-card .btn{font-size:15px;letter-spacing:.6px;padding:16px 26px;min-height:52px;border:1px solid #75fff0;box-shadow:0 0 18px #32e6ff66,0 0 38px #32e6ff2b;text-shadow:0 1px 0 #ffffff55;animation:contactPulse 2.8s ease-in-out infinite;}
 #guild-services .card:last-child button{font-size:15px;min-height:50px;box-shadow:0 0 18px #32e6ff55,0 0 32px #32e6ff22;}
 @keyframes contactPulse{0%,100%{box-shadow:0 0 14px #32e6ff55,0 0 26px #32e6ff22}50%{box-shadow:0 0 24px #32e6ff99,0 0 42px #32e6ff44}}
 @media(prefers-reduced-motion:reduce){.custom-order-card .btn{animation:none}}
 
-
+/* V5 STRUCTURE FIX: keep Diamond/Membership inside the Diamond page only. */
 body.route-home #shop #diamond-store-area,body.route-shop #shop #diamond-store-area,
 body.route-home #shop > #likes,body.route-shop #shop > #likes{display:none!important}
 body.route-diamonds #shop .category-shortcuts,body.route-diamonds #shop .panel-wide-chip,
@@ -357,7 +357,7 @@ body.route-likes #shop .panel-wide-chip,body.route-likes #shop .free-services-se
 body.route-likes #shop .other-items-section{display:none!important}
 body.route-likes #shop > #likes{display:block!important}
 
-
+/* Account header: keep the original account/login layout; settings is a compact icon shortcut. */
 .account-topline{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}
 .account-topline>div{min-width:0}
 .account-settings-icon{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border-radius:13px;text-decoration:none;border:1px solid #caa34e;background:linear-gradient(145deg,#fffdf6,#ead8ae);color:#76501a;box-shadow:0 3px 14px #9c762b24;transition:transform .2s,box-shadow .2s}
@@ -368,7 +368,7 @@ html[data-jod-theme="neon"] #account .account-settings-icon{background:linear-gr
 @media(max-width:480px){.account-topline{margin-bottom:12px}.account-settings-icon{width:41px;height:41px;flex-basis:41px}}
 
 
-
+/* Account profile header: photo -> choose icon -> Google name -> IDs -> site rank -> wallet */
 .jod-account-profile-final .jod-avatar-change-note{display:block;margin:0 auto 7px;font-size:11px;opacity:.68;text-align:center}
 .jod-account-profile-final .jod-profile-name{margin:2px 0 8px;text-align:center}
 .jod-account-profile-final .jod-profile-name h3{margin:5px 0 7px;font-size:23px}
@@ -382,13 +382,13 @@ html[data-jod-theme="neon"] #account .account-settings-icon{background:linear-gr
 html[data-jod-theme="goldish"] .jod-account-profile-final .jod-avatar-change-note{color:#806a43}
 html[data-jod-theme="neon"] .jod-account-profile-final .jod-avatar-change-note{color:#9bb8c8}
 
-
+/* Account page: information -> referral -> API Connect */
 .jod-user-information{margin:16px 0;padding:17px;border:1px solid #2a5267;border-radius:17px;background:linear-gradient(145deg,#101e2b,#111629)}
 .jod-user-information h3{margin:0 0 10px;font-size:18px}.jod-user-info-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 2px;border-top:1px solid #263b50}.jod-user-info-row span{font-size:11px;letter-spacing:.7px;text-transform:uppercase;opacity:.72}.jod-user-info-row b{font-size:13px;text-align:right;overflow-wrap:anywhere}
 .jod-api-connect-card{margin:16px 0 4px;padding:17px;border:1px solid #2a5267;border-radius:17px;background:linear-gradient(145deg,#101e2b,#111629)}.jod-api-connect-heading{display:flex;align-items:center;gap:10px;margin-bottom:12px}.jod-api-connect-heading>span{font-size:25px}.jod-api-connect-heading h3{margin:0;font-size:18px}.jod-api-connect-heading small{display:block;margin-top:3px;opacity:.7;font-size:11px}.jod-api-connect-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 2px;border-top:1px solid #263b50}.jod-api-connect-row b,.jod-api-connect-row small{display:block}.jod-api-connect-row b{font-size:13px}.jod-api-connect-row small{font-size:11px;opacity:.7;margin-top:3px}.jod-api-status,.jod-api-masked{font-size:11px;font-weight:800;white-space:nowrap}.jod-api-status{color:#d7b66b}.jod-api-connect-card .muted-note{line-height:1.55;margin:12px 0 0}
 html[data-jod-theme="goldish"] .jod-user-information,html[data-jod-theme="goldish"] .jod-api-connect-card{background:linear-gradient(145deg,#fffefa,#f3e7cf)!important;border-color:#ddc58f!important;color:#49371b!important;box-shadow:0 5px 18px #9d76251c!important}html[data-jod-theme="goldish"] .jod-user-info-row,html[data-jod-theme="goldish"] .jod-api-connect-row{border-color:#ddc58f!important}html[data-jod-theme="goldish"] .jod-user-info-row span,html[data-jod-theme="goldish"] .jod-api-connect-row small{color:#806a43!important}html[data-jod-theme="goldish"] .jod-api-status{color:#946b1e!important}@media(max-width:480px){.jod-user-info-row{align-items:flex-start}.jod-api-connect-row{align-items:flex-start}.jod-api-connect-row>span{padding-top:2px}}
 
-
+/* Home page main service cards: slight size lift + compact descriptions, both themes */
 #shop .shop-category-wrap .category-chip{min-height:98px!important;padding:12px 10px!important;gap:7px!important}
 #shop .shop-category-wrap .category-icon{font-size:31px!important;line-height:1.1!important}
 #shop .shop-category-wrap .category-copy{display:flex!important;flex-direction:column!important;align-items:center!important;gap:4px!important;min-width:0}
@@ -401,7 +401,7 @@ html[data-jod-theme="goldish"] .jod-user-information,html[data-jod-theme="goldis
 html[data-jod-theme="goldish"] #shop .shop-category-wrap .category-desc{color:#78664a!important}
 @media(max-width:480px){#shop .shop-category-wrap .category-chip{min-height:94px!important;padding:10px 7px!important}#shop .shop-category-wrap .category-icon{font-size:29px!important}#shop .shop-category-wrap .category-label{font-size:13px!important}#shop .shop-category-wrap .category-desc{font-size:9.5px!important}}
 
-
+/* Tournament category + strict page isolation: never leave home shortcuts floating on subpages. */
 body.route-passes #shop .shop-category-wrap,body.route-passes #shop .section-head,body.route-passes #shop .panel-wide-chip{display:none!important}
 body.route-diamonds #shop .shop-category-wrap,body.route-likes #shop .shop-category-wrap,body.route-guild-services #shop .shop-category-wrap{display:none!important}
 body.route-freefire-tournaments main>#shop{display:none!important}
@@ -411,7 +411,7 @@ body.route-freefire-tournaments main>#freefire-tournaments{display:block!importa
 #freefire-tournaments .tournament-message p{margin:10px 0}
 #freefire-tournaments .tournament-message hr{border:0;border-top:1px solid #34506a;margin:20px 0}
 
-
+/* JOD X SHOP logo: independent per-letter motion, with strictly separated theme glow. */
 .logo{gap:1px!important;letter-spacing:1.2px!important}
 .logo .brand-letter{display:inline-block;animation:jodBrandNeon 2.8s ease-in-out infinite;will-change:filter,text-shadow}
 .logo .brand-letter:nth-of-type(1){animation-delay:0s}.logo .brand-letter:nth-of-type(2){animation-delay:.12s}.logo .brand-letter:nth-of-type(3){animation-delay:.24s}.logo .brand-letter:nth-of-type(5){animation-delay:.36s}.logo .brand-letter:nth-of-type(7){animation-delay:.48s}.logo .brand-letter:nth-of-type(8){animation-delay:.60s}.logo .brand-letter:nth-of-type(9){animation-delay:.72s}.logo .brand-letter:nth-of-type(10){animation-delay:.84s}
@@ -421,7 +421,7 @@ html[data-jod-theme="goldish"] .logo .brand-letter{color:#b8872e!important;anima
 html[data-jod-theme="goldish"] .logo .brand-gap{color:transparent!important}
 @keyframes jodBrandGold{0%,100%{filter:brightness(1);text-shadow:0 0 4px #c99a38aa,0 0 12px #d9b65a77,0 0 22px #f4df9a44}50%{filter:brightness(1.3);text-shadow:0 0 6px #fff4c7,0 0 15px #e4bd58,0 0 30px #c8952d,0 0 44px #f6df9a99}}
 </style><style>
-
+/* JOD X SHOP service layout refinements */
 #shop .category-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 14px}
 #shop .category-chip{min-height:66px}
 #shop .panel-wide-chip{display:flex;width:100%;min-height:88px;margin:0 0 24px;font-size:14px;border-color:#5a6b91;background:linear-gradient(120deg,#172844,#21163d);box-shadow:0 0 22px #32e6ff20}
@@ -440,7 +440,7 @@ html[data-jod-theme="goldish"] .logo .brand-gap{color:transparent!important}
 #likes .custom-likes-box{margin-top:26px}
 @media(max-width:480px){#likes .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#likes .card{padding:15px;min-height:220px}#likes .card h3{font-size:16px}}
 #adminTabMain>.admin-feature-grid{display:none!important}
-
+/* Keep Diamond and Like cards two-up on narrow phones in both themes. */
 @media(max-width:480px){
  #diamonds .grid,#likes .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
  #diamonds .card,#likes .card{min-width:0;padding:12px!important;overflow-wrap:anywhere}
@@ -488,7 +488,7 @@ html[data-jod-theme="goldish"] .panel-art-banner{background:linear-gradient(120d
 html[data-jod-theme="goldish"] .panel-status-label,html[data-jod-theme="goldish"] .discount-pill{background:#f4e7c7;color:#76541b;border-color:#d9bd7d}
 </style>
 <style id="jod-final-theme-consistency-fix">
-
+/* GOLD + WHITE: apply consistently to every shop/service surface, including nested cards */
 html[data-jod-theme="goldish"]{--bg:#fbf9f3;--panel:#fffdf7;--line:#dfc991;--cyan:#a97820;--gold:#b1842d;--muted:#766b58;--white:#342817;color-scheme:light}
 html[data-jod-theme="goldish"] body,html[data-jod-theme="goldish"] main{background:radial-gradient(ellipse at 8% 0%,#fff3d5 0,transparent 36%),radial-gradient(ellipse at 92% 18%,#f4e5bf 0,transparent 34%),#fbf9f3!important;color:#342817!important}
 html[data-jod-theme="goldish"] body :where(#shop,#diamonds,#likes,#passes,#guild-services,.product-group,.free-services-section,.other-items-section,.diamond-store-area,.panel-page,.panel-subpage,.extra-panel,.panel-detail,.panel-inner,.panel-wide-chip,.shop-category-wrap){background-color:transparent!important;color:#342817!important;border-color:#e3d3aa!important}
@@ -505,7 +505,7 @@ html[data-jod-theme="goldish"] body :where(select option,select optgroup){backgr
 html[data-jod-theme="goldish"] body :where(label){color:#69532d!important}
 html[data-jod-theme="goldish"] header,html[data-jod-theme="goldish"] .bottom-nav,html[data-jod-theme="goldish"] footer{background:#fffdf5f5!important;color:#59472a!important;border-color:#dfc995!important}
 html[data-jod-theme="goldish"] .bottom-nav :where(a,button){color:#765a2b!important}html[data-jod-theme="goldish"] .bottom-nav .add-money{background:linear-gradient(135deg,#d9b75f,#f7e9bd)!important;color:#38290e!important}
-
+/* Reliable, legible cinematic logo: solid gold X SHOP lettering with a restrained glow */
 html[data-jod-theme="goldish"] .cinematic-intro{background:radial-gradient(ellipse at 50% 45%,#fffdf7 0,#f7edda 52%,#e8d5a8 100%)!important}
 html[data-jod-theme="goldish"] .intro-content{animation:introReveal 1.1s ease-out both!important}
 html[data-jod-theme="goldish"] .intro-mark{background:radial-gradient(circle,#fffdf5,#f2dfad)!important;border-color:#bd9137!important;color:#986b1d!important;box-shadow:0 0 30px #c69a4d66,inset 0 0 20px #fff!important}
@@ -515,10 +515,10 @@ html[data-jod-theme="goldish"] .intro-title span{display:inline-block!important;
 @keyframes goldLogoFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 html[data-jod-theme="goldish"] .intro-line{background:linear-gradient(90deg,transparent,#bd9137,#fff0b8,#bd9137,transparent)!important;box-shadow:0 0 14px #bd913788!important}
 html[data-jod-theme="goldish"] .intro-progress{background:#eadcb9!important}html[data-jod-theme="goldish"] .intro-progress i{background:linear-gradient(90deg,#a97920,#f2d98f,#fff7df)!important}
-
+/* Brand header glow and gold highlights */
 html[data-jod-theme="goldish"] .logo span,html[data-jod-theme="goldish"] .hero h1 span{color:#b8872e!important;text-shadow:0 0 8px #d8b45f99,0 0 20px #c69a4d77!important}
 html[data-jod-theme="goldish"] .hero h1{color:#4b3718!important}
-
+/* NEON theme remains a separate dark, high-contrast option */
 html[data-jod-theme="neon"] body{background:radial-gradient(ellipse at 10% 0%,#0a3335 0,transparent 35%),radial-gradient(ellipse at 90% 20%,#21123d 0,transparent 38%),#080b14!important;color:#f3f7ff!important}
 html[data-jod-theme="neon"] body :where(.card,.info,.formbox,.panel-inner,.panel-option,.package-coming,.panel-product-card,.panel-item,.panel-card,.panel-detail,.free-service-card,.custom-order-card,.settings-card,.account-panel,.wallet-panel,.admin-card,.admin-panel,.checkout-card,.checkout-panel,.checkout-summary,.jod-modal-panel,.modal-content,.popup-card,.setting-row){background:linear-gradient(145deg,#101d2a,#111329 58%,#17132a)!important;color:#f3f7ff!important;border-color:#26d9cf88!important;box-shadow:0 0 0 1px #16d9c522,0 8px 24px #0006,0 0 18px #00e5cf14!important}
 html[data-jod-theme="neon"] body :where(.card h1,.card h2,.card h3,.panel-inner h1,.panel-inner h2,.panel-inner h3,.group-heading h2){color:#f5fbff!important;text-shadow:0 0 10px #23e6d944!important}
@@ -531,7 +531,7 @@ html[data-jod-theme="neon"] header,html[data-jod-theme="neon"] .bottom-nav{backg
 @media(prefers-reduced-motion:reduce){html[data-jod-theme="goldish"] .intro-title span{animation:none!important}}
 </style>
 <style id="jod-rank-theme-restoration">
-
+/* Preserve the original identity of every rank with distinct motion and color. */
 .rank-system-list{gap:13px}
 .rank-tier{position:relative;overflow:hidden;isolation:isolate;transition:transform .25s,box-shadow .25s;}
 .rank-tier:hover{transform:translateY(-2px)}
@@ -553,7 +553,7 @@ html[data-jod-theme="neon"] header,html[data-jod-theme="neon"] .bottom-nav{backg
 @keyframes masterPulse{50%{box-shadow:0 0 28px #9d54ff99}}
 @keyframes grandmasterAura{0%,100%{box-shadow:0 0 14px #ffd35a77,0 0 28px #a64dff44}50%{box-shadow:0 0 28px #ffd35aaa,0 0 52px #a64dff88}}
 @keyframes grandmasterShine{to{background-position:300% 0}}
-
+/* GOLDISH keeps the rank palette recognizable while blending it into warm premium surfaces. */
 html[data-jod-theme="goldish"] .rank-tier{color:#3a2a13;border-color:#c49a4c;background:linear-gradient(110deg,#fffdf6,#f2e3bf 52%,#e8d1a0);box-shadow:0 5px 18px #8b64251c;}
 html[data-jod-theme="goldish"] .tier-bronze{border-color:#a96b3b;background:linear-gradient(110deg,#f4dfca,#d6a77e);box-shadow:0 0 17px #a96b3b44;animation:bronzePulse 3.8s ease-in-out infinite}
 html[data-jod-theme="goldish"] .tier-silver{border-color:#9ca8b4;background:linear-gradient(110deg,#fff,#dce3e9);box-shadow:0 0 17px #9ca8b444;animation:silverPulse 3.5s ease-in-out infinite}
@@ -566,9 +566,9 @@ html[data-jod-theme="goldish"] .tier-grandmaster{border-color:#a87927;background
 html[data-jod-theme="goldish"] .tier-grandmaster:before{background:linear-gradient(110deg,#fff0a8,#c78c28,#fff8d9,#8b5b20);background-size:300% 100%}
 html[data-jod-theme="goldish"] .tier-grandmaster b,html[data-jod-theme="goldish"] .tier-grandmaster em{color:#593a0c;text-shadow:0 0 8px #fff0a8}
 html[data-jod-theme="goldish"] .rank-tier small,html[data-jod-theme="goldish"] .rank-tier em{color:#5b4728}
-
+/* Account visibility is authenticated; do not force-show private content. */
 html body #account .account-private-area{visibility:visible;opacity:1}
-
+/* Consistent checkout and themed buy actions */
 .card .btn[onclick*="choose"],.panel-product-card .btn{position:relative;overflow:hidden}
 .card .btn[onclick*="choose"]:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent,#ffffff66,transparent);transform:translateX(-130%);transition:transform .7s}
 .card .btn[onclick*="choose"]:active:before{transform:translateX(130%)}
@@ -591,7 +591,7 @@ html[data-jod-theme="goldish"] .jod-buy-fx{filter:drop-shadow(0 0 7px #c18b24)}
 </style>
 
 <style id="jod-neon-intro-isolation-final">
-
+/* NEON intro: exact original cyan/violet look and timing from the original V5 source. */
 html[data-jod-theme="neon"] .cinematic-intro{background:#050810!important;isolation:isolate!important;transition:opacity .85s ease,visibility .85s ease!important}
 html[data-jod-theme="neon"] .intro-vignette{background:radial-gradient(ellipse at center,#07334b 0,#10182a 34%,#050810 75%)!important;animation:introVignette 4.2s ease both!important}
 html[data-jod-theme="neon"] .intro-light{filter:blur(75px)!important;opacity:.25!important;mix-blend-mode:screen!important}
@@ -608,12 +608,12 @@ html[data-jod-theme="neon"] .intro-sub{color:#a8eaff!important}
 html[data-jod-theme="neon"] .intro-skip{border:1px solid #2e9db8!important;background:#071321!important;color:#c9faff!important}
 html[data-jod-theme="neon"] .intro-progress{background:#102638!important}
 html[data-jod-theme="neon"] .intro-progress i{background:linear-gradient(90deg,#087da8,#47eaff,#b0a0ff)!important;animation:introProgress 4.6s linear forwards!important}
-
+/* GOLDISH-only intro polish must never style the NEON intro. */
 html[data-jod-theme="goldish"] .intro-content{animation:introReveal 3.8s cubic-bezier(.2,.8,.2,1) both!important}
 </style>
 
 <style id="jod-neon-full-glow-restoration-v2">
-
+/* Restore the original NEON glow language across the interface. Keep all rules strictly theme-scoped. */
 html[data-jod-theme="neon"]{color-scheme:dark}
 html[data-jod-theme="neon"] .category-chip{border-color:#23718a!important;box-shadow:0 0 9px #20dfff35, inset 0 0 12px #20dfff12!important;transition:border-color .22s ease,box-shadow .22s ease,transform .22s ease!important}
 html[data-jod-theme="neon"] .category-chip:hover,html[data-jod-theme="neon"] .category-chip:focus-visible{border-color:#43eaff!important;box-shadow:0 0 10px #20dfff88,0 0 25px #20dfff55,inset 0 0 16px #20dfff22!important}
@@ -626,7 +626,7 @@ html[data-jod-theme="neon"] :where(.hero h1 span,.section-title,.eyebrow){text-s
 html[data-jod-theme="neon"] :where(input,select,textarea){border-color:#24566e!important;box-shadow:inset 0 0 9px #20dfff0d!important}
 html[data-jod-theme="neon"] :where(input,select,textarea):focus{border-color:#43eaff!important;box-shadow:0 0 0 2px #20dfff22,0 0 15px #20dfff44!important;outline:none!important}
 html[data-jod-theme="neon"] .rank-card.first{border-color:#ffd36a!important;box-shadow:0 0 28px #ffd36a44!important}
-html[data-jod-theme="goldish"] :where(.category-chip,.btn,.buy-now,.panel-buy-now,.card,.package-card,.product-card,.panel-product-card,.panel-option,.rank-card,.settings-card,.account-card,.wallet-card,.checkout-card){}
+html[data-jod-theme="goldish"] :where(.category-chip,.btn,.buy-now,.panel-buy-now,.card,.package-card,.product-card,.panel-product-card,.panel-option,.rank-card,.settings-card,.account-card,.wallet-card,.checkout-card){/* GOLDISH visuals remain owned by the GOLDISH theme rules. */}
 @media(prefers-reduced-motion:reduce){html[data-jod-theme="neon"] :where(.category-chip,.btn,.buy-now,.panel-buy-now,.card,.package-card,.product-card,.panel-product-card,.panel-option,.rank-card){transition:none!important}}
 </style>
 
@@ -703,7 +703,7 @@ html[data-jod-theme="neon"] #account .jod-identity-item button{color:#83eaff!imp
 </style>
 
 <style id="jod-home-service-cards-gentle-size-up">
-
+/* Slightly enlarge the five homepage service tiles without crowding their content. */
 #shop .shop-category-wrap .category-shortcuts > .category-chip{min-height:106px!important;padding:13px 11px!important;border-radius:16px!important}
 #shop .shop-category-wrap .category-shortcuts > .category-chip .category-icon{font-size:34px!important;line-height:1.12!important}
 #shop .shop-category-wrap .panel-wide-chip{min-height:92px!important;padding:13px 14px!important;border-radius:16px!important}
@@ -717,7 +717,7 @@ html[data-jod-theme="neon"] #account .jod-identity-item button{color:#83eaff!imp
 </style>
 
 <style id="jod-goldish-safe-icons-and-intro-failsafe">
-
+/* Goldish day theme only: preserve all Neon styling. */
 html[data-jod-theme="goldish"] .bottom-nav .nav-ico{
   font-size:24px!important;line-height:1.1;transform-origin:center;
   animation:jodGoldIconBreath 3.8s ease-in-out infinite;
@@ -743,7 +743,9 @@ html[data-jod-theme="goldish"] .bottom-nav .add-money{
   0%,100%{box-shadow:0 3px 10px rgba(175,133,37,.13)}
   50%{box-shadow:0 4px 15px rgba(175,133,37,.23)}
 }
-
+/* Independent CSS timeout: intro cannot remain as a permanent phone overlay. */
+#cinematicIntro{animation:jodIntroFailsafe 1ms 6.3s forwards!important}
+@keyframes jodIntroFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
 @media(prefers-reduced-motion:reduce){
  html[data-jod-theme="goldish"] .bottom-nav .nav-ico,
  html[data-jod-theme="goldish"] .bottom-nav .add-money{animation:none!important}
@@ -752,7 +754,7 @@ html[data-jod-theme="goldish"] .bottom-nav .add-money{
 
 
 <style id="jod-final-guest-private-sections">
-
+/* Guest users can browse public shop pages, but never see personal account/rank/wallet/order data. */
 #accountPrivateArea{display:none!important}
 body.jod-customer-authenticated #accountPrivateArea{display:block!important}
 #leaderboardMyRank,
@@ -887,7 +889,7 @@ html[data-jod-theme="goldish"] body[class*="route-admin"] .admin-kpi,html[data-j
 html[data-jod-theme="goldish"] body[class*="route-admin"] .admin-side-link{color:#725521!important}
 html[data-jod-theme="goldish"] body[class*="route-admin"] .admin-side-link.is-active{background:#f4e4b9!important;color:#493512!important;border-color:#cba64e!important}
 
-
+/* Keep the operator console visually separate: no storefront navigation from admin UI. */
 body.jod-neon-admin-route .admin-head a[href="#shop"],body.jod-neon-admin-route .admin-topbar a[href="#shop"],body.jod-neon-admin-route .admin-sidebar a[href="#shop"],body.jod-neon-admin-route .admin-page-top a[href="#shop"]{display:none!important}
 body.jod-neon-admin-route #adminOverviewMetrics .admin-kpi[data-private="wallet"]{display:none!important}
 </style>
@@ -914,7 +916,7 @@ function init(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();</script>
 <style id="jod-admin-professional-layout-v2">
-
+/* Admin-only: calm, compact, responsive workspace; no decorative motion. */
 body.jod-neon-admin-route .admin-shell{min-height:100svh;grid-template-columns:252px minmax(0,1fr);background:#090f19}
 body.jod-neon-admin-route .admin-sidebar{height:100svh;overflow-y:auto;overscroll-behavior:contain;padding:18px 13px;gap:5px}
 body.jod-neon-admin-route .admin-workspace{min-width:0;width:100%;max-width:1680px;margin:0 auto;padding:22px clamp(14px,2.4vw,34px) 44px}
@@ -964,7 +966,7 @@ body.jod-neon-admin-route .admin-workspace :where(table){width:100%;max-width:10
 })();
 </script>
 <style id="jod-theme-header-rank-checkout-fixes">
-
+/* Theme switch is the only centered header control; the redundant header login is intentionally removed. */
 .nav.neon-header{position:relative;min-height:66px}
 .nav.neon-header>.jod-theme-switch{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,20px);padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;z-index:4}
 #jodHeaderLogin{display:none!important}
@@ -982,7 +984,7 @@ html[data-jod-theme="goldish"] .jod-theme-switch span{color:#c39c4d!important}
  .nav.neon-header .header-wallet{margin-left:0!important}
 }
 @media(max-width:390px){.nav.neon-header>.jod-theme-switch{top:7px!important}.nav.neon-header{padding-left:10px!important;padding-right:10px!important}.jod-theme-switch button{font-size:10px!important}}
-
+/* Guest rank card remains visible and clearly explains why login is needed. */
 body:not(.jod-customer-authenticated).route-leaderboard #leaderboardMyRank,
 body:not(.jod-customer-authenticated).route-rank-system #rankSystemMyRank{display:flex!important;bottom:calc(92px + env(safe-area-inset-bottom))!important;z-index:45!important}
 body.jod-customer-authenticated.route-leaderboard #leaderboardMyRank{display:flex!important}
@@ -995,7 +997,7 @@ body:not(.jod-customer-authenticated) .leaderboard-my-rank-float .float-rank-cop
 .jod-guest-rank-prompt span{font-size:10px;color:#b4c7d8}
 html[data-jod-theme="goldish"] .jod-guest-rank-prompt strong{color:#a87920}
 html[data-jod-theme="goldish"] .jod-guest-rank-prompt span{color:#735a31}
-
+/* Compact inline checkout: no full-screen modal, no nested scroll area, and it scrolls into view after Buy Now. */
 .checkout-overlay{position:relative!important;inset:auto!important;z-index:2!important;display:none;align-items:stretch!important;justify-content:center!important;padding:12px 14px 22px!important;background:transparent!important;backdrop-filter:none!important;overflow:visible!important}
 .checkout-overlay.open{display:flex!important}
 .checkout-panel{width:min(100%,650px)!important;max-height:none!important;overflow:visible!important;padding:16px!important;border-radius:16px!important;box-shadow:0 10px 35px #0004!important}
@@ -1019,7 +1021,7 @@ body.jod-admin-menu-open:after{pointer-events:none!important}
 @media(max-width:760px){.admin-sidebar .admin-notify-badge{margin-left:auto;flex:0 0 auto}.admin-side-link{width:100%}}
 </style>
 <style id="jod-page-boundary-and-leaderboard-fix">
-
+/* Keep the shop as one page and every dedicated page as a sibling under main. */
 #jodLivePodium .rank-card.first{background:linear-gradient(160deg,#173b50 0%,#15263b 62%,#202238 100%)!important;color:#f4f8ff!important;border:1px solid #e0bd68!important;box-shadow:0 0 0 1px #e0bd6822,0 8px 22px #0005!important}
 #jodLivePodium .rank-card.first .rank-num,#jodLivePodium .rank-card.first .rank-crown{color:#ffe2a0!important}
 #jodLivePodium .rank-card.first strong{display:block!important;width:100%!important;padding:0 3px!important;color:#fff!important;font-size:clamp(15px,3.5vw,19px)!important;font-weight:900!important;line-height:1.3!important;overflow-wrap:anywhere!important;text-shadow:0 1px 2px #0008!important}
@@ -1031,7 +1033,7 @@ html[data-jod-theme="goldish"] #jodLivePodium .rank-card.first small{color:#5261
 @media(max-width:520px){#jodLivePodium .rank-card.first strong{font-size:clamp(14px,3.8vw,17px)!important}}
 
 <style id="jod-goldish-tournament-contrast-fix">
-
+/* Goldish tournament page: warm gold typography throughout; preserve Neon untouched. */
 html[data-jod-theme="goldish"] #freefire-tournaments .tournament-inner{color:#684b18!important}
 html[data-jod-theme="goldish"] #freefire-tournaments .tournament-inner .eyebrow{color:#b48625!important;text-shadow:0 1px 0 #fff8!important}
 html[data-jod-theme="goldish"] #freefire-tournaments .tournament-inner h2{color:#bd8b22!important;text-shadow:0 1px 0 #fff7,0 2px 12px #c79b3b55!important}
@@ -1044,7 +1046,7 @@ html[data-jod-theme="goldish"] #freefire-tournaments .tournament-message hr{bord
 html[data-jod-theme="goldish"] #freefire-tournaments .tournament-inner>.btn{background:linear-gradient(145deg,#fffdf6,#ead7a8)!important;color:#674b19!important;border:1px solid #c9a75c!important;box-shadow:0 4px 14px #9b762b22!important}
 </style>
 <style id="jod-goldish-rankup-palette">
-
+/* Goldish rank-up palette: rank identity first, warm gold + selected neon accents. */
 html[data-jod-theme="goldish"] .jod-rankup-backdrop:not(.grandmaster) .jod-rankup-card{background:linear-gradient(155deg,#fffdf6 0%,#f7edda 52%,#ead8b2 100%)!important;border:1px solid #c8a65d!important;color:#493719!important;box-shadow:0 18px 54px #76531f44!important}
 html[data-jod-theme="goldish"] .jod-rankup-backdrop:not(.grandmaster) .jod-rankup-card p{color:#65512f!important}
 html[data-jod-theme="goldish"] .jod-rankup-backdrop:not(.grandmaster) .jod-rankup-dismiss{color:#806b48!important}
@@ -1071,7 +1073,7 @@ html[data-jod-theme="goldish"] .jod-rankup-backdrop.rank-elite-master:not(.grand
 html[data-jod-theme="goldish"] .jod-rankup-backdrop.rank-elite-master:not(.grandmaster) .jod-rankup-card h2{color:#81702e!important}
 </style>
 <style id="jod-header-logo-clean-final">
-
+/* Header wordmark only. JOD stays a calm solid color; X SHOP carries the theme glow. */
 header .nav .logo .brand-jod{
   color:#f2fbff!important;-webkit-text-fill-color:#f2fbff!important;
   background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;
@@ -1102,7 +1104,7 @@ html[data-jod-theme="goldish"] header .nav .logo .brand-xshop{
 @media(prefers-reduced-motion:reduce){header .nav .logo .brand-jod,header .nav .logo .brand-xshop{animation:none!important}}
 </style>
 <style id="jod-admin-route-theme-isolation-fix">
-
+/* Stabilize Admin route visibility and isolate its theme from storefront-wide theme selectors. */
 body.jod-neon-admin-route .admin-wrap{display:block!important;position:relative;z-index:2;width:100%;max-width:none!important;min-height:100svh;box-sizing:border-box}
 body.jod-neon-admin-route .admin-wrap .admin-box{display:block!important;max-width:none!important;min-height:100svh;box-sizing:border-box}
 body.jod-neon-admin-route .admin-wrap #jodNeonAdminGate{display:block!important}
@@ -1131,7 +1133,7 @@ html[data-jod-theme="neon"] body.jod-neon-admin-route.jod-neon-admin .admin-shel
 </style>
 
 <style id="jod-smooth-motion-final-pass">
-
+/* Smooth intro exit: keep the overlay mounted until its fade finishes. */
 #cinematicIntro{
   transition:opacity .95s cubic-bezier(.22,.72,.18,1),visibility .95s ease,transform .95s cubic-bezier(.22,.72,.18,1),filter .95s ease!important;
   transform:translateZ(0) scale(1);
@@ -1154,7 +1156,7 @@ html[data-jod-theme="neon"] body.jod-neon-admin-route.jod-neon-admin .admin-shel
 #cinematicIntro.hide .intro-light{
   will-change:auto;
 }
-
+/* Consistent, lighter-feeling interactions across the existing UI. */
 :where(.card,.category-chip,.rank-card,.panel-inner,.info,.formbox,.settings-card,.btn,button,.bottom-nav a,.bottom-nav button,.nav a,input,select,textarea){
   transition-duration:.24s;
   transition-timing-function:cubic-bezier(.2,.72,.2,1);
@@ -1177,44 +1179,51 @@ html[data-jod-theme="neon"] body.jod-neon-admin-route.jod-neon-admin .admin-shel
   :where(.card,.category-chip,.rank-card,.panel-inner,.info,.formbox,.settings-card,.btn,button,.bottom-nav a,.bottom-nav button,.nav a,input,select,textarea){transition:none!important}
 }
 </style>
-</head><body><div aria-label="JOD X SHOP cinematic introduction" class="cinematic-intro" id="cinematicIntro"><div class="intro-vignette"></div><div class="intro-light intro-light-a"></div><div class="intro-light intro-light-b"></div><div class="intro-content"><div class="intro-mark">J<span>✦</span></div><div class="intro-kicker">WELCOME TO THE ELITE ARENA</div><div class="intro-title">JOD <span>X SHOP</span></div><div class="intro-line"></div><div class="intro-sub">YOUR GAME. YOUR LEGACY.</div></div><button class="intro-skip" id="skipIntro" type="button">SKIP INTRO <span>↗</span></button><div class="intro-progress"><i></i></div></div><script src="./intro.js?v=20270101-2" defer></script>
-<script id="jod-intro-emergency-fallback">
+</head><body><div aria-label="JOD X SHOP cinematic introduction" class="cinematic-intro" id="cinematicIntro"><div class="intro-vignette"></div><div class="intro-light intro-light-a"></div><div class="intro-light intro-light-b"></div><div class="intro-content"><div class="intro-mark">J<span>✦</span></div><div class="intro-kicker">WELCOME TO THE ELITE ARENA</div><div class="intro-title">JOD <span>X SHOP</span></div><div class="intro-line"></div><div class="intro-sub">YOUR GAME. YOUR LEGACY.</div></div><button class="intro-skip" id="skipIntro" type="button">SKIP INTRO <span>↗</span></button><div class="intro-progress"><i></i></div></div><script id="jod-intro-single-safe-controller">
 (function(){
-  var intro=document.getElementById("cinematicIntro");
-  var button=document.getElementById("skipIntro");
-  if(!intro||!button)return;
-  function emergencyClose(event){
-    if(event){event.preventDefault();event.stopPropagation();}
-    if(typeof window.jodIntroSkipNow==="function"){
-      window.jodIntroSkipNow(event);
-      return;
-    }
-    if(window.__jodIntroWasClosed)return;
-    window.__jodIntroWasClosed=true;
-    intro.classList.add("hide");
-    intro.style.setProperty("display","none","important");
-    intro.style.setProperty("pointer-events","none","important");
-    window.dispatchEvent(new Event("jod:intro-closed"));
+  var intro=document.getElementById('cinematicIntro'),timer=null,hideTimer=null,closed=true,run=0;
+  function admin(){return (location.hash||'').toLowerCase().startsWith('#admin');}
+  function finishClose(token){
+    if(token!==run||!intro)return;
+    intro.style.setProperty('display','none','important');
+    intro.style.removeProperty('will-change');
+    if(!closed){closed=true;window.dispatchEvent(new Event('jod:intro-closed'));}
   }
-  button.addEventListener("click",emergencyClose,true);
-  button.addEventListener("keydown",function(event){
-    if(event.key==="Enter"||event.key===" ")emergencyClose(event);
-  },true);
-  window.setTimeout(function(){
-    if(!window.__jodIntroControllerReady)emergencyClose();
-  },8000);
+  function close(){
+    if(!intro||closed)return;
+    if(timer){clearTimeout(timer);timer=null;}
+    if(hideTimer){clearTimeout(hideTimer);hideTimer=null;}
+    var token=++run;
+    intro.classList.add('hide');
+    intro.style.setProperty('pointer-events','none','important');
+    intro.style.setProperty('will-change','opacity,transform,filter');
+    hideTimer=setTimeout(function(){hideTimer=null;finishClose(token);},1050);
+  }
+  function show(){
+    if(!intro)return;
+    if(admin()){closed=false;close();return;}
+    if(timer)clearTimeout(timer);
+    if(hideTimer)clearTimeout(hideTimer);
+    run++;closed=false;
+    /* Restart the independent CSS failsafe when Admin previews the intro again. */
+    intro.style.setProperty('animation','none','important');
+    void intro.offsetWidth;
+    intro.style.removeProperty('animation');
+    intro.classList.remove('hide');
+    intro.style.setProperty('display','grid','important');
+    intro.style.removeProperty('pointer-events');
+    intro.style.removeProperty('opacity');
+    intro.style.removeProperty('visibility');
+    intro.style.removeProperty('will-change');
+    timer=setTimeout(close,4600);
+  }
+  show();
+  document.getElementById('skipIntro')?.addEventListener('click',close);
+  window.addEventListener('keydown',function(e){if(e.key==='Escape'&&intro&&!intro.classList.contains('hide'))close();});
+  window.addEventListener('hashchange',function(){if(admin())close();});
+  window.jodAdminIntroPreview=show;
 })();
 </script>
-<style id="jod-intro-skip-instant-fix-v2">
-#cinematicIntro #skipIntro{
- position:absolute!important;z-index:2147483000!important;
- pointer-events:auto!important;touch-action:manipulation!important;
- user-select:none!important;-webkit-user-select:none!important;
- cursor:pointer!important;transform:none!important;
-}
-#cinematicIntro #skipIntro:active{transform:none!important}
-</style>
-
 <style id="jod-new-year-2027-popup">
 #jodNewYear2027{position:fixed;inset:0;z-index:100000;display:none;place-items:center;padding:20px;background:rgba(2,7,15,.78);backdrop-filter:blur(9px)}
 #jodNewYear2027.is-open{display:grid;animation:jodNYFade .28s ease-out}
@@ -1852,7 +1861,7 @@ body:not(.jod-neon-admin) a[href="#admin"],body:not(.jod-neon-admin) a[href^="#a
 body.jod-neon-admin-route .admin-wrap #jodNeonAdminGate{display:block}
 body.jod-neon-admin .admin-wrap #jodNeonAdminGate{display:none!important}
 
-
+/* Admin dashboard polish: keep the existing JOD X SHOP neon/gold palette. */
 .admin-wrap{max-width:1240px!important;padding:clamp(12px,2.5vw,28px)!important}
 .admin-box{border-radius:24px!important;background:linear-gradient(145deg,rgba(10,22,37,.98),rgba(5,10,20,.98))!important;border-color:rgba(54,222,255,.28)!important;box-shadow:0 18px 55px rgba(0,0,0,.35),0 0 32px rgba(0,220,255,.08)!important}
 .admin-head{padding:clamp(16px,2.4vw,26px)!important;margin-bottom:16px;border:1px solid rgba(63,224,255,.22);border-radius:20px;background:radial-gradient(ellipse at 12% 0%,rgba(0,213,255,.14),transparent 48%),linear-gradient(120deg,rgba(12,30,48,.96),rgba(13,12,35,.92))}
@@ -1889,7 +1898,7 @@ html[data-jod-theme="goldish"] #jodNeonAdminData .card{background:linear-gradien
 html[data-jod-theme="goldish"] #jodNeonAdminData input,html[data-jod-theme="goldish"] #jodNeonAdminData select,html[data-jod-theme="goldish"] #jodNeonAdminData textarea{background:#fffefa;color:#493715;border-color:#d6bd80}
 @media(max-width:650px){.admin-home-grid{grid-template-columns:1fr!important;gap:11px!important}.admin-orb-card{min-height:145px!important;padding:16px!important}.admin-page-top{padding-left:52px!important}.admin-page-top .btn{font-size:11px!important}.admin-wrap{margin:8px auto 22px!important}.admin-box{padding:12px!important}}
 
-
+/* JOD X SHOP Admin brand: reuse the intro's circular J + centered star identity. */
 .admin-head,.admin-page-top,#jodNeonAdminGate{position:relative}
 .admin-head,.admin-page-top{display:flex;align-items:center;gap:14px}
 .admin-head:before,.admin-page-top:before,#jodNeonAdminGate:before{
@@ -2493,7 +2502,7 @@ html[data-jod-theme="goldish"] #jodNeonAdminGate:after{
 @media(max-width:420px){.category-chip{font-size:10px!important;padding:13px 8px!important}.category-icon{font-size:20px}}
 </style>
 <style id="jod-neon-login-and-route-fixes">
-
+/* Neon-black themed message dialog replaces plain white browser alerts. */
 .jod-neon-alert-backdrop{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:22px;background:rgba(1,5,12,.78);backdrop-filter:blur(12px);animation:jodAlertFade .18s ease-out}
 .jod-neon-alert{width:min(420px,100%);padding:25px 22px 20px;border:1px solid #36eaffaa;border-radius:20px;background:radial-gradient(ellipse at 50% 0%,#12445a 0,transparent 58%),linear-gradient(145deg,#101b2c,#060b14);color:#effcff;box-shadow:0 0 0 1px #00dfff22,0 0 32px #00dfff44,0 22px 70px #000b;transform-origin:center;animation:jodAlertPop .24s cubic-bezier(.2,.8,.2,1)}
 .jod-neon-alert-mark{width:42px;height:42px;display:grid;place-items:center;margin:0 auto 13px;border:1px solid #42eaff;border-radius:14px;color:#70f3ff;font-size:22px;box-shadow:0 0 18px #00dfff55;background:#0a2637}
@@ -2553,20 +2562,20 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLevelUpPicker()
 .order-history-list{margin:16px 0;padding:14px;border-radius:12px;background:#0a1220;color:#cbd5e1}
 @media(max-width:480px){.category-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}.store-switcher button{font-size:12px}}
 
-
+/* FINAL FIX: Diamond Top Up / Membership tabs must switch the actual visible panel. */
 #shop .diamond-store-area.show-topup #diamonds{display:block!important}
 #shop .diamond-store-area.show-topup #passes{display:none!important}
 #shop .diamond-store-area.show-membership #diamonds{display:none!important}
 #shop .diamond-store-area.show-membership #passes{display:block!important}
 #shop .diamond-store-area .product-group[aria-hidden="true"]{display:none!important}
-
+/* The wide Free Fire Panel shortcut belongs to the home service grid only. */
 body:not(.route-home) #shop .panel-wide-chip{display:none!important}
 body.route-diamonds #shop .panel-wide-chip,
 body.route-likes #shop .panel-wide-chip,
 body.route-passes #shop .panel-wide-chip,
 body.route-guild-services #shop .panel-wide-chip{display:none!important}
 
-
+/* V4 FIX: service grid and reliable Top Up / Membership switching */
 #shop .shop-category-wrap .category-shortcuts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important}
 #shop .shop-category-wrap .category-chip{min-height:88px!important;font-size:13px!important}
 #shop .shop-category-wrap .panel-wide-chip{width:calc(100% - 22px)!important;max-width:100%!important;min-height:68px!important;margin:0 auto 20px!important;padding:10px!important;font-size:13px!important;flex-direction:row!important;gap:10px!important}
@@ -2658,7 +2667,7 @@ function jodSetTheme(v){if(!['neon','goldish'].includes(v))return;try{localStora
 })();
 </script>
 <style id="jod-goldish-complete-polish">
-
+/* GOLDISH: coherent premium palette across every route and overlay */
 html[data-jod-theme="goldish"]{--bg:#fbfaf6;--panel:#fffefa;--line:#dfc98f;--cyan:#a9781e;--gold:#bd9137;--muted:#71634a;--white:#302719;color-scheme:light}
 html[data-jod-theme="goldish"] body{background:radial-gradient(ellipse at 50% -12%,#fff0c6 0,transparent 42%),linear-gradient(135deg,#fbfaf6,#f7f0df 55%,#fffdf7)!important;color:#302719!important}
 html[data-jod-theme="goldish"] .neon-header,html[data-jod-theme="goldish"] .header,html[data-jod-theme="goldish"] header{background:rgba(255,253,246,.96)!important;border-color:#ddc58f!important;box-shadow:0 5px 24px #9b76251a}
@@ -2700,14 +2709,14 @@ html[data-jod-theme="goldish"] .category-chip:hover{box-shadow:0 8px 24px #b8872
 html[data-jod-theme="goldish"] .card{background:linear-gradient(145deg,#fffefa,#f1e7d2)!important;color:#302719!important}
 html[data-jod-theme="goldish"] .card h3,html[data-jod-theme="goldish"] .card .price{color:#8c641c!important}
 html[data-jod-theme="goldish"] .notice,html[data-jod-theme="goldish"] .muted-note{color:#786b53!important}
-
+/* Free Fire Panel: same footprint as the four category tiles, centered beneath them */
 #shop .shop-category-wrap .panel-wide-chip{display:flex!important;width:calc((100% - 11px)/2)!important;max-width:calc((100% - 11px)/2)!important;min-height:88px!important;height:88px!important;margin:11px auto 20px!important;padding:12px 10px!important;justify-content:center!important;align-items:center!important;border-radius:17px!important;flex-direction:column!important;gap:7px!important;box-sizing:border-box!important}
 #shop .shop-category-wrap .panel-wide-chip .category-icon{font-size:23px!important}
 #shop .shop-category-wrap .panel-wide-chip .category-label{font-size:12px!important;line-height:1.2!important;text-align:center!important}
 @media(max-width:480px){#shop .shop-category-wrap .panel-wide-chip{width:calc((100% - 9px)/2)!important;max-width:calc((100% - 9px)/2)!important;height:76px!important;min-height:76px!important;margin-top:9px!important}.rank-tier b{font-size:16px!important}}
 </style>
 <style id="jod-white-gold-global-completion">
-
+/* WHITE GOLD is an alternate theme only; Neon Dark remains untouched. */
 html[data-jod-theme="goldish"]{--bg:#fbf8f0;--panel:#fffdf8;--line:#dfc995;--cyan:#a97920;--gold:#b38732;--muted:#71634d;--white:#302719;color-scheme:light}
 html[data-jod-theme="goldish"] body{background:radial-gradient(ellipse at 12% 0%,#f5e8c8 0,transparent 35%),radial-gradient(ellipse at 90% 24%,#f9efd9 0,transparent 34%),#fbf8f0!important;color:#302719!important}
 html[data-jod-theme="goldish"] body :is(h1,h2,h3,h4,h5,b,strong,label,.section-head p,.group-heading p,.free-service-copy small,.free-service-copy b,.account-panel p,.account-panel small,.account-panel label,.setting-row,.setting-row p,.admin-wrap p,.admin-wrap label,.admin-wrap small,.admin-wrap b,.admin-wrap strong,.admin-wrap h2,.admin-wrap h3,.admin-wrap h4,.admin-wrap h5,.rank-tier,.rank-tier b,.rank-tier small,.rank-tier em){color:#40321d!important;text-shadow:none!important}
@@ -2751,7 +2760,7 @@ html[data-jod-theme="goldish"] #settings .jod-settings-page{background:linear-gr
 html[data-jod-theme="goldish"] #settings .jod-settings-page :is(h2,h3,p,label,small){color:#49371b!important}
 </style>
 <style id="jod-white-gold-full-site-v2">
-
+/* Complete alternate palette: every selector is scoped to White Gold only. */
 html[data-jod-theme="goldish"]{
  --bg:#fbf8f0!important;--panel:#fffdf8!important;--line:#dfc995!important;
  --cyan:#a97920!important;--gold:#b38732!important;--muted:#75684f!important;--white:#302719!important;
@@ -2788,7 +2797,7 @@ html[data-jod-theme="goldish"] .orb{background:radial-gradient(circle at 35% 28%
 html[data-jod-theme="goldish"] .orb:before,html[data-jod-theme="goldish"] .orb:after{border-color:#c69a4d99!important}
 html[data-jod-theme="goldish"] .jod-modal-panel{background:linear-gradient(145deg,#fffefa,#f0e3c6)!important;color:#44331b!important;border-color:#d8bd7d!important;box-shadow:0 15px 45px #76551d22!important}
 html[data-jod-theme="goldish"] .jod-modal-panel :where(h1,h2,h3,p,label,span,b,strong,small){color:#44331b!important}
-
+/* Panel shortcut: same tile width/height/gap as the four category shortcuts; smaller icon. */
 #shop .shop-category-wrap .panel-wide-chip{display:flex!important;box-sizing:border-box!important;width:calc((100% - 36px)/4)!important;max-width:calc((100% - 36px)/4)!important;min-height:58px!important;height:58px!important;margin:0 auto 20px!important;padding:9px 7px!important;gap:5px!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;border-radius:14px!important}
 #shop .shop-category-wrap .panel-wide-chip .category-icon{font-size:18px!important;line-height:1!important;filter:none!important}
 #shop .shop-category-wrap .panel-wide-chip .category-label{font-size:10px!important;line-height:1.15!important;letter-spacing:.25px!important;text-align:center!important;white-space:normal!important}
@@ -2796,7 +2805,7 @@ html[data-jod-theme="goldish"] #shop .shop-category-wrap .panel-wide-chip{backgr
 @media(max-width:760px){#shop .shop-category-wrap .panel-wide-chip{width:calc((100% - 9px)/2)!important;max-width:calc((100% - 9px)/2)!important;min-height:54px!important;height:54px!important;margin:0 auto 20px!important}#shop .shop-category-wrap .panel-wide-chip .category-icon{font-size:17px!important}#shop .shop-category-wrap .panel-wide-chip .category-label{font-size:10px!important}}
 </style>
 <style id="jod-gold-white-complete-repair">
-
+/* Stable premium intro: no blank gradient block, no delayed/glitchy reveal. */
 .cinematic-intro{background:radial-gradient(ellipse at 50% 48%,#fff9e9 0%,#f4e4b9 52%,#e8d39b 100%)!important;color:#4b3514;transition:opacity .45s ease,visibility .45s ease}
 .intro-vignette{background:radial-gradient(ellipse at center,#fffdf5 0%,#f7e9c6 58%,#e8d39b 100%)!important;animation:introVignette 1.8s ease both}
 .intro-light-a{background:#e5c16a!important;opacity:.18!important}.intro-light-b{background:#fff4d4!important;opacity:.22!important}
@@ -2809,11 +2818,11 @@ html[data-jod-theme="goldish"] .intro-title span{display:inline-block!important;
 .intro-line{background:linear-gradient(90deg,transparent,#b88a2e,#f2dfaa,#b88a2e,transparent)!important}
 .intro-skip{background:#fffaf0!important;color:#75551c!important;border-color:#c8a75e!important}
 .intro-progress{background:#e7d8b5!important}.intro-progress i{background:linear-gradient(90deg,#9d711f,#e7c76e,#fff0bf)!important}
-
+/* All service/panel icon art returns to the same full-size visual scale. */
 .category-icon{font-size:43px!important;line-height:1.15!important;min-width:43px!important;min-height:43px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
 #shop .panel-wide-chip .category-icon{font-size:43px!important;min-width:43px!important;min-height:43px!important}
 .bottom-nav .nav-ico{font-size:21px!important;line-height:1.15!important}
-
+/* Replace residual ash, slate and blue surfaces inside every store/service panel. */
 html[data-jod-theme="goldish"] #shop .category-chip,
 html[data-jod-theme="goldish"] #shop .panel-wide-chip,
 html[data-jod-theme="goldish"] #shop .diamond-store-area,
@@ -2856,17 +2865,17 @@ html[data-jod-theme="goldish"] .muted-note{color:#75664c!important}
 html[data-jod-theme="goldish"] input,html[data-jod-theme="goldish"] select,html[data-jod-theme="goldish"] textarea{background:#fffdf7!important;border-color:#d8bd7c!important;color:#493719!important}
 html[data-jod-theme="goldish"] .jod-settings-page{background:linear-gradient(145deg,#fffefa,#f2e6c9)!important;border:1px solid #d8bd7c!important}
 html[data-jod-theme="goldish"] .jod-settings-panel .setting-row{padding:14px;margin:10px 0;border:1px solid #ddc58f!important;border-radius:13px;background:linear-gradient(145deg,#fffefa,#f5edda)!important}
-
+/* Gold-brown glow for the JOD X SHOP wordmark, without changing its text/layout. */
 html[data-jod-theme="goldish"] .neon-header .logo{color:#fffdf7!important;text-shadow:0 0 5px #c69a3d,0 0 12px #c69a3d99,0 0 24px #e2bd6555!important}
 html[data-jod-theme="goldish"] .neon-header .logo span{background:linear-gradient(90deg,#9b6d18,#e7c66f,#fff0bd,#b17d22)!important;background-size:220% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;animation:introGoldSweep 3.2s ease-in-out infinite alternate!important}
-
+/* Settings page retains the full preference controls and adds a direct logout action. */
 html[data-jod-theme="goldish"] #settings .jod-settings-page{color:#493719!important}
 html[data-jod-theme="goldish"] #settings .btn.secondary{background:linear-gradient(145deg,#fffaf0,#ead7a9)!important;color:#70521c!important;border-color:#c9a85e!important}
 @media(max-width:480px){.category-icon{font-size:43px!important;min-width:43px!important;min-height:43px!important}#shop .panel-wide-chip .category-icon{font-size:43px!important}}
 </style>
 <script id="jod-settings-sync-fix">(function(){try{var t=localStorage.getItem('jodTheme')||document.documentElement.dataset.jodTheme||'neon';if(!['neon','goldish'].includes(t))t='neon';document.documentElement.dataset.jodTheme=t;var ts=document.getElementById('jodTheme');if(ts)ts.value=t;var l=localStorage.getItem('jodLanguage')||'en';var ls=document.getElementById('jodLanguage');if(ls)ls.value=l;}catch(e){}})();</script>
 <style id="jod-final-panel-settings-account-goldish-fix">
-
+/* Free Fire Panel shortcut: exactly the same visual footprint and icon scale as the other category tiles. */
 #shop .shop-category-wrap .category-shortcuts .category-chip,
 #shop .shop-category-wrap .panel-wide-chip{box-sizing:border-box!important;min-height:88px!important;height:88px!important;padding:12px 10px!important;border-radius:17px!important;gap:8px!important;}
 #shop .shop-category-wrap .category-shortcuts .category-chip .category-icon,
@@ -2882,11 +2891,11 @@ html[data-jod-theme="goldish"] #settings .btn.secondary{background:linear-gradie
  #shop .shop-category-wrap .category-shortcuts .category-chip .category-icon,
  #shop .shop-category-wrap .panel-wide-chip .category-icon{font-size:28px!important;}
 }
-
+/* Keep the settings page available when the top-right gear is tapped. */
 body.route-settings main>#settings{display:block!important;visibility:visible!important;opacity:1!important;}
 body.route-settings main>#settings .jod-settings-page,
 body.route-settings main>#settings #jodSettingsPanel{display:block!important;visibility:visible!important;opacity:1!important;}
-
+/* Goldish theme must also style account details, notices, settings and checkout—not Neon leftovers. */
 html[data-jod-theme="goldish"] .checkout-overlay{background:rgba(72,52,19,.42)!important;backdrop-filter:blur(10px)}
 html[data-jod-theme="goldish"] .checkout-panel{background:linear-gradient(155deg,#fffdf7,#f5ead0 70%,#fffaf0)!important;border:1px solid #c9a65c!important;color:#40321d!important;box-shadow:0 18px 55px #8d6a2b35!important}
 html[data-jod-theme="goldish"] .checkout-panel h2,
@@ -2933,7 +2942,7 @@ html[data-jod-theme="goldish"] .account-tool-card{background:linear-gradient(145
 })();
 </script>
 <style id="jod-final-theme-intro-account-repair">
-
+/* Account restored to the original member dashboard layout */
 .account-topline{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 12px}
 .account-topline>div{min-width:0}
 .account-settings-icon{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border-radius:14px;text-decoration:none;background:linear-gradient(145deg,#fffdf6,#ead8ae);color:#76501a;border:1px solid #c69b43;box-shadow:0 3px 14px #9c762b24;transition:transform .2s,box-shadow .2s}
@@ -2941,7 +2950,7 @@ html[data-jod-theme="goldish"] .account-tool-card{background:linear-gradient(145
 .account-settings-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 html[data-jod-theme="goldish"] #account .account-settings-icon{background:linear-gradient(145deg,#fffefa,#e8d2a2)!important;border-color:#c69b43!important;color:#76501a!important;box-shadow:0 0 17px #c69b4333!important}
 html[data-jod-theme="neon"] #account .account-settings-icon{background:linear-gradient(145deg,#10232d,#172033)!important;border-color:#28e4d1!important;color:#72fff0!important;box-shadow:0 0 17px #20e7d455!important}
-
+/* Intro always paints all text and controls; independent palettes for both themes */
 .cinematic-intro{isolation:isolate;opacity:1;visibility:visible}
 .intro-content{z-index:2;opacity:1;animation:introReveal 3.8s cubic-bezier(.2,.8,.2,1) both}
 .intro-mark,.intro-kicker,.intro-title,.intro-title span,.intro-sub,.intro-line{visibility:visible;opacity:1}
@@ -2968,7 +2977,7 @@ html[data-jod-theme="neon"] .intro-kicker{color:#6eeaff!important}
 html[data-jod-theme="neon"] .intro-title{color:#f2fbff!important;text-shadow:0 5px 35px #000,0 0 25px #24dfff55!important}
 html[data-jod-theme="neon"] .intro-title span{background:linear-gradient(100deg,#efffff,#34dcff,#a5a0ff)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
 html[data-jod-theme="neon"] .intro-sub{color:#bafaff!important}
-
+/* Settings and subpages inherit the selected theme, not the old grey defaults */
 html[data-jod-theme="goldish"] .settings-page,html[data-jod-theme="goldish"] #order-vault,html[data-jod-theme="goldish"] #add-money,html[data-jod-theme="goldish"] .panel-subpage,html[data-jod-theme="goldish"] .settings-card,html[data-jod-theme="goldish"] .jod-settings-page,html[data-jod-theme="goldish"] .jod-settings-panel{background:linear-gradient(145deg,#fffefa,#f2e7cf)!important;color:#382b18!important;border-color:#d8bd7d!important}
 html[data-jod-theme="goldish"] .settings-page h2,html[data-jod-theme="goldish"] .settings-page h3,html[data-jod-theme="goldish"] .settings-page label,html[data-jod-theme="goldish"] .settings-page p,html[data-jod-theme="goldish"] .jod-settings-page h2,html[data-jod-theme="goldish"] .jod-settings-page label,html[data-jod-theme="goldish"] .jod-settings-page p{color:#59431f!important}
 html[data-jod-theme="goldish"] .settings-page select,html[data-jod-theme="goldish"] .settings-page input,html[data-jod-theme="goldish"] .jod-settings-page select,html[data-jod-theme="goldish"] .jod-settings-page input{background:#fffdf7!important;color:#493719!important;border:1px solid #cdb477!important;color-scheme:light}
@@ -3003,7 +3012,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 
 <style id="jod-wallet-profile-goldish-and-rank-motion-final">
-
+/* Restore the isolated GOLDISH surfaces for Wallet and Account/Profile only. */
 html[data-jod-theme="goldish"] #wallet .wallet-panel{background:linear-gradient(145deg,#fffefa 0%,#f2e6c9 100%)!important;border:1px solid #d8bd7d!important;color:#49371b!important;box-shadow:0 8px 26px #98752a20,inset 0 1px #fff!important}
 html[data-jod-theme="goldish"] #wallet .wallet-balance-card{background:linear-gradient(125deg,#fff8e5 0%,#ead29a 52%,#d8b765 100%)!important;border:1px solid #c8a253!important;color:#49330e!important;box-shadow:0 8px 24px #98702c25,inset 0 1px #fff9e8!important}
 html[data-jod-theme="goldish"] #wallet .wallet-balance-card :is(small,strong,span){color:#49330e!important;text-shadow:none!important}
@@ -3014,7 +3023,7 @@ html[data-jod-theme="goldish"] #account .jod-account-profile-final :is(.jod-prof
 html[data-jod-theme="goldish"] #account .jod-identity-item,html[data-jod-theme="goldish"] #account .jod-member-chip{background:linear-gradient(145deg,#fffdf7,#efe1c2)!important;border-color:#d9bd7d!important;color:#49371b!important}
 html[data-jod-theme="goldish"] #account .jod-wallet-card{background:linear-gradient(125deg,#fff8e7,#ead5a4 60%,#f7edcf)!important;border:1px solid #d2b36b!important;color:#49371b!important;box-shadow:0 7px 20px #98752a1c!important}
 html[data-jod-theme="goldish"] #account .jod-wallet-card :is(.jod-wallet-heading,.jod-wallet-card>strong,.jod-wallet-card>small){color:#49371b!important;text-shadow:none!important}
-
+/* Smoother, more visible tier animation without changing tier colors or NEON styling. */
 #rank-system .rank-tier{will-change:transform,box-shadow;transition:transform .42s cubic-bezier(.2,.75,.25,1),box-shadow .42s ease,border-color .42s ease}
 #rank-system .tier-heroic{animation:rankHeroicFlow 3.2s ease-in-out infinite}
 #rank-system .tier-master{animation:rankMasterFlow 2.8s ease-in-out infinite}
@@ -3027,7 +3036,7 @@ html[data-jod-theme="goldish"] #account .jod-wallet-card :is(.jod-wallet-heading
 </style>
 
 <style id="jod-goldish-account-profile-complete-fix">
-
+/* GOLDISH account profile: remove every leftover ash/slate tone under the avatar and across the profile card. */
 html[data-jod-theme="goldish"] #account .jod-account-profile-final,
 html[data-jod-theme="goldish"] #account .jod-account-profile-final :where(h1,h2,h3,h4,p,b,strong,small,label,span,em,div,a,button){
   text-shadow:none!important;
@@ -3087,7 +3096,7 @@ html[data-jod-theme="goldish"] #account .jod-account-profile-final .jod-wallet-c
 
 
 <style id="jod-account-avatar-size-and-corner-badge-fix">
-
+/* Account avatar: slightly larger standard circle with a corner-mounted online check. */
 #account .jod-account-profile-final .jod-profile-avatar-wrap{
   width:120px!important;height:120px!important;position:relative!important;margin:0 auto 4px!important;
 }
@@ -3108,11 +3117,11 @@ html[data-jod-theme="goldish"] #account .jod-account-profile-final .jod-wallet-c
 </style>
 
 <style id="jod-rank-emblem-and-themed-settings-popups">
-
+/* Rank cards retain their own Free-Fire-inspired identity colors in every site theme. */
 @keyframes heroicRise{0%,100%{transform:translateY(0);filter:saturate(1);box-shadow:0 0 14px #ff4b3b55}50%{transform:translateY(-5px);filter:saturate(1.3);box-shadow:0 0 30px #ff684099,0 10px 22px #0005}}
 @keyframes masterRise{0%,100%{transform:translateY(0);filter:saturate(1);box-shadow:0 0 18px #9d54ff55}50%{transform:translateY(-5px);filter:saturate(1.3);box-shadow:0 0 34px #a66affaa,0 10px 22px #0005}}
 @keyframes grandmasterFullRainbow{0%{background-position:0% 50%;filter:hue-rotate(0)}100%{background-position:450% 50%;filter:hue-rotate(22deg)}}
-
+/* Real custom dropdowns: unlike native OS select popups, these can follow either site theme. */
 #jodSettingsPanel .jod-themed-select{position:relative;width:100%;z-index:4}
 #jodSettingsPanel .jod-themed-select.is-open{z-index:30}
 #jodSettingsPanel .jod-themed-select-native{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;left:-9999px!important}
@@ -3153,7 +3162,7 @@ html[data-jod-theme="goldish"] #jodSettingsPanel .jod-themed-select-option:hover
 
 
 <style id="jod-profile-name-verification-and-rank-icon-fix">
-
+/* Verification belongs beside the display name, never on the avatar. */
 #account .jod-profile-name-line{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap}
 #account .jod-name-verified-tick{width:19px;height:19px;flex:0 0 19px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#1688f5;color:#fff;font-size:13px;font-weight:1000;line-height:1;box-shadow:0 0 10px #1688f577}
 #account .jod-name-verified-tick[hidden],#account .jod-verified[hidden]{display:none!important}
@@ -3222,7 +3231,7 @@ html[data-jod-theme="goldish"] #jodSettingsPanel .jod-themed-select-option:hover
 </script>
 
 <style id="jod-gold-logo-glow-and-gentle-icons">
-
+/* Only the five homepage service shortcuts: a small, airy icon-size increase. */
 #shop .shop-category-wrap .category-shortcuts .category-chip .category-icon,
 #shop .shop-category-wrap .panel-wide-chip .category-icon{
   font-size:39px!important;line-height:1.08!important;
@@ -3235,7 +3244,7 @@ html[data-jod-theme="goldish"] #jodSettingsPanel .jod-themed-select-option:hover
  #shop .shop-category-wrap .category-shortcuts .category-chip .category-icon,
  #shop .shop-category-wrap .panel-wide-chip .category-icon{font-size:37px!important}
 }
-
+/* Goldish JOD X SHOP wordmark: bright gold glow with a restrained moving flash. */
 html[data-jod-theme="goldish"] .neon-header .logo,
 html[data-jod-theme="goldish"] .nav .logo{
  color:#fff5cf!important;
@@ -3255,7 +3264,7 @@ html[data-jod-theme="goldish"] .nav .logo span{
 @media(prefers-reduced-motion:reduce){html[data-jod-theme="goldish"] .nav .logo,html[data-jod-theme="goldish"] .neon-header .logo,html[data-jod-theme="goldish"] .nav .logo span,html[data-jod-theme="goldish"] .neon-header .logo span{animation:none!important}}
 </style>
 <style id="jod-account-profile-edit-and-preview-fix">
-
+/* Private account area is shown only after Neon confirms a signed-in user. */
 #account .jod-account-profile-final{display:flex!important;visibility:visible!important;opacity:1!important}
 #account .jod-profile-name-line{display:flex;align-items:center;justify-content:center;gap:8px}
 #account .jod-profile-name-line h3{margin:0!important}
@@ -3272,7 +3281,7 @@ html[data-jod-theme="neon"] #account .jod-edit-profile-name{color:#65efff;border
 
 
 <style id="jod-goldish-orders-and-neon-rank-identity-match">
-
+/* GOLDISH theme: Order Vault must stay Goldish throughout, including its inner history surface and text. */
 html[data-jod-theme="goldish"] body.route-order-vault #order-vault,
 html[data-jod-theme="goldish"] body.route-order-vault #order-vault .panel-inner{
   background:linear-gradient(145deg,#fffefa 0%,#f4e8cc 58%,#fffaf0 100%)!important;
@@ -3289,7 +3298,8 @@ html[data-jod-theme="goldish"] #order-vault .order-history-list{
   box-shadow:0 5px 18px #98752a18,inset 0 1px #fff!important;
 }
 
-
+/* Keep all eight rank identities identical across NEON and GOLDISH themes.
+   Goldish receives only a subtle glossy highlight; rank hues and existing motion remain intact. */
 html[data-jod-theme="goldish"] #rank-system .rank-tier{
   color:#f7fbff!important;position:relative;isolation:isolate;overflow:hidden;
   box-shadow:0 7px 20px #17121b24,inset 0 1px #ffffff38!important;
@@ -3317,7 +3327,7 @@ html[data-jod-theme="goldish"] #rank-system .tier-grandmaster:before{
 html[data-jod-theme="goldish"] #rank-system .tier-grandmaster b{color:#ffe39a!important;text-shadow:0 0 10px #ffd45a,0 0 22px #ff9d35!important}
 html[data-jod-theme="goldish"] #rank-system .tier-grandmaster .tier-medal{filter:drop-shadow(0 0 10px #ffd45a)!important}
 html[data-jod-theme="goldish"] #rank-system .tier-grandmaster em{color:#ffe49b!important;text-shadow:0 0 12px #ffca52!important}
-
+/* Gloss pass shared by every medal, without changing the rank emblem itself. */
 html[data-jod-theme="goldish"] #rank-system .rank-tier:after{
   content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
   background:linear-gradient(105deg,transparent 20%,#ffffff26 48%,transparent 72%);
@@ -3384,7 +3394,7 @@ html[data-jod-theme="goldish"] #jodRankAboveHead.rank-grandmaster{
 
 
 <style id="jod-goldish-bright-gold-polish">
-
+/* Homepage service cards: roomier icons and clearer typography in both themes */
 #shop .shop-category-wrap .category-chip{min-height:108px!important;padding:13px 11px!important;gap:9px!important}
 #shop .shop-category-wrap .category-icon{font-size:37px!important;line-height:1.12!important;flex:0 0 auto!important}
 #shop .shop-category-wrap .category-label{font-size:15px!important;line-height:1.25!important;letter-spacing:.1px!important}
@@ -3400,7 +3410,7 @@ html[data-jod-theme="goldish"] #jodRankAboveHead.rank-grandmaster{
  #shop .shop-category-wrap .panel-wide-chip .category-icon{font-size:34px!important}
 }
 
-
+/* Goldish: luminous champagne gold accents, retaining its light premium base */
 html[data-jod-theme="goldish"]{--cyan:#d5a52e;--gold:#f2c75b}
 html[data-jod-theme="goldish"] .logo span,
 html[data-jod-theme="goldish"] .eyebrow,
@@ -3449,7 +3459,7 @@ html[data-jod-theme="goldish"] .price{filter:drop-shadow(0 0 6px #e9bd4c66);text
 </style>
 
 <style id="jod-final-goldish-icon-and-logo-refine">
-
+/* Slightly roomier homepage service cubes; keep the layout airy */
 #shop .shop-category-wrap .category-chip{
   min-height:114px!important;
   padding:14px 12px!important;
@@ -3474,7 +3484,7 @@ html[data-jod-theme="goldish"] .price{filter:drop-shadow(0 0 6px #e9bd4c66);text
   #shop .shop-category-wrap .panel-wide-chip .category-icon{font-size:36px!important}
 }
 
-
+/* Bright, reflective real-gold accents across the Goldish theme */
 html[data-jod-theme="goldish"]{--cyan:#e8b936!important;--gold:#ffd95b!important}
 html[data-jod-theme="goldish"] .category-chip,
 html[data-jod-theme="goldish"] .panel-tab,
@@ -3502,7 +3512,7 @@ html[data-jod-theme="goldish"] .account-section-title{
   color:#b77a00!important;
   text-shadow:0 0 2px #fff7cf,0 0 8px #ffd84a,0 0 17px #ffbf24aa!important;
 }
-
+/* JOD X SHOP: unmistakable bright-gold lettering with a soft white highlight */
 html[data-jod-theme="goldish"] .logo{
   position:relative;
   isolation:isolate;
@@ -3582,7 +3592,7 @@ html[data-jod-theme="neon"] .header-login{border-color:#35dff5;background:linear
 </style>
 
 <style id="jod-settings-auth-visibility">
-
+/* Guests may change only language and theme. All account/security/settings actions require sign-in. */
 #jodSettingsPanel>.jod-settings-auth-only{display:none!important}
 body.jod-customer-authenticated #jodSettingsPanel>.jod-settings-auth-only{display:block!important}
 </style>
@@ -3598,7 +3608,7 @@ body.jod-customer-authenticated #jodSettingsPanel>.jod-settings-auth-only{displa
 </script>
 
 <style id="jod-premium-inline-final">
-
+/* Premium, consistent controls — Neon and Goldish remain separate */
 .btn,button.btn,.payment-choice,.panel-tab,.category-chip,.gravity-toggle,.jod-identity-item button{
  border-radius:14px!important;font-weight:850;letter-spacing:.2px;
  transition:transform .22s ease,box-shadow .22s ease,filter .22s ease,border-color .22s ease!important;
@@ -3625,7 +3635,7 @@ html[data-jod-theme="neon"] #likes .category-icon{filter:drop-shadow(0 0 8px #ff
 html[data-jod-theme="goldish"] .btn,html[data-jod-theme="goldish"] button.btn{border-radius:14px!important}
 .bottom-nav .nav-ico{font-size:20px!important}
 @media(max-width:600px){.bottom-nav .nav-ico{font-size:20px!important}}
-
+/* Inline checkout: keep purchase details in the current section, never as a full-screen popup */
 #jodCheckout.open{
  position:relative!important;inset:auto!important;z-index:2!important;
  display:block!important;align-items:stretch!important;justify-content:stretch!important;
@@ -3701,7 +3711,7 @@ html[data-jod-theme="goldish"] .jod-panel-inline-detail{border-color:#d5a52e88}
 </style>
 
 <style id="jod-goldish-full-theme-motion">
-
+/* Goldish theme: warm metallic glow across navigation and account controls */
 html[data-jod-theme="goldish"] .bottom-nav{
  border-top-color:#e9bf4d!important;
  box-shadow:0 -5px 24px #d99b1644,0 0 18px #ffe17a22!important;
@@ -3729,9 +3739,9 @@ html[data-jod-theme="goldish"] .rank-card.first{box-shadow:0 0 16px #ffd84a99,0 
 
 <style id="jod-order-vault-live-and-layout-fix">
 .jod-order-vault-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.jod-order-vault-heading h2{margin:0}.jod-orders-live{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border:1px solid #22c97966;border-radius:999px;color:#42df91;background:#0b2b20;font-size:10px;font-weight:900;letter-spacing:1px}.jod-orders-live i{width:8px;height:8px;border-radius:50%;background:#28dc82;box-shadow:0 0 9px #28dc82;display:inline-block;animation:jodLivePulse 1.8s ease-in-out infinite}.jod-order-summary{display:flex;align-items:center;gap:12px;padding:13px 15px;margin:16px 0;border:1px solid #2c5268;border-radius:14px;background:linear-gradient(135deg,#101d2d,#0d1725)}.jod-order-summary>span{font-size:11px;font-weight:800;letter-spacing:.8px;color:#a8bbcf}.jod-order-summary>strong{font-size:24px;color:#53eaff;margin-right:auto}.jod-order-summary .btn{width:auto;margin:0;padding:9px 13px;font-size:11px}.jod-orders-empty{display:grid;place-items:center;gap:7px;min-height:145px;padding:20px;text-align:center;border:1px dashed #3b5269;border-radius:15px;background:#0b1220}.jod-orders-empty strong{font-size:24px;color:#a9b7ca}.jod-orders-empty span{font-size:12px;color:#94a4b9}.jod-live-order-card{padding:14px;margin:9px 0;border:1px solid #2b5268;border-radius:14px;background:linear-gradient(135deg,#101d2d,#0b1421)}.jod-live-order-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.jod-live-order-top>b{font-size:14px}.jod-order-status{font-size:9px;font-weight:900;letter-spacing:.6px;color:#69e7aa;border:1px solid #43d98a55;background:#103226;border-radius:20px;padding:5px 8px}.jod-live-order-card p{margin:9px 0 5px;color:#d3dfed;font-size:12px}.jod-live-order-card small{color:#8294aa;font-size:10px}@keyframes jodLivePulse{50%{opacity:.55;box-shadow:0 0 3px #28dc82}}
-
+/* Keep the footer in normal document flow, clear of the fixed mobile navigation. */
 footer#contact{position:relative;display:block;clear:both;width:100%;margin:26px 0 0;padding:26px 16px calc(112px + env(safe-area-inset-bottom));line-height:1.85;box-sizing:border-box;overflow-wrap:anywhere}
-
+/* Neon theme: return to a clean, classic dark storefront with restrained cyan accents. */
 html[data-jod-theme="neon"] body{background:radial-gradient(ellipse at 50% 0%,#0b2635 0,transparent 42%),#070b13!important}
 html[data-jod-theme="neon"] .logo,html[data-jod-theme="neon"] .logo span{background:none!important;color:#54eaff!important;-webkit-text-fill-color:#54eaff!important;text-shadow:0 0 10px #26dfff55!important;animation:none!important}
 html[data-jod-theme="neon"] .hero h1 span{animation:none!important;text-shadow:0 0 18px #26dfff44!important}
@@ -3799,7 +3809,7 @@ footer#contact a{display:inline-block!important;max-width:100%!important;overflo
 @media(max-width:480px){.wallet-stats{grid-template-columns:repeat(3,minmax(0,1fr))!important}.wallet-stats>div{padding:12px 7px!important}.wallet-stats small{font-size:9px!important}.wallet-stats b{font-size:14px!important}.wallet-balance-card{min-height:138px!important}#order-vault .jod-order-summary button{margin-left:0!important}}
 @media(prefers-reduced-motion:reduce){#order-vault .jod-orders-live i{animation:none!important}}
 
-
+/* Business overview: prominent metrics and wide analytics */
 body.route-admin #adminOverviewMetrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 22px}
 body.route-admin #adminOverviewMetrics .admin-kpi{min-height:118px;padding:20px 19px;border-radius:15px;background:linear-gradient(145deg,#142438,#0b1522);border-color:#2b435d}
 body.route-admin #adminOverviewMetrics .admin-kpi small{font-size:11px;letter-spacing:.2px}
@@ -4010,7 +4020,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 html[data-jod-theme="goldish"] .jod-admin-view-title{border-color:#ddc58f}
 </style> 
 <style id="jod-admin-experience-and-theme-polish">
-
+/* A cleaner segmented theme selector: no slash separators or cramped labels. */
 .jod-theme-switch{gap:3px!important;padding:4px!important;border-radius:14px!important;min-height:36px!important;box-shadow:0 3px 14px #00000012!important}
 .jod-theme-switch>span{display:none!important}
 .jod-theme-switch button{min-height:28px!important;padding:6px 11px!important;border-radius:10px!important;font-size:10px!important;letter-spacing:.55px!important;transition:background .22s,color .22s,box-shadow .22s!important}
@@ -4020,7 +4030,7 @@ html[data-jod-theme="goldish"] .jod-theme-switch{background:linear-gradient(145d
 html[data-jod-theme="goldish"] .jod-theme-switch button{color:#80602b!important}
 html[data-jod-theme="goldish"] .jod-theme-switch button.active{background:linear-gradient(120deg,#f0d58d,#fff9e8,#e5c16b)!important;color:#67450d!important;box-shadow:inset 0 0 0 1px #fff9d9,0 2px 10px #bd913744!important}
 @media(max-width:600px){.nav.neon-header>.jod-theme-switch{padding:3px!important;gap:2px!important}.nav.neon-header>.jod-theme-switch button{padding:5px 7px!important;font-size:9px!important}}
-
+/* Branded intro: balanced logo lockup and a clear premium panel without changing Neon colours. */
 .cinematic-intro{display:grid!important;place-items:center!important;padding:24px!important;overflow:hidden!important}
 .cinematic-intro:after{content:"";position:absolute;inset:12px;border:1px solid #ffffff18;border-radius:28px;pointer-events:none}
 .intro-content{width:min(440px,92vw)!important;padding:34px 24px 30px!important;border:1px solid #ffffff26!important;border-radius:28px!important;background:linear-gradient(145deg,#ffffff0d,#ffffff04)!important;backdrop-filter:blur(10px)!important;box-shadow:0 24px 80px #0004,inset 0 1px #ffffff20!important}
@@ -4071,7 +4081,7 @@ html[data-jod-theme="goldish"] .admin-experience-foot{border-color:#e4d3ac!impor
 })();
 </script>
 <style id="jod-reference-exact-visual-repair">
-
+/* Match the uploaded reference HTML: preserve the original tile geometry and emoji scale. */
 #shop .shop-category-wrap .category-shortcuts{
  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
  gap:12px!important;margin:22px 0 14px!important;
@@ -4116,7 +4126,7 @@ html[data-jod-theme="goldish"] .admin-experience-foot{border-color:#e4d3ac!impor
  #shop .shop-category-wrap .panel-wide-chip{min-height:110px!important;height:110px!important;padding:13px 6px!important}
  #shop .shop-category-wrap .panel-wide-chip .category-icon{font-size:38px!important}
 }
-
+/* Restore the original full-screen cinematic intro: no boxed card around the logo/text. */
 .cinematic-intro{position:fixed!important;inset:0!important;display:grid!important;place-items:center!important;padding:0!important}
 .intro-content{
  width:auto!important;max-width:none!important;min-width:0!important;
@@ -4126,7 +4136,7 @@ html[data-jod-theme="goldish"] .admin-experience-foot{border-color:#e4d3ac!impor
 .intro-mark{margin:0 auto 24px!important}
 .intro-title{white-space:nowrap!important}
 @media(max-width:480px){.intro-content{padding:18px 12px!important}.intro-title{font-size:clamp(38px,10vw,62px)!important}}
-
+/* Keep the two theme palettes strictly isolated. */
 html[data-jod-theme="neon"] .cinematic-intro{background:#050810!important;color:#f2fbff!important}
 html[data-jod-theme="neon"] .intro-vignette{background:radial-gradient(ellipse at center,#07334b 0,#10182a 34%,#050810 75%)!important}
 html[data-jod-theme="neon"] .intro-mark{background:transparent!important;border-color:#39eaff!important;color:#eaffff!important}
@@ -4141,7 +4151,7 @@ html[data-jod-theme="goldish"] .intro-mark{background:radial-gradient(circle,#ff
 html[data-jod-theme="goldish"] .intro-kicker,html[data-jod-theme="goldish"] .intro-sub{color:#80632b!important}
 html[data-jod-theme="goldish"] .intro-title{color:#493516!important;text-shadow:none!important}
 html[data-jod-theme="goldish"] .intro-title span{background:linear-gradient(100deg,#8c6115,#d8b45b,#fff0b8,#a9781e)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
-
+/* Every purchase action follows the active theme, not a generic white button style. */
 html[data-jod-theme="neon"] body :where(.btn,.buy-now,.buy-btn,.panel-buy-now,.checkout-submit,.panel-option button,.package-card button,.product-card button){
  background:linear-gradient(110deg,#00c9b7,#36eaff 55%,#9b8cff)!important;color:#06131a!important;
  border:1px solid #45eaff!important;box-shadow:0 0 12px #32e6ff66,0 0 25px #8b5cff33!important;
@@ -4151,7 +4161,7 @@ html[data-jod-theme="goldish"] body :where(.btn,.buy-now,.buy-btn,.panel-buy-now
  background:linear-gradient(110deg,#c69b43 0%,#f8edce 48%,#d4ae5c 100%)!important;color:#39290f!important;
  border:1px solid #b98c35!important;box-shadow:0 0 0 2px #fff8e9,0 0 0 4px #d5b66f88,0 5px 18px #9d742c35!important;
 }
-
+/* Orders: keep the count/empty state at the top and navigation/support actions at the bottom. */
 #order-vault .panel-inner{display:flex!important;flex-direction:column!important;min-height:560px!important}
 #order-vault .jod-order-vault-heading,#order-vault .jod-order-summary{flex:0 0 auto!important}
 #order-vault .order-history-list{flex:1 1 auto!important;min-height:280px!important;margin:14px 0!important;display:flex!important;align-items:flex-start!important;justify-content:flex-start!important}
@@ -4160,7 +4170,7 @@ html[data-jod-theme="goldish"] body :where(.btn,.buy-now,.buy-btn,.panel-buy-now
 #order-vault .jod-orders-empty strong{order:0!important;margin:0 0 8px!important}
 #order-vault .jod-orders-empty span{order:1!important}
 @media(max-width:600px){#order-vault .panel-inner{min-height:590px!important}#order-vault .order-history-list{min-height:330px!important}}
-
+/* Admin keeps a separate theme palette and never inherits storefront Goldish styles in Neon mode. */
 html[data-jod-theme="neon"] .admin-sidebar{background:linear-gradient(180deg,#0b1d2d,#080e19)!important;border-color:#24566b!important}
 html[data-jod-theme="neon"] .admin-side-link.active,html[data-jod-theme="neon"] .admin-side-link:hover{background:linear-gradient(110deg,#0c3042,#171632)!important;color:#aaf8ff!important;border-color:#287b98!important;box-shadow:0 0 13px #20dfff20!important}
 html[data-jod-theme="goldish"] .admin-sidebar{background:linear-gradient(180deg,#fffdf6,#f0e3c4)!important;border-color:#d8bd7b!important;color:#493516!important}
@@ -4170,7 +4180,7 @@ html[data-jod-theme="goldish"] .admin-side-link.active,html[data-jod-theme="gold
 
 
 <style id="jod-original-cinematic-intro-restore">
-
+/* Restore the original full-screen cinematic intro from the user's reference HTML. */
 #cinematicIntro{
  position:fixed!important;inset:0!important;z-index:99999!important;
  display:grid!important;place-items:center!important;overflow:hidden!important;
@@ -4241,7 +4251,7 @@ html[data-jod-theme="goldish"] .admin-side-link.active,html[data-jod-theme="gold
  background:linear-gradient(90deg,#087da8,#47eaff,#b0a0ff)!important;
  animation:introProgress 4.6s linear forwards!important;
 }
-
+/* Goldish keeps its gold palette but uses the same original full-screen composition. */
 html[data-jod-theme="goldish"] #cinematicIntro .intro-vignette{background:radial-gradient(ellipse at center,#fff9e9 0,#f3e2b5 52%,#e8d39c 100%)!important}
 html[data-jod-theme="goldish"] #cinematicIntro .intro-light-a{background:#e8bd58!important;opacity:.23!important}
 html[data-jod-theme="goldish"] #cinematicIntro .intro-light-b{background:#fff4d4!important;opacity:.32!important}
@@ -4266,7 +4276,7 @@ html[data-jod-theme="goldish"] #cinematicIntro .intro-title span{background:line
 
 
 <style id="jod-five-home-icons-slightly-larger">
-
+/* Five home service icons: one consistent, slightly larger size; preserve all card dimensions. */
 #shop .shop-category-wrap > .category-shortcuts > .category-chip .category-icon,
 #shop .shop-category-wrap > .panel-wide-chip .category-icon{
   font-size:46px!important;line-height:1.15!important;
@@ -4296,7 +4306,7 @@ html[data-jod-theme="goldish"] #cinematicIntro .intro-title span{background:line
 
 
 <style id="jod-dedicated-checkout-page">
-
+/* Dedicated checkout route: never render the payment page beneath Home. */
 #jodCheckout{display:none!important}
 body.route-checkout main>.hero,
 body.route-checkout main>#shop,
@@ -4333,7 +4343,7 @@ body.route-checkout main>#checkout{display:block!important}
 .jod-payment-security{margin:17px 0 4px;padding:12px;border-radius:11px;background:#10202a;color:#b9d8e4;font-size:11px;line-height:1.6;border:1px solid #24566a}
 .jod-payment-submit{width:100%;margin-top:16px}
 @media(max-width:520px){.jod-payment-methods{gap:7px}.jod-payment-method{min-height:102px;padding:9px 4px}.jod-payment-method b{font-size:12px}.jod-payment-method small{font-size:9px}.jod-merchant-box{align-items:flex-start;flex-direction:column}.jod-merchant-box button{width:100%}}
-
+/* Final theme isolation: each intro only receives its own palette. */
 html[data-jod-theme="neon"] #cinematicIntro{background:#050810!important}
 html[data-jod-theme="neon"] #cinematicIntro .intro-vignette{background:radial-gradient(ellipse at center,#07334b 0,#10182a 34%,#050810 75%)!important}
 html[data-jod-theme="neon"] #cinematicIntro .intro-light-a{background:#22dfff!important;opacity:.25!important}
@@ -4492,7 +4502,7 @@ html[data-jod-theme="neon"] #cinematicIntro .intro-skip{background:#071321!impor
 </style>
 
 <style id="jod-order-vault-final-theme-and-layout">
-
+/* Override older empty-state spacing so the complete history and live feed flow naturally. */
 #order-vault .panel-inner{min-height:0!important;display:flex!important;flex-direction:column!important;gap:14px!important}
 #order-vault .order-history-list{flex:0 0 auto!important;min-height:0!important;max-height:none!important;display:block!important;margin:8px 0 14px!important}
 #order-vault .jod-order-live-section .order-history-list{margin-bottom:4px!important}
@@ -4518,13 +4528,13 @@ html[data-jod-theme="neon"] #order-vault .jod-order-section-heading h3{color:#ea
 </style>
 
 <style id="jod-global-theme-footer-and-demo-review">
-
+/* Demo cards are explicitly labelled and never represented as customer orders. */
 #order-vault .jod-demo-feed{margin-top:14px}
 #order-vault .jod-demo-feed-label{font-size:10px;font-weight:950;letter-spacing:1px;margin:8px 0 10px;padding:9px 11px;border-radius:9px}
 #order-vault .jod-demo-order{opacity:.92}
 html[data-jod-theme="neon"] #order-vault .jod-demo-feed-label{background:#0c2634;border:1px solid #2bcfe0;color:#8ff8ff}
 html[data-jod-theme="goldish"] #order-vault .jod-demo-feed-label{background:#fff3d4;border:1px solid #d5b66f;color:#76551b}
-
+/* Goldish palette coverage for previously missed nested cards, admin notices, purchase prompts and wallet popups. */
 html[data-jod-theme="goldish"] body :where(.admin-box,.admin-notice,.admin-row,.admin-home-card,.admin-stat-card,.admin-metric,.admin-widget,.admin-section,.admin-content,.admin-main,.admin-sidebar,.admin-side-link,.admin-brand,.admin-table-wrap,.admin-table,.admin-toolbar,.admin-filter,.admin-search,.admin-modal,.admin-dialog,.admin-popup,.admin-toast,.admin-form-card,.admin-user-card,.admin-order-card,.admin-product-card,.admin-panel-card,.admin-action-card,.buy-gate,.buy-gate-card,.buy-gate-modal,.buy-free-card,.buy-confirm-card,.purchase-gate,.purchase-modal,.panel-buy-card,.panel-buy-box,.wallet-popup,.wallet-modal,.wallet-toast,.wallet-add-box,.wallet-history,.addmoney-hero,.addmoney-form-card,.merchant-number,.payment-choices,.payment-choice,.amount-presets,.checkout-overlay,.checkout-panel,.checkout-summary,.checkout-card,.checkout-wallet-balance,.jod-payment-security,.jod-payment-method,.jod-payment-option,.jod-payment-box,.jod-payment-card,.jod-modal-panel,.modal-content,.popup-card,.setting-row,.special-feature-strip){background:linear-gradient(145deg,#fffefa 0%,#f1e3c2 100%)!important;color:#493719!important;border-color:#d8bd7b!important;box-shadow:0 6px 20px #98712a17!important}
 html[data-jod-theme="goldish"] body :where(.admin-box h1,.admin-box h2,.admin-box h3,.admin-notice strong,.admin-home-card h3,.admin-stat-card b,.admin-section h3,.admin-popup h3,.buy-gate h2,.buy-gate-card h3,.buy-free-card h3,.purchase-gate h3,.wallet-popup h3,.wallet-modal h3,.addmoney-hero h2,.addmoney-form-card h2,.checkout-panel h2,.checkout-card h3){color:#624719!important;text-shadow:none!important}
 html[data-jod-theme="goldish"] body :where(.admin-help,.admin-notice,.admin-row label,.admin-row small,.buy-gate p,.buy-free-card p,.wallet-popup p,.wallet-modal p,.addmoney-hero p,.addmoney-note,.checkout-hint,.jod-payment-security){color:#806a43!important}
@@ -4539,7 +4549,7 @@ html[data-jod-theme="goldish"] body :where(.admin-box,.admin-panel,.admin-card,.
 html[data-jod-theme="goldish"] body :where(.admin-box input,.admin-box select,.admin-box textarea,.addmoney-form-card input,.checkout-panel input,.checkout-panel select){background:#fffdf7!important;color:#493719!important;border-color:#d6bd82!important}
 html[data-jod-theme="neon"] body :where(.admin-box,.admin-notice,.buy-gate,.buy-gate-card,.buy-free-card,.purchase-gate,.wallet-popup,.wallet-modal,.addmoney-hero,.addmoney-form-card,.checkout-panel,.checkout-card){background:linear-gradient(145deg,#101d2a,#111329 58%,#17132a)!important;color:#f3f7ff!important;border-color:#26d9cf88!important}
 html[data-jod-theme="neon"] body :where(.admin-box h1,.admin-box h2,.admin-box h3,.buy-gate h2,.buy-free-card h3,.wallet-popup h3,.wallet-modal h3,.addmoney-hero h2,.checkout-panel h2){color:#f5fbff!important;text-shadow:0 0 10px #23e6d944!important}
-
+/* Footer is the real bottom of each page; remove the blank white scroll tail. */
 html,body{min-height:100%;background-color:var(--page-bg,#080d18)}
 body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
 body>main{flex:1 0 auto;min-height:0}
@@ -4554,7 +4564,7 @@ html[data-jod-theme="neon"] body>footer{background:#080d18!important;color:#8299
 </style>
 
 <style id="jod-goldish-empty-order-and-addmoney-popup-fix">
-
+/* Explicit Goldish overrides for the empty Order History state and Add Money hero/form cards. */
 html[data-jod-theme="goldish"] #order-vault #jodOrderHistoryList .jod-orders-empty,
 html[data-jod-theme="goldish"] #order-vault #jodLiveOrdersList>.jod-orders-empty{
  background:linear-gradient(145deg,#fffefa 0%,#f4e7c9 58%,#ead7aa 100%)!important;
@@ -4628,7 +4638,7 @@ html[data-jod-theme="goldish"] #order-vault #jodOrderHistoryList .jod-orders-emp
 </style>
 
 <style id="jod-goldish-empty-state-and-shape-aware-click-fix">
-
+/* Target the actual empty-state card, not only its parent list. */
 html[data-jod-theme="goldish"] body #order-vault .jod-orders-empty,
 html[data-jod-theme="goldish"] body #order-vault #jodOrderHistoryList .jod-orders-empty,
 html[data-jod-theme="goldish"] body #order-vault #jodLiveOrdersList .jod-orders-empty{
@@ -4649,7 +4659,7 @@ html[data-jod-theme="goldish"] body #order-vault .jod-orders-empty:before,
 html[data-jod-theme="goldish"] body #order-vault .jod-orders-empty:after{filter:none!important;box-shadow:none!important}
 html[data-jod-theme="neon"] body #order-vault .jod-orders-empty{background:linear-gradient(145deg,#0c1d2c,#11152a)!important;border:1px solid #2ad9e8!important;color:#dffcff!important}
 html[data-jod-theme="neon"] body #order-vault .jod-orders-empty *{color:#dffcff!important}
-
+/* Press feedback follows each control's own rounded rectangle / pill silhouette. */
 .jod-shape-ripple{position:absolute;pointer-events:none;border-radius:inherit;overflow:hidden;z-index:5}
 .jod-shape-ripple:after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;border-radius:50%;transform:translate(-50%,-50%) scale(0);background:var(--jod-ripple-color,#ffffff55);animation:jodShapeRipple .42s ease-out forwards}
 @keyframes jodShapeRipple{to{transform:translate(-50%,-50%) scale(18);opacity:0}}
@@ -4691,7 +4701,7 @@ html[data-jod-theme="goldish"] body.jod-neon-admin-route .admin-order-payment-in
 @media(max-width:650px){body.jod-neon-admin-route .admin-order-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body.jod-neon-admin-route .admin-recent-order-row{align-items:flex-start}}
 </style>
 <style id="jod-admin-professional-redesign">
-
+/* JOD X SHOP Admin — independent control-center redesign */
 body.jod-neon-admin-route{background:#080d16!important;color:#e8f0fb!important}
 body.jod-neon-admin-route .admin-shell{display:grid!important;grid-template-columns:258px minmax(0,1fr)!important;min-height:100vh!important;max-width:1600px!important;margin:0 auto!important;background:#080d16!important}
 body.jod-neon-admin-route .admin-sidebar{position:sticky!important;top:0!important;height:100vh!important;overflow:auto!important;background:#0c1421!important;border-right:1px solid #223248!important;padding:22px 14px!important}
@@ -4743,15 +4753,15 @@ html[data-jod-theme="goldish"] .tier-reward,html[data-jod-theme="goldish"] .jod-
 </style>
 
 <style id="jod-final-ui-polish-20261231">
-
+/* Smooth, lightweight interactions without changing the established layout. */
 html{scroll-behavior:smooth;scroll-padding-top:82px}
 .btn,.category-chip,.panel-wide-chip,.bottom-nav a,.bottom-nav button,.admin-module-grid a,.admin-side-link,.admin-kpi,.admin-chart-card{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,background-color .22s ease,color .22s ease!important}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.category-chip,.panel-wide-chip,.bottom-nav a,.bottom-nav button,.admin-module-grid a,.admin-side-link,.admin-kpi,.admin-chart-card{transition:none!important}}
-
+/* Five home service icons: equal size, only a subtle increase. */
 #shop .category-shortcuts .category-chip .category-icon,
 #shop .panel-wide-chip .category-icon{font-size:46px!important;line-height:1.12!important;min-width:46px!important;min-height:46px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
 .bottom-nav .nav-ico{font-size:23px!important;line-height:1.12!important}
-
+/* Restore the independent original Neon intro and the bright white-gold Goldish intro. */
 html[data-jod-theme="neon"] .cinematic-intro{background:#050810!important;isolation:isolate!important}
 html[data-jod-theme="neon"] .intro-vignette{background:radial-gradient(ellipse at center,#07334b 0,#10182a 34%,#050810 75%)!important;animation:introVignette 4.2s ease both!important}
 html[data-jod-theme="neon"] .intro-light-a{background:#22dfff!important;opacity:.25!important}
@@ -4777,7 +4787,7 @@ html[data-jod-theme="goldish"] .intro-line{background:linear-gradient(90deg,tran
 html[data-jod-theme="goldish"] .intro-skip{background:#fffaf0!important;color:#75551c!important;border-color:#c8a75e!important}
 html[data-jod-theme="goldish"] .intro-progress{background:#e7d8b5!important}
 html[data-jod-theme="goldish"] .intro-progress i{background:linear-gradient(90deg,#9d711f,#e7c76e,#fff0bf)!important}
-
+/* Admin: all navigation lives in the three-dot drawer on desktop and mobile. */
 body[class*="route-admin"] .admin-shell{display:block!important;grid-template-columns:minmax(0,1fr)!important;min-height:100svh}
 body[class*="route-admin"] .admin-workspace{width:100%!important;max-width:1680px!important;margin:0 auto!important;min-width:0!important}
 body[class*="route-admin"] .admin-sidebar{position:fixed!important;left:0!important;top:0!important;bottom:0!important;width:min(310px,88vw)!important;height:100dvh!important;max-height:100dvh!important;display:flex!important;overflow-y:auto!important;transform:translateX(-110%)!important;transition:transform .24s ease!important;z-index:140!important;box-shadow:18px 0 55px #0009!important;padding:18px 14px!important}
@@ -4877,7 +4887,7 @@ body[class*="route-admin"] #adminOverviewMetrics{margin-bottom:18px!important}
 
 
 <style id="jod-grandmaster-cinematic-reference">
-
+/* Inspired by the user's game-rank reference: dark arena, radiant crown, rainbow energy. */
 .jod-rankup-backdrop.grandmaster{padding:12px;background:radial-gradient(ellipse at 50% 42%,#28334b 0%,#101827eF 45%,#03060df7 100%)!important;overflow:auto}
 .jod-rankup-backdrop.grandmaster:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,#ffd77a22 0,transparent 34%),linear-gradient(110deg,transparent 20%,#ffffff08 50%,transparent 80%);animation:gmArenaPulse 3s ease-in-out infinite}
 .jod-rankup-backdrop.grandmaster .jod-rankup-card{width:min(560px,100%);min-height:min(640px,90dvh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:30px 22px 24px;border:1px solid #ffffff20;border-radius:22px;background:radial-gradient(ellipse at 50% 43%,#ffcf5b27 0,transparent 42%),linear-gradient(180deg,#101724e8,#080d18f5)!important;box-shadow:0 0 55px #ffca5b33,0 0 110px #8d65ff22,0 24px 80px #000c!important;animation:gmSceneIn .8s cubic-bezier(.18,.8,.2,1)!important}
@@ -4917,7 +4927,7 @@ html[data-jod-theme="goldish"] .rank-card.first{border-color:#d8b65c!important;b
 @media(prefers-reduced-motion:reduce){.jod-rankup-backdrop.grandmaster:before,.jod-rankup-backdrop.grandmaster .jod-rankup-card,.jod-rankup-backdrop.grandmaster .jod-rankup-medal,.jod-rankup-backdrop.grandmaster .jod-rankup-medal:after,.jod-rankup-backdrop.grandmaster .jod-rankup-sparkles,.gm-crown{animation:none!important}}
 </style>
 <style id="jod-leaderboard-demo-refine">
-
+/* Compact leaderboard cards; demo rows are always visibly labelled. */
 #jodLivePodium{gap:8px!important;align-items:end!important}
 #jodLivePodium .rank-card{min-width:0!important;padding:10px 7px!important;border-radius:13px!important;overflow:hidden!important}
 #jodLivePodium .rank-card.first{transform:translateY(-4px)!important}
@@ -4935,7 +4945,7 @@ html[data-jod-theme="goldish"] .rank-card.first{border-color:#d8b65c!important;b
 #top200List .demo-member-row{opacity:.88!important}
 @media(max-width:520px){#jodLivePodium{gap:5px!important}#jodLivePodium .rank-card{padding:8px 4px!important}#jodLivePodium .rank-card strong{font-size:10px!important}#jodLivePodium .rank-card small{font-size:8px!important}#top200List .rank-row{grid-template-columns:34px minmax(0,1fr) auto!important;padding:8px!important}}
 </style><style id="jod-brand-two-tone-final">
-
+/* Two-tone JOD X SHOP identity. Keep the intro layout/timing intact; remove rainbow text only. */
 .logo .brand-letter{animation:jodBrandNeon 2.8s ease-in-out infinite!important}
 .logo .brand-jod{color:#b99aff!important;text-shadow:0 0 5px #9b7bff88,0 0 13px #9b7bff66!important}
 .logo .brand-xshop{color:#35eaff!important;text-shadow:0 0 6px #35eaffaa,0 0 16px #35eaff88,0 0 30px #35eaff55!important}
@@ -4948,7 +4958,7 @@ html[data-jod-theme="goldish"] .intro-title{color:#8b6525!important;text-shadow:
 html[data-jod-theme="goldish"] .intro-title span{background:none!important;background-image:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#d9ad4f!important;-webkit-text-fill-color:#d9ad4f!important;text-shadow:0 0 7px #d9ad4f,0 0 18px #e9c96fbb,0 0 34px #c8952d77!important;animation:jodBrandGold 2.8s ease-in-out infinite!important}
 @media(prefers-reduced-motion:reduce){.logo .brand-letter,.intro-title span{animation:none!important}}
 </style><style id="jod-header-brand-and-admin-route-fix">
-
+/* Main website header logo only — leave the intro untouched. */
 html[data-jod-theme="neon"] header .nav .logo .brand-jod{
   color:#a78bfa!important;-webkit-text-fill-color:#a78bfa!important;
   text-shadow:0 0 7px #a78bfa,0 0 17px #8b5cf6,0 0 30px #7c3aedaa!important;
@@ -4974,7 +4984,7 @@ header .nav .logo .brand-gap{color:transparent!important;-webkit-text-fill-color
 @keyframes jodHeaderCyanGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.4)}}
 @keyframes jodHeaderGoldGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35)}}
 
-
+/* Admin route isolation: only the selected admin screen is visible. */
 body.route-admin #adminHomeGrid{display:block!important}
 body.route-admin #adminTabMain,body.route-admin #adminTabPanels,body.route-admin #adminTabProducts,
 body.route-admin #adminTabSoon,body.route-admin #adminTabDiamonds,body.route-admin #adminTabLikes,
@@ -5017,7 +5027,7 @@ html[data-jod-theme="goldish"] #rank-system .tier-bronze,html[data-jod-theme="go
 #jodLivePodium .rank-card .rank-crown{min-height:30px!important}
 #jodLivePodium .rank-card{gap:3px!important}
 #jodLivePodium .rank-card small{font-size:clamp(9px,2.2vw,12px)!important;overflow-wrap:anywhere}
-
+/* Grandmaster rank-up is intentionally theme-independent: Neon and Goldish share the exact same cinematic animation. */
 @media(max-width:520px){#jodLivePodium .rank-card{padding:10px 4px!important}#jodLivePodium .rank-card strong{font-size:clamp(10px,2.6vw,13px)!important}}
 @media(prefers-reduced-motion:reduce){html[data-jod-theme="goldish"] #rank-system .tier-grandmaster,html[data-jod-theme="goldish"] #rank-system .tier-grandmaster:before,html[data-jod-theme="goldish"] .jod-rankup-backdrop.grandmaster *{animation:none!important}}
 </style>
@@ -5072,12 +5082,12 @@ body.route-guild-services main #shop #guild-services .card{display:block!importa
 </script>
 
 <style id="jod-grandmaster-crown-and-leaderboard-final-fix">
-
+/* Keep seventh place ordinary: only a subtle legendary gold accent, no extra label. */
 #top200List .rank-place-7{border-color:#9b7840!important;background:#0b1220!important;box-shadow:inset 2px 0 #d8b46a44!important;animation:none!important}
 #top200List .rank-place-7:after{display:none!important}
 #top200List .rank-place-7>b:first-child{color:#d8bd83!important;text-shadow:0 0 5px #d8bd8333!important}
 #top200List .rank-place-7 .streak-seven-label{display:none!important}
-
+/* Compact, premium emblem: medium scale, flat jewel-metal finish, no cartoon-like floating. */
 .jod-rankup-backdrop.grandmaster .jod-rankup-card{width:min(430px,calc(100vw - 32px))!important;max-height:calc(100dvh - 32px)!important;overflow:auto!important;padding:24px 20px 20px!important;gap:0!important}
 .jod-rankup-backdrop.grandmaster .jod-rankup-medal{width:116px!important;height:94px!important;margin:10px auto 13px!important;display:grid!important;place-items:center!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;font-size:1rem!important;animation:jodMedalIn .65s ease both!important}
 .jod-rankup-backdrop.grandmaster .gm-crown-art{display:block!important;width:112px!important;height:86px!important;max-width:100%!important;overflow:visible!important;filter:drop-shadow(0 3px 4px #0008) drop-shadow(0 0 7px #f5d77a55)!important;animation:none!important}
@@ -5093,7 +5103,7 @@ body.route-guild-services main #shop #guild-services .card{display:block!importa
 </body></html>
 
 <style id="jod-buy-now-checkout-theme-isolation">
-
+/* Dedicated Buy Now checkout theme isolation: Goldish must not inherit the original Neon payment shell. */
 html[data-jod-theme="goldish"] body #checkout .jod-payment-shell{
  background:linear-gradient(145deg,#fffefa 0%,#f7efd9 52%,#ead8ad 100%)!important;
  color:#493719!important;border:1px solid #d4b66c!important;
@@ -5158,7 +5168,7 @@ html[data-jod-theme="neon"] body #checkout .jod-payment-shell:before{display:blo
 
 
 <style id="jod-footer-copy-and-bottom-gap-final">
-
+/* Compact, professional footer and no oversized blank scroll tail. */
 html,html[data-jod-theme="neon"],html[data-jod-theme="goldish"],
 html body,html[data-jod-theme="neon"] body,html[data-jod-theme="goldish"] body{
  overscroll-behavior-y:contain;
@@ -5186,10 +5196,10 @@ html[data-jod-theme="goldish"] footer#contact{color:#806a43!important;border-col
 
 
 <style id="jod-admin-intro-remove-neon-brand-fix">
-
+/* Admin only: remove the intro controls and keep the workspace direct. */
 body[class*="route-admin"] #adminExperienceSettings,
 body[class*="route-admin"] [data-admin-intro-link]{display:none!important}
-
+/* Hamburger: three clear horizontal bars; hide the trigger while the drawer is open. */
 body[class*="route-admin"] .jod-admin-menu-toggle{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;padding:9px!important;font-size:0!important;line-height:0!important}
 body[class*="route-admin"] .jod-admin-menu-toggle span{display:block!important;width:20px!important;height:2px!important;border-radius:3px!important;background:currentColor!important;flex:0 0 2px!important}
 body[class*="route-admin"].jod-admin-menu-open .jod-admin-menu-toggle{visibility:hidden!important;pointer-events:none!important}
@@ -5199,7 +5209,7 @@ body[class*="route-admin"] .admin-brand-mark:before{content:"";position:absolute
 html[data-jod-theme="goldish"] body[class*="route-admin"] .admin-brand-mark:before{background:conic-gradient(from 0deg,#fff4bf,#d5a63f,#fffdf0,#b78325,#fff4bf);filter:drop-shadow(0 0 5px #d5a63faa)}
 @media(prefers-reduced-motion:reduce){body[class*="route-admin"] .admin-brand-mark:before{animation:none!important}}
 
-
+/* Admin drawer interaction hardening: predictable toggle, outside-click and mobile stacking. */
 body[class*="route-admin"] #jodAdminMenuToggle{position:relative!important;z-index:161!important;touch-action:manipulation!important;cursor:pointer!important;pointer-events:auto!important}
 body[class*="route-admin"].jod-admin-menu-open .admin-sidebar{z-index:150!important}
 body[class*="route-admin"].jod-admin-menu-open:after{z-index:140!important;pointer-events:auto!important}
@@ -5210,7 +5220,7 @@ body[class*="route-admin"] .admin-sidebar{transition:transform .22s ease!importa
 </script>
 
 <style id="jod-admin-final-drawer-brand-stability">
-
+/* Keep the menu trigger reachable while the drawer is open; no second logo ring. */
 body[class*="route-admin"] .jod-admin-menu-toggle{visibility:visible!important;pointer-events:auto!important;z-index:160!important}
 body[class*="route-admin"].jod-admin-menu-open .jod-admin-menu-toggle{visibility:visible!important;pointer-events:auto!important}
 body[class*="route-admin"].jod-admin-menu-open:after{pointer-events:none!important}
@@ -5225,7 +5235,7 @@ body[class*="route-admin"] .admin-welcome>button{display:none!important}
 
 
 <style id="jod-leaderboard-podium-layout-final">
-
+/* Restore the classic three-step leaderboard podium: #1 highest, #2 lower, #3 lowest. */
 #jodLivePodium.leader-podium{
   display:grid!important;
   grid-template-columns:repeat(3,minmax(0,1fr))!important;
@@ -5350,7 +5360,7 @@ html[data-jod-theme="goldish"] #jodLivePodium .rank-card.third{
 #jodLivePodium .rank-card.first .rank-emblem{font-size:48px!important;min-height:54px!important}
 </style>
 <style id="jod-grandmaster-fullscreen-and-rank-popup-final">
-
+/* JOD GRANDMASTER FULLSCREEN + MATCHED RANK POPUP ANIMATIONS */
 .jod-rankup-backdrop.grandmaster{
   padding:0!important;overflow:hidden!important;place-items:stretch!important;
   background:radial-gradient(ellipse at 50% 42%,#5b2d79 0%,#211b45 34%,#080b19 72%,#03050b 100%)!important;
@@ -5478,7 +5488,7 @@ html[data-jod-theme="goldish"] .tier-grandmaster *{color:#4b3513}
 @keyframes jodGrandRing{to{transform:rotate(360deg)}}
 @keyframes jodGrandRankCardPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.16)}}
 @keyframes jodGrandShimmer{to{background-position:300% 0}}
-
+/* Distinct entrance and emblem motion for every non-Grandmaster rank-up. */
 .jod-rankup-backdrop:not(.grandmaster) .jod-rankup-medal{animation:jodRankMedalEntrance .72s cubic-bezier(.2,.8,.2,1) both,jodRankMedalFloat 2.8s ease-in-out .72s infinite!important}
 .jod-rankup-backdrop.rank-bronze .jod-rankup-card{border-color:#c58b5a!important;box-shadow:0 0 24px #c58b5a44,0 20px 65px #0009!important}
 .jod-rankup-backdrop.rank-silver .jod-rankup-card{border-color:#cbd5e1!important;box-shadow:0 0 24px #cbd5e144,0 20px 65px #0009!important}
@@ -5500,7 +5510,7 @@ html[data-jod-theme="goldish"] .tier-grandmaster *{color:#4b3513}
 </style>
 
 <style id="jod-leaderboard-demo-rank-polish-2027">
-
+/* Clear, restrained podium and top-ten emphasis; #7 has its own streak treatment. */
 #jodLivePodium .rank-card.first{border-color:#ffd76a!important;box-shadow:0 0 22px #ffd76a38,0 8px 24px #0007!important}
 #jodLivePodium .rank-card.second{border-color:#cbd8e8!important;box-shadow:0 0 15px #cbd8e822!important}
 #jodLivePodium .rank-card.third{border-color:#c58b5a!important;box-shadow:0 0 15px #c58b5a22!important}
@@ -5537,7 +5547,7 @@ html[data-jod-theme="goldish"] #jodNewYear2027 .jod-ny-footer{color:#846b3c}
 </style>
 
 <style id="jod-2027-final-visual-polish">
-
+/* Podium is the strongest highlight; #7 stays a normal seventh-place row with a soft Ronaldo-inspired gold accent. */
 #jodLivePodium .rank-card.first{border:1px solid #ffe08a!important;box-shadow:0 0 0 1px #ffe08a44,0 0 28px #ffd45a66,0 0 52px #ffcf4822!important}
 #jodLivePodium .rank-card.second{border:1px solid #dce8f5!important;box-shadow:0 0 19px #dce8f544!important}
 #jodLivePodium .rank-card.third{border:1px solid #d9a477!important;box-shadow:0 0 18px #d9a47744!important}
@@ -5551,7 +5561,7 @@ html[data-jod-theme="goldish"] #jodNewYear2027 .jod-ny-footer{color:#846b3c}
 .jod-rankup-backdrop.grandmaster .gm-crown-art{display:block;width:1.5em;height:1.2em;overflow:visible;filter:drop-shadow(0 0 8px #ffe58b) drop-shadow(0 0 17px #ff9d38);animation:gmCrownGemPulse 2.7s ease-in-out infinite}
 .jod-rankup-backdrop.grandmaster .gm-crown{display:grid!important;place-items:center;width:100%;height:100%;font-size:1em!important;color:transparent!important;text-shadow:none!important}
 @keyframes gmCrownGemPulse{0%,100%{filter:drop-shadow(0 0 6px #ffe58b) drop-shadow(0 0 13px #ff9d38)}50%{filter:drop-shadow(0 0 10px #fff2a8) drop-shadow(0 0 21px #ff9d38)}}
-
+/* Larger New Year hero, prominent exclusive offer, readable Bengali message and two side fireworks. */
 #jodNewYear2027 .jod-ny-card{width:min(560px,calc(100% - 8px))!important;min-height:500px;padding:48px 28px 36px!important;border-radius:30px!important;overflow:visible!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}
 #jodNewYear2027 .jod-ny-emblem{width:132px;height:132px;font-size:72px;margin:10px auto 8px}
 #jodNewYear2027 .jod-ny-kicker{font-size:12px;letter-spacing:4px}
@@ -5574,7 +5584,7 @@ html[data-jod-theme="goldish"] #jodNewYear2027 .jod-ny-discount{background-image
 
 
 <style id="jod-leaderboard-podium-rank-stage-2027">
-
+/* Leaderboard visibility + neon podium stage polish */
 #leaderboardMyRank.jod-rank-visible,#rankSystemMyRank.jod-rank-visible{
  display:flex!important;position:fixed!important;left:50%!important;right:auto!important;
  bottom:calc(82px + env(safe-area-inset-bottom,0px))!important;
@@ -5688,77 +5698,3 @@ html[data-jod-theme="goldish"] #jodLivePodium .rank-card.rank-grandmaster{color:
  }
 })();
 </script>
-
-
-<style id="jod-low-end-device-intro-performance-final">
-
-#cinematicIntro{isolation:isolate!important;filter:none!important;
- transition:opacity .72s ease,visibility .72s ease,transform .72s ease!important}
-#cinematicIntro.hide{filter:none!important;transform:translate3d(0,0,0)!important}
-#cinematicIntro .intro-vignette{animation:none!important;transform:none!important}
-#cinematicIntro .intro-light{
- width:42vw!important;height:42vw!important;filter:none!important;mix-blend-mode:normal!important;
- opacity:.16!important;will-change:auto!important;transform:none!important;
- background:radial-gradient(circle,rgba(34,223,255,.24),rgba(34,223,255,0) 70%)!important;
-}
-#cinematicIntro .intro-light-b{
- background:radial-gradient(circle,rgba(139,124,255,.2),rgba(139,124,255,0) 70%)!important;
-}
-#cinematicIntro .intro-content{
- animation:jodIntroLightReveal 1.05s cubic-bezier(.2,.72,.2,1) both!important;
- filter:none!important;backface-visibility:hidden!important;
-}
-@keyframes jodIntroLightReveal{
- from{opacity:0;transform:translate3d(0,13px,0) scale(.985)}
- to{opacity:1;transform:translate3d(0,0,0) scale(1)}
-}
-#cinematicIntro .intro-progress i{transform:translateZ(0);will-change:width}
-#cinematicIntro.hide .intro-progress i{animation-play-state:paused!important}
-@media(max-width:700px),(pointer:coarse){
- #cinematicIntro .intro-light{width:55vw!important;height:55vw!important;opacity:.12!important}
- #cinematicIntro .intro-content{padding:18px!important}
- #cinematicIntro .intro-mark{box-shadow:0 0 16px #20dfff33,inset 0 0 12px #20dfff18!important}
- #cinematicIntro .intro-title{text-shadow:0 3px 16px #000,0 0 12px #24dfff33!important}
-}
-@media(prefers-reduced-motion:reduce){
- #cinematicIntro .intro-content{animation:none!important;opacity:1!important;transform:none!important}
- #cinematicIntro .intro-progress i{animation:none!important;width:100%!important}
-}
-</style>
-
-
-<style id="jod-intro-last-resort-unblock">
-</style>
-
-
-<style id="jod-intro-lightweight-premium-v3">
-/* Keep the original intro layout and neon palette; remove costly moving glow layers. */
-#cinematicIntro .intro-light{display:none!important;animation:none!important;filter:none!important;mix-blend-mode:normal!important}
-#cinematicIntro .intro-vignette{
- animation:none!important;
- background:radial-gradient(ellipse at center,#073047 0,#10182a 38%,#050810 78%)!important;
-}
-#cinematicIntro .intro-content{
- animation:jodIntroCleanReveal .48s cubic-bezier(.2,.72,.2,1) both!important;
- filter:none!important;
-}
-@keyframes jodIntroCleanReveal{
- from{opacity:0;transform:translateY(8px)}
- to{opacity:1;transform:translateY(0)}
-}
-#cinematicIntro .intro-title span{
- background:linear-gradient(100deg,#efffff,#34dcff)!important;
- -webkit-background-clip:text!important;background-clip:text!important;
-}
-#cinematicIntro .intro-title{text-shadow:0 4px 18px #0008,0 0 10px #24dfff22!important}
-#cinematicIntro .intro-mark{box-shadow:0 0 12px #20dfff20,inset 0 0 10px #20dfff12!important}
-#cinematicIntro .intro-line{animation:none!important;transform:scaleX(1)!important}
-#cinematicIntro .intro-progress i{
- background:#35dfff!important;
- animation:introProgress 4.6s linear forwards!important;
-}
-@media(prefers-reduced-motion:reduce){
- #cinematicIntro .intro-content{animation:none!important}
-}
-</style>
-
