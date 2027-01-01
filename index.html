@@ -2068,3 +2068,66 @@ body.route-leaderboard main{min-height:60vh!important}
 
 <!-- Grandmaster cinematic popup styles and scripts remain enabled. -->
 <!-- JOD: Grandmaster popups disabled by user request -->
+
+
+<!-- JOD-LEADERBOARD-STABLE-ROUTE-2027 -->
+<style id="jod-leaderboard-stable-route-2027">
+/* Keep the leaderboard as a normal in-page route; remove the duplicate floating rank cards. */
+body.route-leaderboard main>#leaderboard{display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;min-height:55vh!important}
+#leaderboardMyRank,#rankSystemMyRank{display:none!important;visibility:hidden!important;pointer-events:none!important}
+#leaderboard .leaderboard-panel{display:block!important;visibility:visible!important;opacity:1!important}
+#leaderboard #top200List{display:grid!important;visibility:visible!important;opacity:1!important;min-height:80px}
+</style>
+<script id="jod-leaderboard-stable-route-controller-2027">
+(function(){
+ 'use strict';
+ var pending=0;
+ function openLeaderboard(){
+  if(String(location.hash||'').toLowerCase()!=='#leaderboard')return;
+  var main=document.querySelector('main');
+  var panel=document.getElementById('leaderboard');
+  if(!main||!panel)return;
+  document.body.className=document.body.className.replace(/\broute-[\w-]+/g,'').trim();
+  document.body.classList.add('route-leaderboard');
+  Array.prototype.forEach.call(main.children,function(section){
+   var active=section===panel;
+   section.style.setProperty('display',active?'block':'none','important');
+   section.setAttribute('aria-hidden',active?'false':'true');
+  });
+  panel.hidden=false;
+  panel.style.setProperty('display','block','important');
+  panel.style.setProperty('visibility','visible','important');
+  panel.style.setProperty('opacity','1','important');
+  panel.style.setProperty('pointer-events','auto','important');
+  var inner=panel.querySelector('.leaderboard-panel');
+  if(inner){inner.style.setProperty('display','block','important');inner.style.setProperty('visibility','visible','important');}
+  var nav=document.querySelectorAll('.bottom-nav a');
+  nav.forEach(function(a){a.classList.toggle('active',a.getAttribute('data-route')==='leaderboard');});
+  var oldRank=document.getElementById('leaderboardMyRank');
+  if(oldRank){oldRank.style.setProperty('display','none','important');oldRank.setAttribute('aria-hidden','true');}
+  var rankCard=document.getElementById('rankSystemMyRank');
+  if(rankCard){rankCard.style.setProperty('display','none','important');rankCard.setAttribute('aria-hidden','true');}
+  window.scrollTo(0,0);
+  if(typeof window.jodRenderLiveRanks==='function')window.jodRenderLiveRanks(null,null);
+  else {
+   var list=document.getElementById('top200List');
+   if(list&&!list.children.length)list.textContent='লিডারবোর্ড প্রস্তুত হচ্ছে…';
+  }
+ }
+ function schedule(){
+  window.clearTimeout(pending);
+  pending=window.setTimeout(openLeaderboard,40);
+ }
+ document.addEventListener('click',function(event){
+  var link=event.target&&event.target.closest?event.target.closest('.bottom-nav a[data-route="leaderboard"]'):null;
+  if(!link)return;
+  event.preventDefault();
+  if(location.hash!=='#leaderboard')location.hash='#leaderboard';
+  schedule();
+ },true);
+ window.addEventListener('hashchange',schedule);
+ window.addEventListener('pageshow',schedule);
+ document.addEventListener('DOMContentLoaded',schedule);
+ if(document.readyState!=='loading')schedule();
+})();
+</script>
