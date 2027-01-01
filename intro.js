@@ -31,9 +31,11 @@
   }
 
   function closeIntro(immediate) {
-    if (finished || closing) return;
+    if (finished) return;
+    if (closing && !immediate) return;
     closing = true;
     window.clearTimeout(autoTimer);
+    window.clearTimeout(closeTimer);
     intro.classList.add("hide");
     intro.style.setProperty("pointer-events", "none", "important");
 
