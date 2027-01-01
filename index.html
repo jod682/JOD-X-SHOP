@@ -1224,6 +1224,41 @@ html[data-jod-theme="neon"] body.jod-neon-admin-route.jod-neon-admin .admin-shel
   window.jodAdminIntroPreview=show;
 })();
 </script>
+<style id="jod-intro-skip-instant-fix-v2">
+#cinematicIntro #skipIntro{
+ position:absolute!important;z-index:2147483000!important;
+ pointer-events:auto!important;touch-action:manipulation!important;
+ user-select:none!important;-webkit-user-select:none!important;
+ cursor:pointer!important;transform:none!important;
+}
+#cinematicIntro #skipIntro:active{transform:none!important}
+</style>
+<script id="jod-intro-skip-instant-fix-v2">
+(function(){
+ var intro=document.getElementById('cinematicIntro');
+ var button=document.getElementById('skipIntro');
+ if(!intro||!button)return;
+ var skipped=false;
+ function skip(e){
+  if(skipped)return;
+  if(e){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();}
+  skipped=true;
+  intro.classList.add('hide');
+  intro.style.setProperty('pointer-events','none','important');
+  intro.style.setProperty('opacity','0','important');
+  intro.style.setProperty('visibility','hidden','important');
+  intro.style.setProperty('display','none','important');
+  try{window.dispatchEvent(new Event('jod:intro-closed'));}catch(err){}
+ }
+ document.addEventListener('click',function(e){
+  var target=e.target;
+  if(target===button||(target&&button.contains(target)))skip(e);
+ },true);
+ button.addEventListener('keydown',function(e){
+  if(e.key==='Enter'||e.key===' '){skip(e);}
+ },true);
+})();
+</script>
 <style id="jod-new-year-2027-popup">
 #jodNewYear2027{position:fixed;inset:0;z-index:100000;display:none;place-items:center;padding:20px;background:rgba(2,7,15,.78);backdrop-filter:blur(9px)}
 #jodNewYear2027.is-open{display:grid;animation:jodNYFade .28s ease-out}
