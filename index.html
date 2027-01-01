@@ -1974,49 +1974,40 @@ body.route-leaderboard main{min-height:60vh!important}
 <script id="jod-leaderboard-route-recovery-2027">
 (function(){
  'use strict';
- var scheduled=false;
+ var timer=0;
  function showLeaderboard(){
-  scheduled=false;
   if(String(location.hash||'').toLowerCase()!=='#leaderboard')return;
   var main=document.querySelector('main');
   var panel=document.getElementById('leaderboard');
   if(!main||!panel)return;
-  document.body.className=document.body.className.replace(/\broute-[\w-]+/g,'').trim();
+  document.body.className=document.body.className.replace(/\\broute-[\\w-]+/g,'').trim();
   document.body.classList.add('route-leaderboard');
   Array.prototype.forEach.call(main.children,function(node){
-   node.style.setProperty('display',node===panel?'block':'none','important');
-   if(node===panel)node.setAttribute('aria-hidden','false');
-   else node.setAttribute('aria-hidden','true');
+   var active=node===panel;
+   node.style.setProperty('display',active?'block':'none','important');
+   node.setAttribute('aria-hidden',String(!active));
   });
   panel.style.setProperty('display','block','important');
   panel.style.setProperty('visibility','visible','important');
   panel.style.setProperty('opacity','1','important');
   panel.style.setProperty('pointer-events','auto','important');
-  var nav=document.querySelectorAll('.bottom-nav a');
-  nav.forEach(function(a){a.classList.toggle('active',a.getAttribute('data-route')==='leaderboard');});
-  var rankCard=document.getElementById('leaderboardMyRank');
-  if(rankCard){rankCard.style.setProperty('display','none','important');rankCard.setAttribute('aria-hidden','true');}
-  document.documentElement.style.setProperty('overflow-x','hidden');
-  document.body.style.setProperty('overflow-x','hidden');
-  window.scrollTo(0,0);
+  panel.style.setProperty('min-height','55vh','important');
+  var inner=panel.querySelector('.leaderboard-panel');
+  if(inner){inner.style.setProperty('display','block','important');inner.style.setProperty('visibility','visible','important');}
+  document.querySelectorAll('.bottom-nav a').forEach(function(a){
+   a.classList.toggle('active',a.getAttribute('data-route')==='leaderboard');
+  });
+  window.scrollTo({top:0,behavior:'instant'});
+  if(typeof window.jodRenderLiveRanks==='function')window.jodRenderLiveRanks(null,null);
  }
  function schedule(){
-  if(scheduled)return;
-  scheduled=true;
-  window.setTimeout(showLeaderboard,0);
-  window.setTimeout(showLeaderboard,90);
+  window.clearTimeout(timer);
+  timer=window.setTimeout(showLeaderboard,80);
  }
- document.addEventListener('click',function(event){
-  var link=event.target&&event.target.closest?event.target.closest('.bottom-nav a[data-route="leaderboard"],a[href="#leaderboard"]'):null;
-  if(!link)return;
-  event.preventDefault();
-  if(location.hash!=='#leaderboard')location.hash='leaderboard';
-  schedule();
- },true);
  window.addEventListener('hashchange',schedule);
  window.addEventListener('pageshow',schedule);
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',schedule,{once:true});
- else schedule();
+ document.addEventListener('DOMContentLoaded',schedule);
+ if(document.readyState!=='loading')schedule();
 })();
 </script>
 </body></html>
@@ -2075,5 +2066,5 @@ body.route-leaderboard main{min-height:60vh!important}
 
 <style id="jod-new-year-opalescent-champagne-unified-2027">#jodNewYear2027{background:radial-gradient(ellipse at 50% 44%,#fff0d9bb 0%,#b9c8d8a8 36%,#172033ee 78%,#080d19f7 100%)!important;} #jodNewYear2027:before{background:repeating-conic-gradient(from 0deg at 50% 50%,transparent 0deg 9deg,#fff1d52b 9.5deg 10deg,transparent 10.5deg 20deg)!important;} #jodNewYear2027:after{background:radial-gradient(circle,#fffdf3 0 1px,transparent 2px),radial-gradient(circle,#f4d9ad 0 2px,transparent 3px),radial-gradient(circle,#dce9f2 0 1px,transparent 2px),radial-gradient(circle,#e9d9ee 0 2px,transparent 3px)!important;opacity:.82!important;} #jodNewYear2027 .jod-ny-card,html[data-jod-theme="goldish"] #jodNewYear2027 .jod-ny-card{color:#344052!important;border:1px solid #f3e4c9!important;background:radial-gradient(ellipse at 50% 0%,#fffdf2 0%,#f5eadb 36%,transparent 70%),linear-gradient(145deg,#f8f5ef 0%,#e7e9e9 46%,#f1e4d2 100%)!important;box-shadow:0 0 0 7px #f5e8d322,0 0 42px #e9dcc788,0 22px 70px #0008,inset 0 1px 0 #ffffff!important;} #jodNewYear2027 .jod-ny-rays{color:#a58b69!important;text-shadow:0 0 14px #fff!important;} #jodNewYear2027 .jod-ny-emblem{width:132px!important;height:132px!important;font-size:0!important;border:1px solid #fff8ed!important;background:radial-gradient(circle at 32% 25%,#fff 0%,#fff8ec 24%,#eadcc9 58%,#d5dce1 78%,#f8efe3 100%)!important;box-shadow:0 0 0 7px #ffffff77,0 0 35px #d8c8b288,inset 0 2px 12px #fff!important;position:relative!important;} #jodNewYear2027 .jod-ny-emblem:before{content:"2027"!important;display:grid;place-items:center;position:absolute;inset:0;font:1000 34px/1 system-ui,sans-serif;letter-spacing:2px;color:#927b5d;text-shadow:0 1px 0 #fff,0 3px 10px #b6a18755;} #jodNewYear2027 .jod-ny-emblem:after{content:"✦"!important;position:absolute;top:17px;right:23px;font-size:18px;color:#b99d73;text-shadow:0 0 12px #fff;} #jodNewYear2027 .jod-ny-kicker,html[data-jod-theme="goldish"] #jodNewYear2027 .jod-ny-kicker{color:#927c60!important;text-shadow:0 1px 0 #fff!important;} #jodNewYear2027 h2,html[data-jod-theme="goldish"] #jodNewYear2027 h2{background:linear-gradient(100deg,#796b5b 0%,#b59a73 22%,#fff 43%,#a8b5bd 62%,#8d7860 82%,#796b5b 100%)!important;background-size:240% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;animation:jodNYTitleShine 5s linear infinite!important;} #jodNewYear2027 .jod-ny-discount,html[data-jod-theme="goldish"] #jodNewYear2027 .jod-ny-discount{background:linear-gradient(100deg,#8c7558,#c4a77d,#6e7c88,#b79a72,#8c7558)!important;background-size:240% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:0 1px 12px #fff9!important;} #jodNewYear2027 .jod-ny-bangla,html[data-jod-theme="goldish"] #jodNewYear2027 .jod-ny-bangla{color:#536071!important;} #jodNewYear2027 .jod-ny-footer,html[data-jod-theme="goldish"] #jodNewYear2027 .jod-ny-footer{color:#8d806f!important;} #jodNewYear2027 .jod-ny-close,html[data-jod-theme="goldish"] #jodNewYear2027 .jod-ny-close{background:linear-gradient(145deg,#fff,#e9e5de)!important;border:1px solid #d8cbb9!important;color:#71634f!important;box-shadow:0 3px 12px #7c6b5422!important;} #jodNewYear2027 .jod-ny-firework{color:#c2a77d!important;text-shadow:0 0 8px #fff,0 0 20px #e6d4b8,0 0 34px #c9d7df!important} #jodNewYear2027 .jod-ny-firework:before{color:#e7d7bf!important;text-shadow:0 0 15px #fff!important} #jodNewYear2027 .jod-ny-firework:after{color:#b8c7d1!important;text-shadow:0 0 14px #fff!important} @media(max-width:420px){#jodNewYear2027 .jod-ny-emblem{width:112px!important;height:112px!important} #jodNewYear2027 .jod-ny-emblem:before{font-size:29px!important}}</style>
 
-<style id="jod-disable-grandmaster-popups">#jodRankDetailModal.grandmaster,#jodRankUpModal.grandmaster{display:none!important;visibility:hidden!important;pointer-events:none!important}</style>
+<!-- Grandmaster cinematic popup styles and scripts remain enabled. -->
 <!-- JOD: Grandmaster popups disabled by user request -->
