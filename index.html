@@ -1131,8 +1131,99 @@ html[data-jod-theme="goldish"] body.jod-neon-admin-route.jod-neon-admin .admin-s
 html[data-jod-theme="neon"] body.jod-neon-admin-route.jod-neon-admin .admin-shell{background:#090f19!important;color:#edf4ff!important}
 @media(max-width:700px){body.jod-neon-admin-route.jod-neon-admin .admin-shell{grid-template-columns:minmax(0,1fr)!important}body.jod-neon-admin-route.jod-neon-admin .admin-workspace{width:100%;overflow-x:hidden}}
 </style>
+
+<style id="jod-smooth-motion-final-pass">
+/* Smooth intro exit: keep the overlay mounted until its fade finishes. */
+#cinematicIntro{
+  transition:opacity .95s cubic-bezier(.22,.72,.18,1),visibility .95s ease,transform .95s cubic-bezier(.22,.72,.18,1),filter .95s ease!important;
+  transform:translateZ(0) scale(1);
+  filter:blur(0);
+}
+#cinematicIntro.hide{
+  opacity:0!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+  transform:translateZ(0) scale(1.012);
+  filter:blur(3px);
+}
+#cinematicIntro .intro-content{
+  transform:translateZ(0);
+  backface-visibility:hidden;
+}
+#cinematicIntro .intro-light{
+  will-change:transform,opacity;
+}
+#cinematicIntro.hide .intro-light{
+  will-change:auto;
+}
+/* Consistent, lighter-feeling interactions across the existing UI. */
+:where(.card,.category-chip,.rank-card,.panel-inner,.info,.formbox,.settings-card,.btn,button,.bottom-nav a,.bottom-nav button,.nav a,input,select,textarea){
+  transition-duration:.24s;
+  transition-timing-function:cubic-bezier(.2,.72,.2,1);
+}
+:where(.card,.category-chip,.rank-card,.panel-inner,.info,.formbox,.settings-card){
+  backface-visibility:hidden;
+}
+:where(button,.btn,.category-chip,.bottom-nav a,.bottom-nav button){
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+:where(input,select,textarea){
+  transition:border-color .2s ease,box-shadow .2s ease,background-color .2s ease;
+}
+:where(input,select,textarea):focus-visible{
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--cyan) 18%,transparent);
+}
+@media(prefers-reduced-motion:reduce){
+  #cinematicIntro,#cinematicIntro *{transition:none!important;animation:none!important;filter:none!important}
+  :where(.card,.category-chip,.rank-card,.panel-inner,.info,.formbox,.settings-card,.btn,button,.bottom-nav a,.bottom-nav button,.nav a,input,select,textarea){transition:none!important}
+}
+</style>
 </head><body><div aria-label="JOD X SHOP cinematic introduction" class="cinematic-intro" id="cinematicIntro"><div class="intro-vignette"></div><div class="intro-light intro-light-a"></div><div class="intro-light intro-light-b"></div><div class="intro-content"><div class="intro-mark">J<span>✦</span></div><div class="intro-kicker">WELCOME TO THE ELITE ARENA</div><div class="intro-title">JOD <span>X SHOP</span></div><div class="intro-line"></div><div class="intro-sub">YOUR GAME. YOUR LEGACY.</div></div><button class="intro-skip" id="skipIntro" type="button">SKIP INTRO <span>↗</span></button><div class="intro-progress"><i></i></div></div><script id="jod-intro-single-safe-controller">
-(function(){var intro=document.getElementById('cinematicIntro'),timer=null,closed=false;function admin(){return (location.hash||'').toLowerCase().startsWith('#admin');}function close(){if(timer)clearTimeout(timer);timer=null;if(intro){intro.classList.add('hide');intro.style.setProperty('display','none','important');intro.style.setProperty('pointer-events','none','important');intro.style.setProperty('opacity','0','important');intro.style.setProperty('visibility','hidden','important');}if(!closed){closed=true;window.dispatchEvent(new Event('jod:intro-closed'));}}function show(){closed=false;if(!intro||admin()){close();return;}intro.classList.remove('hide');intro.style.setProperty('display','grid','important');intro.style.removeProperty('pointer-events');intro.style.removeProperty('opacity');intro.style.removeProperty('visibility');if(timer)clearTimeout(timer);timer=setTimeout(close,4200);}show();document.getElementById('skipIntro')?.addEventListener('click',close);window.addEventListener('keydown',e=>{if(e.key==='Escape'&&intro&&!intro.classList.contains('hide'))close();});window.addEventListener('hashchange',()=>{if(admin())close();});window.jodAdminIntroPreview=show;})();
+(function(){
+  var intro=document.getElementById('cinematicIntro'),timer=null,hideTimer=null,closed=true,run=0;
+  function admin(){return (location.hash||'').toLowerCase().startsWith('#admin');}
+  function finishClose(token){
+    if(token!==run||!intro)return;
+    intro.style.setProperty('display','none','important');
+    intro.style.removeProperty('will-change');
+    if(!closed){
+      closed=true;
+      window.dispatchEvent(new Event('jod:intro-closed'));
+    }
+  }
+  function close(){
+    if(!intro||closed)return;
+    if(timer){clearTimeout(timer);timer=null;}
+    if(hideTimer){clearTimeout(hideTimer);hideTimer=null;}
+    var token=++run;
+    intro.classList.add('hide');
+    intro.style.setProperty('pointer-events','none','important');
+    intro.style.setProperty('will-change','opacity,transform,filter');
+    hideTimer=setTimeout(function(){hideTimer=null;finishClose(token);},1050);
+  }
+  function show(){
+    if(!intro||admin()){close();return;}
+    if(timer)clearTimeout(timer);
+    if(hideTimer)clearTimeout(hideTimer);
+    run++;
+    closed=false;
+    intro.classList.remove('hide');
+    intro.style.setProperty('display','grid','important');
+    intro.style.removeProperty('pointer-events');
+    intro.style.removeProperty('opacity');
+    intro.style.removeProperty('visibility');
+    intro.style.removeProperty('will-change');
+    timer=setTimeout(close,4600);
+  }
+  show();
+  document.getElementById('skipIntro')?.addEventListener('click',close);
+  window.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&intro&&!intro.classList.contains('hide'))close();
+  });
+  window.addEventListener('hashchange',function(){if(admin())close();});
+  window.jodAdminIntroPreview=show;
+})();
 </script>
 <style id="jod-new-year-2027-popup">
 #jodNewYear2027{position:fixed;inset:0;z-index:100000;display:none;place-items:center;padding:20px;background:rgba(2,7,15,.78);backdrop-filter:blur(9px)}
