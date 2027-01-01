@@ -5133,7 +5133,7 @@ body.route-guild-services main #shop #guild-services .card{display:block!importa
   document.body.style.overflow='hidden';
  }
  window.addEventListener('click',function(e){
-  const card=e.target.closest&&e.target.closest('#leaderboardMyRank,#rankSystemMyRank');
+  const card=e.target.closest&&e.target.closest('#leaderboardMyRank');
   if(!card||!document.body.classList.contains('jod-customer-authenticated'))return;
   e.preventDefault();e.stopImmediatePropagation();openMyRank(card);
  },true);
@@ -6027,3 +6027,102 @@ body.route-leaderboard #rankSystemMyRank{display:none!important}
  #jodRankDetailModal.grandmaster h2{animation:none!important}
 }
 </style>
+
+
+<style id="jod-rank-exclusive-wave-and-neon-podium-fix-2027">
+/* The compact rank strip uses EXCLUSIVE as its right-side badge, not a repeated rank name. */
+body.route-leaderboard #leaderboardMyRank .float-rank-position{
+  flex:0 0 auto!important;min-width:94px!important;max-width:104px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;
+  font-size:clamp(12px,3vw,15px)!important;font-weight:1000!important;letter-spacing:1.1px!important;
+  color:#402d0d!important;text-shadow:0 1px 0 #fff4c4!important;
+}
+html[data-jod-theme="neon"] body.route-leaderboard #leaderboardMyRank .float-rank-position{
+  color:#fff1a8!important;text-shadow:0 0 8px #ffcc55,0 0 16px #e7a62a!important;
+}
+#rankSystemMyRank{cursor:default!important}
+#rankSystemMyRank .float-rank-position{white-space:nowrap!important;min-width:94px!important;text-align:center!important}
+
+/* Brighter, animated colour-wave lighting for the Grandmaster detail card. */
+#jodRankDetailModal.grandmaster .jod-rank-detail-card{
+  background:
+    radial-gradient(ellipse at 50% 112%,#ff9d1d55 0%,transparent 48%),
+    linear-gradient(125deg,#0b1024 0%,#211039 34%,#3a142e 58%,#102a39 82%,#0b1024 100%)!important;
+}
+#jodRankDetailModal.grandmaster .jod-rank-detail-card:before{
+  inset:-38%!important;opacity:.9!important;
+  background:conic-gradient(from 0deg at 50% 50%,
+    #ff4b7d44,#ffd45a66,#56e8ff55,#8b63ff66,#ff62c644,#ff9e3d66,#5ff0c655,#ff4b7d44)!important;
+  filter:blur(24px)!important;
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 0%,#000 40%,transparent 75%)!important;
+  mask-image:radial-gradient(ellipse at center,#000 0%,#000 40%,transparent 75%)!important;
+  animation:jodGrandmasterColourWave 9s ease-in-out infinite alternate,jodFireWheel 24s linear infinite!important;
+}
+#jodRankDetailModal.grandmaster .jod-rank-detail-card:after{
+  background:
+    radial-gradient(ellipse at 10% 45%,#ff4c8b66 0%,transparent 32%),
+    radial-gradient(ellipse at 90% 52%,#42dfff66 0%,transparent 34%),
+    radial-gradient(ellipse at 50% 100%,#ffcf4d66 0%,transparent 45%),
+    radial-gradient(circle,#fff3b8 0 1.5px,transparent 2px),
+    radial-gradient(circle,#ff9a24 0 2px,transparent 2.5px),
+    radial-gradient(circle,#fff 0 1px,transparent 1.8px)!important;
+  background-size:auto,auto,auto,97px 131px,139px 173px,71px 89px!important;
+  background-position:center,center,center,0 0,42px 65px,18px 29px!important;
+  filter:blur(4px)!important;
+  animation:jodFlameBreath 2.2s ease-in-out infinite alternate,jodSparkRise 7s linear infinite!important;
+}
+#jodRankDetailModal.grandmaster .jod-rank-detail-medal{
+  filter:drop-shadow(0 0 13px #fff0a0) drop-shadow(0 0 30px #ff9b1f)!important;
+}
+#jodRankDetailModal.grandmaster .jod-rank-detail-card h2{
+  background:linear-gradient(100deg,#ff76b5,#ffe58a,#66f2dc,#8cbaff,#d99aff,#ff76b5)!important;
+  background-size:260% 100%!important;background-clip:text!important;-webkit-background-clip:text!important;
+  color:transparent!important;
+  animation:jodGrandmasterTextWave 5s linear infinite!important;
+}
+@keyframes jodGrandmasterColourWave{
+  0%{transform:rotate(0deg) scale(.96);filter:blur(24px) hue-rotate(0deg)}
+  50%{transform:rotate(16deg) scale(1.08);filter:blur(30px) hue-rotate(75deg)}
+  100%{transform:rotate(-12deg) scale(1.02);filter:blur(25px) hue-rotate(155deg)}
+}
+@keyframes jodGrandmasterTextWave{0%{background-position:0% 50%}100%{background-position:260% 50%}}
+/* Neon podium: each medal gets its own matching circular glow and slow pulse. */
+html[data-jod-theme="neon"] #jodLivePodium .rank-card{position:relative!important;isolation:isolate!important}
+html[data-jod-theme="neon"] #jodLivePodium .rank-card .rank-emblem{
+  position:relative!important;isolation:isolate!important;display:inline-grid!important;place-items:center!important;
+}
+html[data-jod-theme="neon"] #jodLivePodium .rank-card .rank-emblem:before{
+  content:""!important;position:absolute!important;inset:-9px!important;border-radius:50%!important;
+  border:2px solid currentColor!important;opacity:.8!important;pointer-events:none!important;
+  box-shadow:0 0 12px currentColor,inset 0 0 10px currentColor!important;
+  animation:jodPodiumMedalPulse 2.8s ease-in-out infinite!important;
+}
+html[data-jod-theme="neon"] #jodLivePodium .rank-card.first .rank-emblem{color:#ffd45d!important;text-shadow:0 0 12px #ffd45d!important}
+html[data-jod-theme="neon"] #jodLivePodium .rank-card.second .rank-emblem{color:#dceaff!important;text-shadow:0 0 12px #cbd8e8!important}
+html[data-jod-theme="neon"] #jodLivePodium .rank-card.third .rank-emblem{color:#e5a477!important;text-shadow:0 0 12px #c58b5a!important}
+html[data-jod-theme="neon"] #jodLivePodium .rank-card.second .rank-emblem:before{animation-delay:.25s!important}
+html[data-jod-theme="neon"] #jodLivePodium .rank-card.third .rank-emblem:before{animation-delay:.5s!important}
+@keyframes jodPodiumMedalPulse{0%,100%{transform:scale(.94);opacity:.55}50%{transform:scale(1.12);opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ #jodRankDetailModal.grandmaster .jod-rank-detail-card:before,
+ #jodRankDetailModal.grandmaster .jod-rank-detail-card:after,
+ #jodRankDetailModal.grandmaster .jod-rank-detail-card h2,
+ html[data-jod-theme="neon"] #jodLivePodium .rank-card .rank-emblem:before{animation:none!important}
+}
+</style>
+
+<script id="jod-exclusive-rank-badge-sync">
+(function(){
+ function sync(){
+  const position=document.getElementById('myRankPosition');
+  if(position && document.body.classList.contains('route-leaderboard')) position.textContent='EXCLUSIVE';
+ }
+ sync();
+ if(window.MutationObserver){
+  const target=document.getElementById('myRankPosition');
+  if(target)new MutationObserver(sync).observe(target,{childList:true,characterData:true,subtree:true});
+  new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});
+ }
+})();
+</script>
