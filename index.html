@@ -1980,7 +1980,7 @@ body.route-leaderboard main{min-height:60vh!important}
   var main=document.querySelector('main');
   var panel=document.getElementById('leaderboard');
   if(!main||!panel)return;
-  document.body.className=document.body.className.replace(/\\broute-[\\w-]+/g,'').trim();
+  document.body.className=document.body.className.replace(/\broute-[\w-]+/g,'').trim();
   document.body.classList.add('route-leaderboard');
   Array.prototype.forEach.call(main.children,function(node){
    var active=node===panel;
