@@ -5315,6 +5315,90 @@ html[data-jod-theme="goldish"] #jodRankDetailModal.grandmaster .jod-rank-detail-
  #jodRankDetailModal.grandmaster .jod-rank-detail-medal{animation:none!important}
 }
 </style>
+
+<style id="jod-reference-grandmaster-animation-only">
+/* Animation language copied from the supplied reference file; existing content/layout stays untouched. */
+@keyframes jodPromoFade{from{opacity:0}to{opacity:1}}
+@keyframes jodPromoRise{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:scale(1)}}
+@keyframes jodFireWheel{to{transform:rotate(360deg)}}
+@keyframes jodFlameBreath{from{opacity:.55;transform:scale(.96)}to{opacity:1;transform:scale(1.08)}}
+@keyframes jodTitleGlow{50%{opacity:.55;text-shadow:0 0 28px #ffd45a}}
+@keyframes jodTitleImpact{from{opacity:0;transform:translateY(-24px) scale(.75)}to{opacity:1;transform:none}}
+@keyframes jodCrownHalo{to{transform:rotate(360deg)}}
+@keyframes jodCrownRing{50%{transform:scale(1.06);opacity:.5;box-shadow:0 0 48px #ffb52b,inset 0 0 45px #ff8b2077}}
+@keyframes jodCrownDrop{from{opacity:0;transform:translateY(45px) scale(.45) rotate(-12deg)}to{opacity:1;transform:none}}
+@keyframes jodCrownPulse{50%{transform:scale(1.06);filter:drop-shadow(0 0 20px #fff0a0) drop-shadow(0 0 42px #ff9b1f)}}
+@keyframes jodSparkRise{to{background-position:0 -260px,42px -340px,18px -220px}}
+@keyframes jodHintBlink{50%{opacity:.35}}
+/* Full fiery/radiant treatment follows the whole rounded Grandmaster surfaces. */
+#rank-system .rank-tier.tier-grandmaster,
+#leaderboard .rank-card.first,
+#account .jod-account-rank-final.rank-grandmaster,
+#jodRankDetailModal.grandmaster .jod-rank-detail-card{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+}
+#rank-system .rank-tier.tier-grandmaster:before,
+#leaderboard .rank-card.first:before,
+#account .jod-account-rank-final.rank-grandmaster:before,
+#jodRankDetailModal.grandmaster .jod-rank-detail-card:before{
+ content:""!important;position:absolute!important;inset:-18%!important;z-index:0!important;
+ border-radius:inherit!important;pointer-events:none!important;
+ background:repeating-conic-gradient(from 0deg at 50% 52%,transparent 0deg 8deg,#ff6a1688 9deg 10deg,transparent 12deg 18deg,#ffd45a55 19deg 20deg,transparent 22deg 30deg)!important;
+ -webkit-mask-image:radial-gradient(ellipse at center,#000 0%,transparent 70%)!important;
+ mask-image:radial-gradient(ellipse at center,#000 0%,transparent 70%)!important;
+ animation:jodFireWheel 18s linear infinite!important;
+}
+#rank-system .rank-tier.tier-grandmaster:after,
+#leaderboard .rank-card.first:after,
+#account .jod-account-rank-final.rank-grandmaster:after,
+#jodRankDetailModal.grandmaster .jod-rank-detail-card:after{
+ content:""!important;position:absolute!important;inset:0!important;z-index:0!important;
+ border-radius:inherit!important;pointer-events:none!important;
+ background:radial-gradient(ellipse at 8% 55%,#ff3d0b66 0%,transparent 26%),radial-gradient(ellipse at 92% 55%,#ff7a0a66 0%,transparent 26%),radial-gradient(ellipse at 50% 100%,#ffb21b55 0%,transparent 42%),radial-gradient(circle,#fff3b8 0 1.5px,transparent 2px),radial-gradient(circle,#ff9a24 0 2px,transparent 2.5px),radial-gradient(circle,#fff 0 1px,transparent 1.8px)!important;
+ background-size:auto,auto,auto,97px 131px,139px 173px,71px 89px!important;
+ background-position:center,center,center,0 0,42px 65px,18px 29px!important;
+ opacity:.72!important;filter:blur(1px)!important;
+ animation:jodFlameBreath 1.5s ease-in-out infinite alternate,jodSparkRise 5s linear infinite!important;
+}
+#rank-system .rank-tier.tier-grandmaster>*,
+#leaderboard .rank-card.first>*,
+#account .jod-account-rank-final.rank-grandmaster>*,
+#jodRankDetailModal.grandmaster .jod-rank-detail-card>*{
+ position:relative!important;z-index:1!important;
+}
+#rank-system .rank-tier.tier-grandmaster .tier-medal,
+#jodRankDetailModal.grandmaster .jod-rank-detail-medal,
+#account .jod-account-rank-final.rank-grandmaster .jod-rank-mini-medal{
+ animation:jodCrownPulse 1.8s ease-in-out infinite!important;
+ filter:drop-shadow(0 0 12px #fff0a0) drop-shadow(0 0 28px #ff9b1f)!important;
+}
+#jodRankDetailModal.grandmaster .jod-rank-detail-card{
+ animation:jodPromoRise .8s cubic-bezier(.15,.85,.2,1)!important;
+}
+#jodRankDetailModal.grandmaster .jod-rank-detail-card h2{
+ animation:jodTitleGlow 2.4s ease-in-out infinite!important;
+ text-shadow:0 0 18px #ffd45a!important;
+}
+#rank-system .rank-tier.tier-grandmaster b,
+#leaderboard .rank-card.first strong,
+#account .jod-account-rank-final.rank-grandmaster{
+ text-shadow:0 0 18px #ffd45a!important;
+}
+html[data-jod-theme="goldish"] #rank-system .rank-tier.tier-grandmaster:before,
+html[data-jod-theme="goldish"] #leaderboard .rank-card.first:before,
+html[data-jod-theme="goldish"] #account .jod-account-rank-final.rank-grandmaster:before,
+html[data-jod-theme="goldish"] #jodRankDetailModal.grandmaster .jod-rank-detail-card:before{opacity:.72!important}
+@media(prefers-reduced-motion:reduce){
+ #rank-system .rank-tier.tier-grandmaster:before,#rank-system .rank-tier.tier-grandmaster:after,
+ #leaderboard .rank-card.first:before,#leaderboard .rank-card.first:after,
+ #account .jod-account-rank-final.rank-grandmaster:before,#account .jod-account-rank-final.rank-grandmaster:after,
+ #jodRankDetailModal.grandmaster .jod-rank-detail-card,
+ #jodRankDetailModal.grandmaster .jod-rank-detail-card:before,
+ #jodRankDetailModal.grandmaster .jod-rank-detail-card:after,
+ #rank-system .rank-tier.tier-grandmaster .tier-medal,
+ #jodRankDetailModal.grandmaster .jod-rank-detail-medal{animation:none!important}
+}
+</style>
 </body></html>
 
 <style id="jod-buy-now-checkout-theme-isolation">
