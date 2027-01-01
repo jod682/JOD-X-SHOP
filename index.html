@@ -5756,3 +5756,32 @@ html[data-jod-theme="goldish"] #jodLivePodium .rank-card.rank-grandmaster{color:
  });
 })();
 </script>
+
+<style id="jod-intro-last-resort-unblock">
+/* Final override: older restore CSS disabled the previous CSS failsafe. */
+#cinematicIntro{animation:jodIntroLastResortExit 1ms 6800ms forwards!important}
+@keyframes jodIntroLastResortExit{
+ to{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+}
+</style>
+<script id="jod-intro-last-resort-unblock">
+(function(){
+ var intro=document.getElementById('cinematicIntro');
+ if(!intro)return;
+ var done=false;
+ function unblock(){
+  if(done)return;
+  done=true;
+  intro.classList.add('hide');
+  intro.style.setProperty('pointer-events','none','important');
+  intro.style.setProperty('visibility','hidden','important');
+  intro.style.setProperty('opacity','0','important');
+  window.setTimeout(function(){
+   intro.style.setProperty('display','none','important');
+   try{window.dispatchEvent(new Event('jod:intro-closed'));}catch(e){}
+  },180);
+ }
+ window.setTimeout(unblock,7600);
+ window.addEventListener('jod:intro-closed',function(){done=true;},{once:true});
+})();
+</script>
