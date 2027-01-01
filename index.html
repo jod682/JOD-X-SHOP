@@ -5698,3 +5698,62 @@ html[data-jod-theme="goldish"] #jodLivePodium .rank-card.rank-grandmaster{color:
  }
 })();
 </script>
+
+
+<style id="jod-low-end-device-intro-performance-final">
+/* Keep the original intro layout, copy and colours; reduce expensive paint work on slower phones. */
+#cinematicIntro{contain:layout paint style!important;isolation:isolate!important;filter:none!important;
+ transition:opacity .72s ease,visibility .72s ease,transform .72s ease!important}
+#cinematicIntro.hide{filter:none!important;transform:translate3d(0,0,0)!important}
+#cinematicIntro .intro-vignette{animation:none!important;transform:none!important}
+#cinematicIntro .intro-light{
+ width:42vw!important;height:42vw!important;filter:none!important;mix-blend-mode:normal!important;
+ opacity:.16!important;will-change:auto!important;transform:none!important;
+ background:radial-gradient(circle,rgba(34,223,255,.24),rgba(34,223,255,0) 70%)!important;
+}
+#cinematicIntro .intro-light-b{
+ background:radial-gradient(circle,rgba(139,124,255,.2),rgba(139,124,255,0) 70%)!important;
+}
+#cinematicIntro .intro-content{
+ animation:jodIntroLightReveal 1.05s cubic-bezier(.2,.72,.2,1) both!important;
+ filter:none!important;backface-visibility:hidden!important;
+}
+@keyframes jodIntroLightReveal{
+ from{opacity:0;transform:translate3d(0,13px,0) scale(.985)}
+ to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+#cinematicIntro .intro-progress i{transform:translateZ(0);will-change:width}
+#cinematicIntro.hide .intro-progress i{animation-play-state:paused!important}
+@media(max-width:700px),(pointer:coarse){
+ #cinematicIntro .intro-light{width:55vw!important;height:55vw!important;opacity:.12!important}
+ #cinematicIntro .intro-content{padding:18px!important}
+ #cinematicIntro .intro-mark{box-shadow:0 0 16px #20dfff33,inset 0 0 12px #20dfff18!important}
+ #cinematicIntro .intro-title{text-shadow:0 3px 16px #000,0 0 12px #24dfff33!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #cinematicIntro .intro-content{animation:none!important;opacity:1!important;transform:none!important}
+ #cinematicIntro .intro-progress i{animation:none!important;width:100%!important}
+}
+</style>
+<script id="jod-intro-safe-low-end-fallback">
+(function(){
+ var intro=document.getElementById('cinematicIntro');
+ if(!intro)return;
+ /* Keep the page usable if a slow device delays the main intro controller. */
+ var started=Date.now(),fallback=null;
+ function revealSite(){
+  if(!intro||intro.dataset.jodFallbackClosed==='1')return;
+  intro.dataset.jodFallbackClosed='1';
+  intro.classList.add('hide');
+  intro.style.setProperty('pointer-events','none','important');
+  window.setTimeout(function(){
+   intro.style.setProperty('display','none','important');
+   window.dispatchEvent(new Event('jod:intro-closed'));
+  },760);
+ }
+ fallback=window.setTimeout(revealSite,7200);
+ window.addEventListener('jod:intro-closed',function(){
+  if(fallback)clearTimeout(fallback);
+ });
+})();
+</script>
