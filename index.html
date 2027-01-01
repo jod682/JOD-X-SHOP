@@ -5100,6 +5100,49 @@ body.route-guild-services main #shop #guild-services .card{display:block!importa
 @media(prefers-reduced-motion:reduce){#top200List .rank-place-7,.jod-rankup-backdrop.grandmaster .jod-rankup-medal{animation:none!important}}
 </style>
 
+
+<script id="jod-my-rank-popup-bridge">
+(function(){
+ const rankKeys=['bronze','silver','gold','platinum','diamond','heroic','master','elite-master','grandmaster'];
+ function getRank(card){
+  for(const key of rankKeys) if(card.classList.contains('rank-'+key)) return key;
+  const label=card.querySelector('.float-rank-copy strong')?.textContent?.trim().toLowerCase()||'bronze';
+  return rankKeys.includes(label.replace(/\\s+/g,'-'))?label.replace(/\\s+/g,'-'):'bronze';
+ }
+ function openMyRank(card){
+  const key=getRank(card), user=window.jodNeonUser||{};
+  const title=card.querySelector('.float-rank-copy strong')?.textContent?.trim()||key.replace(/-/g,' ').toUpperCase();
+  const medal=card.querySelector('.float-rank-medal')?.textContent?.trim()||'👑';
+  const spend=(card.id==='leaderboardMyRank'?document.getElementById('myRankSpend'):document.getElementById('rankSystemProgress'))?.textContent?.trim()||'';
+  const supportUid=document.getElementById('accountSupportUidShort')?.textContent?.trim()||document.getElementById('accountSupportUid')?.textContent?.trim()||'Not assigned';
+  const accountId=user.id||user.userId||'Not available';
+  let trigger=document.createElement('button');trigger.type='button';trigger.dataset.rankDetail=key;trigger.hidden=true;document.body.appendChild(trigger);trigger.click();trigger.remove();
+  const modal=document.getElementById('jodRankDetailModal');if(!modal)return;
+  modal.classList.toggle('grandmaster',key==='grandmaster');
+  const titleNode=modal.querySelector('#jodRankDetailTitle'),medalNode=modal.querySelector('#jodRankDetailMedal'),threshold=modal.querySelector('#jodRankDetailThreshold'),reward=modal.querySelector('#jodRankDetailReward');
+  if(titleNode)titleNode.textContent=title.toUpperCase();
+  if(medalNode)medalNode.textContent=medal;
+  if(threshold)threshold.textContent=spend;
+  if(reward){
+   reward.innerHTML='<div class="jod-rank-reward-copy"><strong>YOUR JOD X SHOP RANK PROFILE</strong><div class="jod-my-rank-identity"><span>FULL ACCOUNT ID</span><b></b><span>SUPPORT UID</span><b></b></div></div>';
+   const values=reward.querySelectorAll('.jod-my-rank-identity b');
+   if(values[0])values[0].textContent=String(accountId);
+   if(values[1])values[1].textContent=supportUid;
+  }
+  document.body.style.overflow='hidden';
+ }
+ window.addEventListener('click',function(e){
+  const card=e.target.closest&&e.target.closest('#leaderboardMyRank,#rankSystemMyRank');
+  if(!card||!document.body.classList.contains('jod-customer-authenticated'))return;
+  e.preventDefault();e.stopImmediatePropagation();openMyRank(card);
+ },true);
+})();
+</script>
+<style id="jod-my-rank-popup-bridge-style">
+.jod-my-rank-identity{display:grid;grid-template-columns:1fr;gap:5px;text-align:left;overflow-wrap:anywhere}
+.jod-my-rank-identity span{margin-top:8px;font-size:10px;font-weight:900;letter-spacing:1px;opacity:.72}
+.jod-my-rank-identity b{font-size:12px;line-height:1.55;user-select:text}
+</style>
 </body></html>
 
 <style id="jod-buy-now-checkout-theme-isolation">
