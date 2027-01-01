@@ -744,7 +744,7 @@ html[data-jod-theme="goldish"] .bottom-nav .add-money{
   50%{box-shadow:0 4px 15px rgba(175,133,37,.23)}
 }
 /* Independent CSS timeout: intro cannot remain as a permanent phone overlay. */
-#cinematicIntro{animation:jodIntroFailsafe 1ms 4.5s forwards!important}
+#cinematicIntro{animation:jodIntroFailsafe 1ms 6.3s forwards!important}
 @keyframes jodIntroFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
 @media(prefers-reduced-motion:reduce){
  html[data-jod-theme="goldish"] .bottom-nav .nav-ico,
@@ -1187,10 +1187,7 @@ html[data-jod-theme="neon"] body.jod-neon-admin-route.jod-neon-admin .admin-shel
     if(token!==run||!intro)return;
     intro.style.setProperty('display','none','important');
     intro.style.removeProperty('will-change');
-    if(!closed){
-      closed=true;
-      window.dispatchEvent(new Event('jod:intro-closed'));
-    }
+    if(!closed){closed=true;window.dispatchEvent(new Event('jod:intro-closed'));}
   }
   function close(){
     if(!intro||closed)return;
@@ -1203,11 +1200,15 @@ html[data-jod-theme="neon"] body.jod-neon-admin-route.jod-neon-admin .admin-shel
     hideTimer=setTimeout(function(){hideTimer=null;finishClose(token);},1050);
   }
   function show(){
-    if(!intro||admin()){close();return;}
+    if(!intro)return;
+    if(admin()){closed=false;close();return;}
     if(timer)clearTimeout(timer);
     if(hideTimer)clearTimeout(hideTimer);
-    run++;
-    closed=false;
+    run++;closed=false;
+    /* Restart the independent CSS failsafe when Admin previews the intro again. */
+    intro.style.setProperty('animation','none','important');
+    void intro.offsetWidth;
+    intro.style.removeProperty('animation');
     intro.classList.remove('hide');
     intro.style.setProperty('display','grid','important');
     intro.style.removeProperty('pointer-events');
@@ -1218,9 +1219,7 @@ html[data-jod-theme="neon"] body.jod-neon-admin-route.jod-neon-admin .admin-shel
   }
   show();
   document.getElementById('skipIntro')?.addEventListener('click',close);
-  window.addEventListener('keydown',function(e){
-    if(e.key==='Escape'&&intro&&!intro.classList.contains('hide'))close();
-  });
+  window.addEventListener('keydown',function(e){if(e.key==='Escape'&&intro&&!intro.classList.contains('hide'))close();});
   window.addEventListener('hashchange',function(){if(admin())close();});
   window.jodAdminIntroPreview=show;
 })();
