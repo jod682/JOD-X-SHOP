@@ -5820,3 +5820,59 @@ html[data-jod-theme="goldish"] #jodLivePodium .rank-card.rank-grandmaster{color:
  window.addEventListener('jod:intro-closed',function(){done=true;},{once:true});
 })();
 </script>
+
+<style id="jod-intro-lightweight-premium-v3">
+/* Keep the original intro layout and neon palette; remove costly moving glow layers. */
+#cinematicIntro .intro-light{display:none!important;animation:none!important;filter:none!important;mix-blend-mode:normal!important}
+#cinematicIntro .intro-vignette{
+ animation:none!important;
+ background:radial-gradient(ellipse at center,#073047 0,#10182a 38%,#050810 78%)!important;
+}
+#cinematicIntro .intro-content{
+ animation:jodIntroCleanReveal .48s cubic-bezier(.2,.72,.2,1) both!important;
+ filter:none!important;
+}
+@keyframes jodIntroCleanReveal{
+ from{opacity:0;transform:translateY(8px)}
+ to{opacity:1;transform:translateY(0)}
+}
+#cinematicIntro .intro-title span{
+ background:linear-gradient(100deg,#efffff,#34dcff)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;
+}
+#cinematicIntro .intro-title{text-shadow:0 4px 18px #0008,0 0 10px #24dfff22!important}
+#cinematicIntro .intro-mark{box-shadow:0 0 12px #20dfff20,inset 0 0 10px #20dfff12!important}
+#cinematicIntro .intro-line{animation:none!important;transform:scaleX(1)!important}
+#cinematicIntro .intro-progress i{
+ background:#35dfff!important;
+ animation:introProgress 4.6s linear forwards!important;
+}
+@media(prefers-reduced-motion:reduce){
+ #cinematicIntro .intro-content{animation:none!important}
+}
+</style>
+<script id="jod-intro-unblock-watchdog-v3">
+(function(){
+ var intro=document.getElementById('cinematicIntro');
+ if(!intro)return;
+ var done=false;
+ function finish(){
+  if(done)return;
+  done=true;
+  intro.classList.add('hide');
+  intro.style.setProperty('pointer-events','none','important');
+  intro.style.setProperty('opacity','0','important');
+  intro.style.setProperty('visibility','hidden','important');
+  window.setTimeout(function(){
+   intro.style.setProperty('display','none','important');
+   try{window.dispatchEvent(new Event('jod:intro-closed'));}catch(e){}
+  },180);
+ }
+ var timer=window.setTimeout(finish,6200);
+ window.addEventListener('jod:intro-closed',function(){
+  done=true;window.clearTimeout(timer);
+ },{once:true});
+ var skip=document.getElementById('skipIntro');
+ if(skip)skip.addEventListener('click',finish,{capture:true,once:true});
+})();
+</script>
