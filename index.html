@@ -6284,3 +6284,46 @@ main.jod-route-enter{
  observer.observe(document.body,{attributes:true,attributeFilter:['class']});
 })();
 </script>
+
+
+<script id="jod-diamond-route-recovery-2027">
+(function(){
+ if(window.__jodDiamondRouteRecovery2027)return;
+ window.__jodDiamondRouteRecovery2027=true;
+ function openDiamonds(){
+  var shop=document.getElementById('shop');
+  var area=document.getElementById('diamond-store-area');
+  var diamonds=document.getElementById('diamonds');
+  var passes=document.getElementById('passes');
+  var likes=document.getElementById('likes');
+  if(!shop||!area||!diamonds||!passes)return;
+  document.body.className=document.body.className.replace(/\broute-[\w-]+/g,'').trim();
+  document.body.classList.add('route-diamonds');
+  shop.style.setProperty('display','block','important');
+  area.style.setProperty('display','block','important');
+  area.classList.remove('show-membership');
+  area.classList.add('show-topup');
+  diamonds.style.setProperty('display','block','important');
+  diamonds.style.setProperty('visibility','visible','important');
+  diamonds.setAttribute('aria-hidden','false');
+  passes.style.setProperty('display','none','important');
+  passes.setAttribute('aria-hidden','true');
+  if(likes){likes.style.setProperty('display','none','important');likes.setAttribute('aria-hidden','true');}
+  if(typeof window.jodStoreTab==='function')window.jodStoreTab('topup',area.querySelector('.store-switcher button'));
+  document.querySelectorAll('.bottom-nav a').forEach(function(a){a.classList.toggle('active',a.dataset.route==='diamonds');});
+  window.scrollTo({top:0,behavior:'auto'});
+ }
+ document.addEventListener('click',function(e){
+  var link=e.target&&e.target.closest?e.target.closest('a[href="#diamonds"]'):null;
+  if(!link)return;
+  e.preventDefault();
+  if(location.hash!=='#diamonds')location.hash='diamonds';
+  if(typeof window.route==='function')window.route();
+  openDiamonds();
+  requestAnimationFrame(openDiamonds);
+ },true);
+ window.addEventListener('hashchange',function(){
+  if(location.hash==='#diamonds')requestAnimationFrame(openDiamonds);
+ });
+})();
+</script>
