@@ -1834,7 +1834,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeJodCheckout();}
    const balances=new Map((wallets.data||[]).map(w=>[w.user_id,Number(w.balance||0)]));
    const users=(profiles.data||[]).map(p=>({p,balance:balances.get(p.user_id)||0,credit:credits.get(p.user_id)||0})).sort((a,b)=>b.balance-a.balance||b.credit-a.credit).slice(0,100);
    list.textContent='';const podium=document.getElementById('jodLivePodium');if(!users.length){const demoCredits=[52000,18000,9000,4500,2200,900,650,350,180,80];const demoAt=i=>demoCredits[i]??Math.max(0,70-(i-10)*5);const demoNames=['NovaX','Rafi Blaze','Shadow 7','Ayan FF','NeonRider','Zyro BD','StormSeven','KaiserX','LunaFire','Ghost OP','Rex Nova','ArcticX','Viper BD','BlazeOne','Nexon FF','AeroX','DarkPulse','PixelRafi','ThunderZ','NightWolf','FrostByte','Zenith FF','RogueX','SkyRider','Phantom7','Echo BD','DriftKing','VoltX','Maverick','Onyx FF'];const demoName=i=>demoNames[i%demoNames.length]+' '+(i>=demoNames.length?String(Math.floor(i/demoNames.length)+1):'');if(podium){podium.textContent='';[{rank:2,index:1,cls:'second'},{rank:1,index:0,cls:'first'},{rank:3,index:2,cls:'third'}].forEach(slot=>{const credit=demoAt(slot.index),r=rankFor(credit),card=document.createElement('div');card.className='rank-card '+slot.cls+' demo-member-row';const pos=document.createElement('div');pos.className='rank-num';pos.textContent='#'+slot.rank;const crown=document.createElement('div');crown.className='rank-crown';crown.textContent=slot.rank===1?'♛':'';const emblem=document.createElement('div');emblem.className='rank-emblem';emblem.textContent=String(r[0]).split(' ')[0];const name=document.createElement('strong');name.textContent=demoName(slot.index);const small=document.createElement('small');small.textContent=r[0].split(' ').slice(1).join(' ')+' • DEMO';card.append(pos,crown,emblem,name,small);podium.append(card);});}for(let i=3;i<100;i++){const credit=demoAt(i),r=rankFor(credit),row=document.createElement('div');row.className='rank-row demo-member-row leaderboard-rank-row rank-place-'+(i+1)+(i<10?' top-ten':'');const pos=document.createElement('b');pos.textContent='#'+(i+1);const who=document.createElement('span');who.textContent=demoName(i);const small=document.createElement('small');small.className='member-rank-badge';small.textContent=r[0]+' • DEMO';who.append(document.createElement('br'),small);const amount=document.createElement('strong');amount.textContent=fmt(Math.max(0,Math.round(credit*.08)));row.append(pos,who,amount);list.append(row);}return;}
-   if(podium){podium.textContent='';[{rank:2,index:1,cls:'second'},{rank:1,index:0,cls:'first'},{rank:3,index:2,cls:'third'}].forEach(slot=>{const x=users[slot.index],card=document.createElement('div');card.className='rank-card '+slot.cls;const pos=document.createElement('div');pos.className='rank-num';pos.textContent='#'+slot.rank;const crown=document.createElement('div');crown.className='rank-crown';crown.textContent=slot.rank===1?'♛':'';const emblem=document.createElement('div');emblem.className='rank-emblem';emblem.textContent=x?String(rankFor(x.credit)[0]).split(' ')[0]:'—';const name=document.createElement('strong');name.textContent=x?(x.p.display_name||('Member '+String(x.p.support_uid||'').slice(-4))):'Awaiting member';const small=document.createElement('small');small.textContent=x?rankFor(x.credit)[0].split(' ').slice(1).join(' ')+' • '+fmt(x.balance):'LIVE MEMBER SLOT';card.append(pos,crown,emblem,name,small);podium.append(card);});}
+   if(podium){podium.textContent='';[{rank:2,index:1,cls:'second'},{rank:1,index:0,cls:'first'},{rank:3,index:2,cls:'third'}].forEach(slot=>{const x=users[slot.index],card=document.createElement('div');card.className='rank-card '+slot.cls;if(x){const tier=rankFor(x.credit),tierKey=keys[rankIndex(x.credit)];card.dataset.rankDetail=tierKey;card.setAttribute('role','button');card.setAttribute('tabindex','0');card.setAttribute('aria-label','View '+tier[0].split(' ').slice(1).join(' ')+' rank details for '+(x.p.display_name||'member'));}const pos=document.createElement('div');pos.className='rank-num';pos.textContent='#'+slot.rank;const crown=document.createElement('div');crown.className='rank-crown';crown.textContent=slot.rank===1?'♛':'';const emblem=document.createElement('div');emblem.className='rank-emblem';emblem.textContent=x?String(rankFor(x.credit)[0]).split(' ')[0]:'—';const name=document.createElement('strong');name.className='rank-podium-name';name.textContent=x?(x.p.display_name||('Member '+String(x.p.support_uid||'').slice(-4))):'Awaiting member';if(x&&rankIndex(x.credit)===8){const tick=document.createElement('span');tick.className='member-gm-verified rank-podium-verified';tick.textContent='✓';tick.setAttribute('aria-label','Verified Grandmaster');name.prepend(tick);}const small=document.createElement('small');small.textContent=x?rankFor(x.credit)[0].split(' ').slice(1).join(' ')+' • '+fmt(x.balance):'LIVE MEMBER SLOT';card.append(pos,crown,emblem,name,small);podium.append(card);});}
    users.slice(3).forEach((x,j)=>{const i=j+3;const row=document.createElement('div');row.className='rank-row leaderboard-rank-row rank-place-'+(i+1)+(i<10?' top-ten':'');const pos=document.createElement('b');pos.textContent=i<10?'🏅 #'+(i+1):'#'+(i+1);const who=document.createElement('span');const tier=rankFor(x.credit);const icon=document.createElement('span');icon.className='member-rank-icon';icon.textContent=tier[0].split(' ')[0];const label=document.createElement('span');label.className='member-name-text';label.textContent=x.p.display_name||('Member '+String(x.p.support_uid||'').slice(-4));who.append(icon,label);if(tier===ranks[8]){const tick=document.createElement('span');tick.className='member-gm-verified';tick.textContent='✓';tick.setAttribute('aria-label','Verified Grandmaster');who.append(tick);}const small=document.createElement('small');small.className='member-rank-badge';small.textContent=tier[0].split(' ').slice(1).join(' ');who.append(document.createElement('br'),small);const amount=document.createElement('strong');amount.textContent=fmt(x.balance);row.append(pos,who,amount);list.append(row);if(x.p.user_id===userId)set('myRankPosition',rank[0].split(' ').slice(1).join(' ').toUpperCase());});for(let i=Math.max(users.length,3);i<100;i++){const row=document.createElement('div');row.className='rank-row demo-member-row';const pos=document.createElement('b');pos.textContent='#'+(i+1);const who=document.createElement('span');who.textContent=jodDemoName(i);const small=document.createElement('small');small.textContent='DEMO ACCOUNT • NOT A LIVE CUSTOMER';who.append(document.createElement('br'),small);const amount=document.createElement('strong');amount.textContent='—';row.append(pos,who,amount);list.append(row);}
   }catch(error){list.textContent='লাইভ লিডারবোর্ড লোড হয়নি: '+(error.message||'Database permission / connection issue');}
  };
@@ -5234,6 +5234,85 @@ html[data-jod-theme="goldish"] #rank-system .rank-tier.tier-grandmaster:before{o
  #jodRankDetailModal.grandmaster .jod-rank-detail-card:before,
  #jodRankDetailModal.grandmaster .jod-rank-detail-medal,
  #jodRankDetailModal.grandmaster .jod-rank-detail-card h2{animation:none!important}
+}
+</style>
+
+<style id="jod-leaderboard-podium-verified-and-rank-popup-final">
+/* One-line display name with the same blue verification mark used in the account profile. */
+#jodLivePodium .rank-card .rank-podium-name{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ flex-wrap:nowrap!important;gap:6px!important;width:100%!important;max-width:100%!important;
+ white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+ font-size:clamp(12px,2.8vw,17px)!important;line-height:1.25!important;
+}
+#jodLivePodium .rank-card .rank-podium-verified{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 17px!important;width:17px!important;height:17px!important;
+ border-radius:50%!important;background:#1688f5!important;color:#fff!important;
+ font:1000 12px/1 system-ui!important;box-shadow:0 0 10px #1688f577!important;
+}
+#jodLivePodium .rank-card[data-rank-detail]{cursor:pointer!important}
+#jodLivePodium .rank-card[data-rank-detail]:focus-visible{
+ outline:2px solid #62edff!important;outline-offset:3px!important
+}
+/* Grandmaster details stay in a rounded cinematic panel; the moving light sweeps across the whole panel. */
+#jodRankDetailModal.jod-rank-detail-backdrop.grandmaster.open{
+ position:fixed!important;inset:0!important;z-index:2147483000!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom))!important;
+ overflow-y:auto!important;background:rgba(2,4,14,.88)!important;backdrop-filter:blur(12px)!important;
+}
+#jodRankDetailModal.grandmaster .jod-rank-detail-card{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ width:min(560px,100%)!important;height:auto!important;min-height:min(68dvh,650px)!important;
+ max-height:calc(100dvh - 36px)!important;margin:auto!important;
+ border:1px solid #ffe08a!important;border-radius:28px!important;
+ padding:clamp(24px,6vw,48px) 22px!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:center!important;text-align:center!important;
+ background:radial-gradient(ellipse at 50% 34%,#56316f 0%,#20172f 48%,#070b19 100%)!important;
+ box-shadow:0 0 0 1px #ffdb7a33,0 0 24px #ffd45a66,0 0 65px #b45cff44,0 24px 80px #000c!important;
+ animation:jodGrandRankScene .7s cubic-bezier(.2,.8,.2,1)!important;
+}
+#jodRankDetailModal.grandmaster .jod-rank-detail-card:before{
+ content:""!important;position:absolute!important;inset:0!important;z-index:0!important;
+ border-radius:inherit!important;pointer-events:none!important;
+ background:linear-gradient(112deg,transparent 0%,#ffd76a22 18%,#ff73c988 34%,#ffffffcc 49%,#55eaff88 63%,#8d71ff88 78%,transparent 100%)!important;
+ background-size:280% 100%!important;opacity:.7!important;
+ animation:jodGrandmasterPopupSweep 3.1s linear infinite!important;
+}
+#jodRankDetailModal.grandmaster .jod-rank-detail-card:after{
+ content:""!important;position:absolute!important;inset:0!important;z-index:0!important;
+ border:1px solid #ffe8a655!important;border-radius:inherit!important;
+ box-shadow:inset 0 0 38px #f5c75a22!important;pointer-events:none!important;
+}
+#jodRankDetailModal.grandmaster .jod-rank-detail-card>*{position:relative!important;z-index:1!important}
+#jodRankDetailModal.grandmaster .jod-rank-detail-card h2{
+ font-size:clamp(34px,8vw,58px)!important;letter-spacing:2px!important;
+ background:linear-gradient(90deg,#ff72ae,#ffe17b,#71f4d0,#8abaff,#d18bff,#ff72ae)!important;
+ background-size:300% 100%!important;background-clip:text!important;color:transparent!important;
+ animation:grandmasterShine 3s linear infinite!important;
+}
+#jodRankDetailModal.grandmaster .jod-rank-detail-medal{
+ font-size:clamp(95px,21vw,150px)!important;line-height:1.15!important;
+ filter:drop-shadow(0 0 16px #ffd45a) drop-shadow(0 0 28px #d85bff88)!important;
+ animation:jodGrandMedal 1.8s ease-in-out infinite alternate!important;
+}
+@keyframes jodGrandmasterPopupSweep{0%{background-position:150% 0}100%{background-position:-150% 0}}
+html[data-jod-theme="goldish"] #jodRankDetailModal.grandmaster .jod-rank-detail-card{
+ background:radial-gradient(ellipse at 50% 34%,#80602a 0%,#352742 48%,#171426 100%)!important;
+ border-color:#ffe5a1!important;
+ box-shadow:0 0 24px #d7ae4d88,0 0 65px #a96dcb44,0 24px 80px #0009!important;
+}
+@media(max-width:420px){
+ #jodLivePodium .rank-card .rank-podium-name{font-size:12px!important;gap:4px!important}
+ #jodLivePodium .rank-card .rank-podium-verified{width:15px!important;height:15px!important;flex-basis:15px!important;font-size:11px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #jodRankDetailModal.grandmaster .jod-rank-detail-card,
+ #jodRankDetailModal.grandmaster .jod-rank-detail-card:before,
+ #jodRankDetailModal.grandmaster .jod-rank-detail-card h2,
+ #jodRankDetailModal.grandmaster .jod-rank-detail-medal{animation:none!important}
 }
 </style>
 </body></html>
