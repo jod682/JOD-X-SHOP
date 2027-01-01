@@ -1780,7 +1780,18 @@ renderAdminRows();
 applyShopAdmin();
 const adminSearch=document.getElementById('adminSearch');if(adminSearch)adminSearch.addEventListener('input',()=>renderAdminRows(adminSearch.value));
 const adminReset=document.getElementById('adminReset');if(adminReset)adminReset.addEventListener('click',()=>{if(confirm('সব লোকাল অ্যাডমিন পরিবর্তন মুছে ডিফল্ট সেটিংসে ফিরবেন?')){localStorage.removeItem(PANEL_STATUS_KEY);Object.keys(panelStatus).forEach(k=>delete panelStatus[k]);renderPanelCatalog();renderAdminRows();}});
-window.addEventListener('hashchange',route);document.addEventListener('DOMContentLoaded',route);route();
+window.jodRoute=route;
+window.addEventListener('hashchange',route);
+document.addEventListener('DOMContentLoaded',route);
+document.addEventListener('click',function(e){
+ const a=e.target&&e.target.closest?e.target.closest('.bottom-nav a[data-route="leaderboard"]'):null;
+ if(!a)return;
+ e.preventDefault();
+ if(location.hash!=='#leaderboard')location.hash='leaderboard';
+ route();
+ if(window.jodRenderLiveRanks)window.jodRenderLiveRanks(null,null);
+},true);
+route();
 
 const source=document.getElementById('gravityToggle'),target=document.getElementById('settingsGravity');
 function syncGravity(){if(target)target.setAttribute('aria-pressed',String(document.body.classList.contains('gravity-mode')));if(source)source.setAttribute('aria-pressed',String(document.body.classList.contains('gravity-mode')))}
@@ -1828,7 +1839,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeJodCheckout();}
   }
   const list=document.getElementById('top200List');if(!list)return;
   try{const api=window.jodNeonClient;if(!api)throw new Error('Neon database connection is not ready');
-   const [tx,profiles,wallets]=await Promise.all([api.from('wallet_transactions').select('user_id,amount,created_at,status,transaction_type').in('status',statuses).limit(10000),api.from('customer_profiles').select('user_id,display_name,support_uid').limit(10000),api.from('wallet_accounts').select('user_id,balance').limit(10000)]);
+   const [tx,profiles,wallets]=await Promise.all([api.from('wallet_transactions').select('user_id,amount,created_at,status,transaction_type').in('status',statuses).limit(1000),api.from('customer_profiles').select('user_id,display_name,support_uid').limit(1000),api.from('wallet_accounts').select('user_id,balance').limit(1000)]);
    if(tx.error)throw tx.error;if(profiles.error)throw profiles.error;if(wallets.error)throw wallets.error;
    const credits=new Map();(tx.data||[]).filter(t=>statuses.includes(String(t.status||'').toLowerCase())&&t.transaction_type!=='refund'&&Number(t.amount)>0).forEach(t=>credits.set(t.user_id,(credits.get(t.user_id)||0)+Number(t.amount||0)));
    const balances=new Map((wallets.data||[]).map(w=>[w.user_id,Number(w.balance||0)]));
@@ -2472,9 +2483,11 @@ html[data-jod-theme="goldish"] #jodNeonAdminGate:after{
    const neon=await import('https://esm.sh/@neon/neon-js');
    client=neon.createClient({auth:{url:AUTH_URL},dataApi:{url:DATA_API_PROXY,options:{db:{schema:'jod_app'}}}});
    window.jodNeonClient=client;
-   /* Load the public leaderboard independently of the customer's wallet page. */
-   setTimeout(()=>window.jodRenderLiveRanks?.(null,null),900);
-   if(!window.jodLeaderboardRefreshTimer)window.jodLeaderboardRefreshTimer=setInterval(()=>{if(document.visibilityState!=='hidden')window.jodRenderLiveRanks?.(null,null);},30000);
+   /* Load leaderboard data only while its page is open; avoid background database and DOM work on mobile. */
+   if(!window.jodLeaderboardRefreshTimer)window.jodLeaderboardRefreshTimer=setInterval(()=>{
+    if(document.visibilityState!=='hidden'&&location.hash==='#leaderboard')window.jodRenderLiveRanks?.(null,null);
+   },60000);
+   if(location.hash==='#leaderboard')setTimeout(()=>window.jodRenderLiveRanks?.(null,null),0);
    const oldPanelSave=window.savePanelAdmin;
    window.savePanelAdmin=function(){if(typeof oldPanelSave==='function')oldPanelSave();if(admin&&currentUser)saveSetting('panelStatus',panelStatus);};
    window.saveShopAdmin=function(data){try{localStorage.setItem('jodx_shop_package_admin_v1',JSON.stringify(data));}catch(e){say('Local cache save হয়নি।');}if(admin&&currentUser)saveSetting('shopPackages',data);};
