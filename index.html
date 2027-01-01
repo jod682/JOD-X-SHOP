@@ -744,8 +744,6 @@ html[data-jod-theme="goldish"] .bottom-nav .add-money{
   50%{box-shadow:0 4px 15px rgba(175,133,37,.23)}
 }
 
-#cinematicIntro{animation:jodIntroFailsafe 1ms 6.3s forwards!important}
-@keyframes jodIntroFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
 @media(prefers-reduced-motion:reduce){
  html[data-jod-theme="goldish"] .bottom-nav .nav-ico,
  html[data-jod-theme="goldish"] .bottom-nav .add-money{animation:none!important}
@@ -1179,7 +1177,34 @@ html[data-jod-theme="neon"] body.jod-neon-admin-route.jod-neon-admin .admin-shel
   :where(.card,.category-chip,.rank-card,.panel-inner,.info,.formbox,.settings-card,.btn,button,.bottom-nav a,.bottom-nav button,.nav a,input,select,textarea){transition:none!important}
 }
 </style>
-</head><body><div aria-label="JOD X SHOP cinematic introduction" class="cinematic-intro" id="cinematicIntro"><div class="intro-vignette"></div><div class="intro-light intro-light-a"></div><div class="intro-light intro-light-b"></div><div class="intro-content"><div class="intro-mark">J<span>✦</span></div><div class="intro-kicker">WELCOME TO THE ELITE ARENA</div><div class="intro-title">JOD <span>X SHOP</span></div><div class="intro-line"></div><div class="intro-sub">YOUR GAME. YOUR LEGACY.</div></div><button class="intro-skip" id="skipIntro" type="button">SKIP INTRO <span>↗</span></button><div class="intro-progress"><i></i></div></div><script src="./intro.js?v=20270101-1" defer></script>
+</head><body><div aria-label="JOD X SHOP cinematic introduction" class="cinematic-intro" id="cinematicIntro"><div class="intro-vignette"></div><div class="intro-light intro-light-a"></div><div class="intro-light intro-light-b"></div><div class="intro-content"><div class="intro-mark">J<span>✦</span></div><div class="intro-kicker">WELCOME TO THE ELITE ARENA</div><div class="intro-title">JOD <span>X SHOP</span></div><div class="intro-line"></div><div class="intro-sub">YOUR GAME. YOUR LEGACY.</div></div><button class="intro-skip" id="skipIntro" type="button">SKIP INTRO <span>↗</span></button><div class="intro-progress"><i></i></div></div><script src="./intro.js?v=20270101-2" defer></script>
+<script id="jod-intro-emergency-fallback">
+(function(){
+  var intro=document.getElementById("cinematicIntro");
+  var button=document.getElementById("skipIntro");
+  if(!intro||!button)return;
+  function emergencyClose(event){
+    if(event){event.preventDefault();event.stopPropagation();}
+    if(typeof window.jodIntroSkipNow==="function"){
+      window.jodIntroSkipNow(event);
+      return;
+    }
+    if(window.__jodIntroWasClosed)return;
+    window.__jodIntroWasClosed=true;
+    intro.classList.add("hide");
+    intro.style.setProperty("display","none","important");
+    intro.style.setProperty("pointer-events","none","important");
+    window.dispatchEvent(new Event("jod:intro-closed"));
+  }
+  button.addEventListener("click",emergencyClose,true);
+  button.addEventListener("keydown",function(event){
+    if(event.key==="Enter"||event.key===" ")emergencyClose(event);
+  },true);
+  window.setTimeout(function(){
+    if(!window.__jodIntroControllerReady)emergencyClose();
+  },8000);
+})();
+</script>
 <style id="jod-intro-skip-instant-fix-v2">
 #cinematicIntro #skipIntro{
  position:absolute!important;z-index:2147483000!important;
@@ -5703,11 +5728,6 @@ html[data-jod-theme="goldish"] #jodLivePodium .rank-card.rank-grandmaster{color:
 
 
 <style id="jod-intro-last-resort-unblock">
-/* Final override: older restore CSS disabled the previous CSS failsafe. */
-#cinematicIntro{animation:jodIntroLastResortExit 1ms 6800ms forwards!important}
-@keyframes jodIntroLastResortExit{
- to{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
-}
 </style>
 
 
