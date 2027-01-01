@@ -1179,51 +1179,7 @@ html[data-jod-theme="neon"] body.jod-neon-admin-route.jod-neon-admin .admin-shel
   :where(.card,.category-chip,.rank-card,.panel-inner,.info,.formbox,.settings-card,.btn,button,.bottom-nav a,.bottom-nav button,.nav a,input,select,textarea){transition:none!important}
 }
 </style>
-</head><body><div aria-label="JOD X SHOP cinematic introduction" class="cinematic-intro" id="cinematicIntro"><div class="intro-vignette"></div><div class="intro-light intro-light-a"></div><div class="intro-light intro-light-b"></div><div class="intro-content"><div class="intro-mark">J<span>✦</span></div><div class="intro-kicker">WELCOME TO THE ELITE ARENA</div><div class="intro-title">JOD <span>X SHOP</span></div><div class="intro-line"></div><div class="intro-sub">YOUR GAME. YOUR LEGACY.</div></div><button class="intro-skip" id="skipIntro" type="button">SKIP INTRO <span>↗</span></button><div class="intro-progress"><i></i></div></div><script id="jod-intro-single-safe-controller">
-(function(){
-  var intro=document.getElementById('cinematicIntro'),timer=null,hideTimer=null,closed=true,run=0;
-  function admin(){return (location.hash||'').toLowerCase().startsWith('#admin');}
-  function finishClose(token){
-    if(token!==run||!intro)return;
-    intro.style.setProperty('display','none','important');
-    intro.style.removeProperty('will-change');
-    if(!closed){closed=true;window.dispatchEvent(new Event('jod:intro-closed'));}
-  }
-  function close(){
-    if(!intro||closed)return;
-    if(timer){clearTimeout(timer);timer=null;}
-    if(hideTimer){clearTimeout(hideTimer);hideTimer=null;}
-    var token=++run;
-    intro.classList.add('hide');
-    intro.style.setProperty('pointer-events','none','important');
-    intro.style.setProperty('will-change','opacity,transform');
-    hideTimer=setTimeout(function(){hideTimer=null;finishClose(token);},1050);
-  }
-  function show(){
-    if(!intro)return;
-    if(admin()){closed=false;close();return;}
-    if(timer)clearTimeout(timer);
-    if(hideTimer)clearTimeout(hideTimer);
-    run++;closed=false;
-    /* Restart the independent CSS failsafe when Admin previews the intro again. */
-    intro.style.setProperty('animation','none','important');
-    void intro.offsetWidth;
-    intro.style.removeProperty('animation');
-    intro.classList.remove('hide');
-    intro.style.setProperty('display','grid','important');
-    intro.style.removeProperty('pointer-events');
-    intro.style.removeProperty('opacity');
-    intro.style.removeProperty('visibility');
-    intro.style.removeProperty('will-change');
-    timer=setTimeout(close,4600);
-  }
-  show();
-  document.getElementById('skipIntro')?.addEventListener('click',close);
-  window.addEventListener('keydown',function(e){if(e.key==='Escape'&&intro&&!intro.classList.contains('hide'))close();});
-  window.addEventListener('hashchange',function(){if(admin())close();});
-  window.jodAdminIntroPreview=show;
-})();
-</script>
+</head><body><div aria-label="JOD X SHOP cinematic introduction" class="cinematic-intro" id="cinematicIntro"><div class="intro-vignette"></div><div class="intro-light intro-light-a"></div><div class="intro-light intro-light-b"></div><div class="intro-content"><div class="intro-mark">J<span>✦</span></div><div class="intro-kicker">WELCOME TO THE ELITE ARENA</div><div class="intro-title">JOD <span>X SHOP</span></div><div class="intro-line"></div><div class="intro-sub">YOUR GAME. YOUR LEGACY.</div></div><button class="intro-skip" id="skipIntro" type="button">SKIP INTRO <span>↗</span></button><div class="intro-progress"><i></i></div></div><script src="./intro.js?v=20270101-1" defer></script>
 <style id="jod-intro-skip-instant-fix-v2">
 #cinematicIntro #skipIntro{
  position:absolute!important;z-index:2147483000!important;
@@ -1233,32 +1189,7 @@ html[data-jod-theme="neon"] body.jod-neon-admin-route.jod-neon-admin .admin-shel
 }
 #cinematicIntro #skipIntro:active{transform:none!important}
 </style>
-<script id="jod-intro-skip-instant-fix-v2">
-(function(){
- var intro=document.getElementById('cinematicIntro');
- var button=document.getElementById('skipIntro');
- if(!intro||!button)return;
- var skipped=false;
- function skip(e){
-  if(skipped)return;
-  if(e){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();}
-  skipped=true;
-  intro.classList.add('hide');
-  intro.style.setProperty('pointer-events','none','important');
-  intro.style.setProperty('opacity','0','important');
-  intro.style.setProperty('visibility','hidden','important');
-  intro.style.setProperty('display','none','important');
-  try{window.dispatchEvent(new Event('jod:intro-closed'));}catch(err){}
- }
- document.addEventListener('click',function(e){
-  var target=e.target;
-  if(target===button||(target&&button.contains(target)))skip(e);
- },true);
- button.addEventListener('keydown',function(e){
-  if(e.key==='Enter'||e.key===' '){skip(e);}
- },true);
-})();
-</script>
+
 <style id="jod-new-year-2027-popup">
 #jodNewYear2027{position:fixed;inset:0;z-index:100000;display:none;place-items:center;padding:20px;background:rgba(2,7,15,.78);backdrop-filter:blur(9px)}
 #jodNewYear2027.is-open{display:grid;animation:jodNYFade .28s ease-out}
@@ -5769,28 +5700,7 @@ html[data-jod-theme="goldish"] #jodLivePodium .rank-card.rank-grandmaster{color:
  #cinematicIntro .intro-progress i{animation:none!important;width:100%!important}
 }
 </style>
-<script id="jod-intro-safe-low-end-fallback">
-(function(){
- var intro=document.getElementById('cinematicIntro');
- if(!intro)return;
- /* Keep the page usable if a slow device delays the main intro controller. */
- var started=Date.now(),fallback=null;
- function revealSite(){
-  if(!intro||intro.dataset.jodFallbackClosed==='1')return;
-  intro.dataset.jodFallbackClosed='1';
-  intro.classList.add('hide');
-  intro.style.setProperty('pointer-events','none','important');
-  window.setTimeout(function(){
-   intro.style.setProperty('display','none','important');
-   window.dispatchEvent(new Event('jod:intro-closed'));
-  },760);
- }
- fallback=window.setTimeout(revealSite,7200);
- window.addEventListener('jod:intro-closed',function(){
-  if(fallback)clearTimeout(fallback);
- });
-})();
-</script>
+
 
 <style id="jod-intro-last-resort-unblock">
 /* Final override: older restore CSS disabled the previous CSS failsafe. */
@@ -5799,27 +5709,7 @@ html[data-jod-theme="goldish"] #jodLivePodium .rank-card.rank-grandmaster{color:
  to{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 }
 </style>
-<script id="jod-intro-last-resort-unblock">
-(function(){
- var intro=document.getElementById('cinematicIntro');
- if(!intro)return;
- var done=false;
- function unblock(){
-  if(done)return;
-  done=true;
-  intro.classList.add('hide');
-  intro.style.setProperty('pointer-events','none','important');
-  intro.style.setProperty('visibility','hidden','important');
-  intro.style.setProperty('opacity','0','important');
-  window.setTimeout(function(){
-   intro.style.setProperty('display','none','important');
-   try{window.dispatchEvent(new Event('jod:intro-closed'));}catch(e){}
-  },180);
- }
- window.setTimeout(unblock,7600);
- window.addEventListener('jod:intro-closed',function(){done=true;},{once:true});
-})();
-</script>
+
 
 <style id="jod-intro-lightweight-premium-v3">
 /* Keep the original intro layout and neon palette; remove costly moving glow layers. */
@@ -5851,28 +5741,4 @@ html[data-jod-theme="goldish"] #jodLivePodium .rank-card.rank-grandmaster{color:
  #cinematicIntro .intro-content{animation:none!important}
 }
 </style>
-<script id="jod-intro-unblock-watchdog-v3">
-(function(){
- var intro=document.getElementById('cinematicIntro');
- if(!intro)return;
- var done=false;
- function finish(){
-  if(done)return;
-  done=true;
-  intro.classList.add('hide');
-  intro.style.setProperty('pointer-events','none','important');
-  intro.style.setProperty('opacity','0','important');
-  intro.style.setProperty('visibility','hidden','important');
-  window.setTimeout(function(){
-   intro.style.setProperty('display','none','important');
-   try{window.dispatchEvent(new Event('jod:intro-closed'));}catch(e){}
-  },180);
- }
- var timer=window.setTimeout(finish,6200);
- window.addEventListener('jod:intro-closed',function(){
-  done=true;window.clearTimeout(timer);
- },{once:true});
- var skip=document.getElementById('skipIntro');
- if(skip)skip.addEventListener('click',finish,{capture:true,once:true});
-})();
-</script>
+
