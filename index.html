@@ -2941,3 +2941,95 @@ html[data-jod-theme="goldish"] #jodLeaderboardHeading{color:#91691d!important;te
 #leaderboard #jodLivePodium .rank-card.third .rank-emblem:before{border-style:dashed!important;opacity:.5!important;animation-duration:30s!important}
 #leaderboard #jodLivePodium .rank-card.third .rank-emblem:after{background:repeating-conic-gradient(from 0deg,#e6a078 0deg 1deg,transparent 1deg 40deg)!important;opacity:.32!important;animation-duration:30s!important}
 </style>
+
+<style id="jod-clean-grandmaster-and-podium-redesign-2027">
+/* Rank-system page: remove the redundant floating rank card. */
+#rankSystemMyRank{display:none!important}
+#rank-system .rank-tier.tier-grandmaster{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ background:linear-gradient(110deg,#102a3b,#31204b,#17413e,#392044,#102a3b)!important;
+ background-size:360% 100%!important;animation:jodGmColorWave 7s ease-in-out infinite!important;
+ border:1px solid #f2d477!important;box-shadow:0 0 18px #e7bd5b55,0 0 34px #8e5bff22!important;
+}
+#rank-system .rank-tier.tier-grandmaster:before{
+ content:""!important;position:absolute!important;inset:0!important;border-radius:inherit!important;z-index:0!important;pointer-events:none!important;
+ background:linear-gradient(105deg,transparent 0%,#ffcf6b88 16%,#ff69c988 33%,#65eaff99 50%,#79f4b899 68%,#a58aff88 84%,transparent 100%)!important;
+ background-size:300% 100%!important;opacity:.7!important;filter:none!important;animation:jodGmColorWave 5.5s linear infinite!important;
+}
+#rank-system .rank-tier.tier-grandmaster:after{content:none!important;display:none!important;animation:none!important}
+#rank-system .rank-tier.tier-grandmaster>*{position:relative!important;z-index:1!important}
+@keyframes jodGmColorWave{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+#rank-system .rank-tier.tier-grandmaster .jod-tap-rewards{display:block!important;margin-top:5px!important;font-size:9px!important;letter-spacing:1.1px!important;font-weight:1000!important;color:#fff0bd!important;text-shadow:0 0 8px #ffce68!important}
+#rank-system .rank-tier.tier-grandmaster em{font-size:0!important}
+#rank-system .rank-tier.tier-grandmaster em:after{content:"EXCLUSIVE";font-size:10px!important;letter-spacing:1px!important}
+/* Keep the leaderboard's own rank sheet at the bottom; never auto-open the detail modal. */
+#jodRankDetailModal.open{align-items:flex-end!important;padding:10px 10px calc(94px + env(safe-area-inset-bottom))!important}
+#jodRankDetailModal .jod-rank-detail-card{width:min(560px,calc(100vw - 20px))!important;max-height:calc(100dvh - 120px - env(safe-area-inset-bottom))!important;min-height:min(400px,calc(100dvh - 150px))!important;margin:0 auto!important;transform:none!important}
+#jodLeaderboardYourRankPanel{display:none!important}
+/* Remove all previous podium card orbit/spark layers that caused doubled circles. */
+#jodLivePodium .rank-card:before,#jodLivePodium .rank-card:after{content:none!important;display:none!important;animation:none!important;filter:none!important}
+#jodLivePodium .rank-card{opacity:0!important;transform:translateY(16px) scale(.94)!important;animation:jodPodiumHeroReveal .55s cubic-bezier(.18,.8,.25,1) forwards!important;backface-visibility:hidden!important}
+#jodLivePodium .rank-card.second{animation-delay:.18s!important}
+#jodLivePodium .rank-card.third{animation-delay:.36s!important}
+@keyframes jodPodiumHeroReveal{0%{opacity:0;transform:translateY(18px) scale(.92);filter:brightness(.35)}70%{opacity:1;filter:brightness(1.35)}100%{opacity:1;transform:translateY(0) scale(1);filter:brightness(1)}}
+#jodLivePodium .rank-card .rank-emblem{position:relative!important;isolation:isolate!important;z-index:0!important;overflow:visible!important}
+#jodLivePodium .rank-card .rank-emblem:before,#jodLivePodium .rank-card .rank-emblem:after{content:""!important;display:block!important;position:absolute!important;left:50%!important;top:50%!important;width:clamp(76px,20vw,102px)!important;height:clamp(76px,20vw,102px)!important;border-radius:50%!important;transform:translate(-50%,-50%)!important;pointer-events:none!important;z-index:-1!important}
+#jodLivePodium .rank-card.first .rank-emblem:before{
+ background:repeating-conic-gradient(from 0deg,#ffd66d 0deg 2.2deg,transparent 2.2deg 15deg)!important;
+ mask:radial-gradient(circle,#000 0 98%,transparent 100%)!important;
+ opacity:.88!important;animation:jodFirstCrownRays 18s linear infinite!important;
+ filter:drop-shadow(0 0 5px #ffd66d)!important;
+}
+#jodLivePodium .rank-card.first .rank-emblem:after{
+ background:radial-gradient(circle,#ffe9a2 0 2px,transparent 3px),radial-gradient(circle,#ff7bd7 0 2px,transparent 3px),radial-gradient(circle,#6deaff 0 2px,transparent 3px),radial-gradient(circle,#8cffbd 0 2px,transparent 3px)!important;
+ background-size:23px 23px,31px 31px,37px 37px,43px 43px!important;
+ opacity:.85!important;animation:jodFirstStarOrbit 8s linear infinite!important;
+}
+@keyframes jodFirstCrownRays{to{rotate:360deg}}
+@keyframes jodFirstStarOrbit{to{rotate:-360deg}}
+#jodLivePodium .rank-card.second .rank-emblem:before{
+ background:repeating-conic-gradient(from 0deg,#b9e8ff 0deg 1.5deg,transparent 1.5deg 30deg)!important;
+ mask:radial-gradient(circle,transparent 0 29%,#000 31% 34%,transparent 36% 100%)!important;
+ opacity:.68!important;animation:jodSecondFerris 34s linear infinite!important;
+}
+#jodLivePodium .rank-card.second .rank-emblem:after{
+ background:linear-gradient(135deg,transparent 43%,#bcecff 44% 56%,transparent 57%) 0 0/22px 22px,linear-gradient(45deg,transparent 43%,#8fcfff 44% 56%,transparent 57%) 0 0/22px 22px!important;
+ opacity:.35!important;clip-path:polygon(50% 0,62% 35%,100% 50%,62% 65%,50% 100%,38% 65%,0 50%,38% 35%)!important;
+ animation:jodSecondTriangles 6s ease-in-out infinite alternate!important;
+}
+@keyframes jodSecondFerris{to{rotate:360deg}}
+@keyframes jodSecondTriangles{0%{transform:translate(-50%,-50%) rotate(0) scale(.75);opacity:.12}100%{transform:translate(-50%,-50%) rotate(45deg) scale(1.12);opacity:.48}}
+#jodLivePodium .rank-card.third .rank-emblem:before{
+ border:2px dashed #e9a77c!important;box-shadow:0 0 9px #e9a77c66!important;
+ opacity:.48!important;animation:jodThirdWheel 42s linear infinite!important;
+}
+#jodLivePodium .rank-card.third .rank-emblem:after{
+ border:1px dotted #f0bd91!important;opacity:.22!important;animation:jodThirdWheel 42s linear infinite reverse!important;
+}
+@keyframes jodThirdWheel{0%,100%{rotate:0deg}45%{rotate:160deg}55%{rotate:160deg}90%{rotate:360deg}}
+@media(prefers-reduced-motion:reduce){
+ #rank-system .rank-tier.tier-grandmaster,#rank-system .rank-tier.tier-grandmaster:before,
+ #jodLivePodium .rank-card,#jodLivePodium .rank-card .rank-emblem:before,#jodLivePodium .rank-card .rank-emblem:after{animation:none!important}
+}
+</style>
+<script id="jod-rank-reward-tap-and-remove-duplicate-2027">
+(function(){
+ if(window.__jodRankRewardTap2027)return;window.__jodRankRewardTap2027=true;
+ function setup(){
+  const gm=document.querySelector('#rank-system .rank-tier[data-rank-detail="grandmaster"]');
+  if(gm&&!gm.querySelector('.jod-tap-rewards')){
+   const label=document.createElement('small');label.className='jod-tap-rewards';label.textContent='TAP TO SEE REWARDS';const info=gm.querySelector('div');if(info)info.appendChild(label);
+  }
+ }
+ document.addEventListener('click',function(e){
+  const tier=e.target.closest('#rank-system .rank-tier[data-rank-detail]');
+  if(!tier)return;
+  e.preventDefault();
+  const key=tier.getAttribute('data-rank-detail');
+  const lb=document.getElementById('leaderboard');if(!lb)return;
+  const proxy=document.createElement('button');proxy.type='button';proxy.hidden=true;proxy.setAttribute('data-rank-detail',key);lb.appendChild(proxy);proxy.click();proxy.remove();
+  requestAnimationFrame(()=>{const modal=document.getElementById('jodRankDetailModal');if(modal){const label=modal.querySelector('#jodRankDetailYourRank');if(label)label.hidden=true;}});
+ },true);
+ setup();new MutationObserver(setup).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
