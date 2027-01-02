@@ -3027,9 +3027,23 @@ html[data-jod-theme="goldish"] #jodLeaderboardHeading{color:#91691d!important;te
   e.preventDefault();
   const key=tier.getAttribute('data-rank-detail');
   const lb=document.getElementById('leaderboard');if(!lb)return;
-  const proxy=document.createElement('button');proxy.type='button';proxy.hidden=true;proxy.setAttribute('data-rank-detail',key);lb.appendChild(proxy);proxy.click();proxy.remove();
+  const proxy=document.createElement('button');proxy.type='button';proxy.hidden=true;proxy.setAttribute('data-rank-detail',key);proxy.dataset.jodManualRank='1';lb.appendChild(proxy);proxy.click();proxy.remove();
   requestAnimationFrame(()=>{const modal=document.getElementById('jodRankDetailModal');if(modal){const label=modal.querySelector('#jodRankDetailYourRank');if(label)label.hidden=true;}});
  },true);
  setup();new MutationObserver(setup).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+
+<style id="jod-rank-sheet-bottom-specificity-final-2027">
+#jodRankDetailModal.jod-rank-detail-backdrop.open{align-items:flex-end!important;justify-content:center!important;padding:10px 10px calc(94px + env(safe-area-inset-bottom))!important}
+#jodRankDetailModal.jod-rank-detail-backdrop.grandmaster.open{align-items:flex-end!important;justify-content:center!important;padding:10px 10px calc(94px + env(safe-area-inset-bottom))!important}
+#jodRankDetailModal.jod-rank-detail-backdrop.grandmaster.open .jod-rank-detail-card{margin:0 auto!important;transform:none!important}
+</style>
+<script id="jod-stop-auto-rank-detail-popup-2027">
+(function(){
+ document.addEventListener('click',function(e){
+  const b=e.target.closest('#leaderboard [data-rank-detail]');
+  if(b&&b.hidden&&!b.dataset.jodManualRank){e.preventDefault();e.stopImmediatePropagation();}
+ },true);
 })();
 </script>
