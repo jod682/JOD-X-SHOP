@@ -731,7 +731,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeJodCheckout();}
    const balances=new Map((wallets.data||[]).map(w=>[w.user_id,Number(w.balance||0)]));
    const users=(profiles.data||[]).map(p=>{const balance=balances.get(p.user_id)||0,credit=credits.get(p.user_id)||0;return {p,balance,credit,metric:Math.max(balance,credit)};}).sort((a,b)=>b.metric-a.metric).slice(0,50);
    if(userId&&window.jodCurrentRankSnapshot){const ownIndex=users.findIndex(x=>x.p.user_id===userId);window.jodCurrentRankSnapshot.rankPosition=ownIndex>=0?ownIndex+1:null;window.jodCurrentRankSnapshot.rankCount=users.length;}
-   list.textContent='';const listFragment=document.createDocumentFragment();const podium=document.getElementById('jodLivePodium');if(!users.length){if(podium){podium.textContent='এখনো কোনো লাইভ সদস্যের তথ্য পাওয়া যায়নি।';}list.textContent='লাইভ সদস্যের তথ্য পাওয়া গেলে এখানে র‍্যাঙ্কিং দেখা যাবে।';return;}
+   list.textContent='';const listFragment=document.createDocumentFragment();const podium=document.getElementById('jodLivePodium');if(!users.length&&podium){podium.setAttribute('aria-label','Top three waiting for live members');}
    if(podium){podium.textContent='';[{rank:2,index:1,cls:'second'},{rank:1,index:0,cls:'first'},{rank:3,index:2,cls:'third'}].forEach(slot=>{const x=users[slot.index],card=document.createElement('div');card.className='rank-card '+slot.cls;if(x){const tier=rankFor(x.metric),tierKey=keys[rankIndex(x.metric)];card.dataset.rankDetail=tierKey;card.setAttribute('role','button');card.setAttribute('tabindex','0');card.setAttribute('aria-label','View '+tier[0].split(' ').slice(1).join(' ')+' rank details for '+(x.p.display_name||'member'));}const pos=document.createElement('div');pos.className='rank-num';pos.textContent='#'+slot.rank;const crown=document.createElement('div');crown.className='rank-crown';crown.textContent=slot.rank===1?'♛':'';const emblem=document.createElement('div');emblem.className='rank-emblem';emblem.textContent=x?String(rankFor(x.metric)[0]).split(' ')[0]:'—';const name=document.createElement('strong');name.className='rank-podium-name';name.textContent=x?(x.p.display_name||('Member '+String(x.p.support_uid||'').slice(-4))):'Awaiting member';if(x){const tick=document.createElement('span');tick.className='jod-ff-verified-badge';tick.setAttribute('role','img');tick.setAttribute('aria-label','Verified top-three member');tick.innerHTML='<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 1.5 18 4l4.8.2 1.1 4.5 2.6 4-2.6 4-1.1 4.5L18 21.5 14 26l-4-4.5-4.8-.3-1.1-4.5-2.6-4 2.6-4 1.1-4.5L10 4Z" fill="currentColor"/><path d="m8.2 14.2 3.7 3.6 7.9-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';name.prepend(tick);}const small=document.createElement('small');small.textContent=x?rankFor(x.metric)[0].split(' ').slice(1).join(' ')+' • '+fmt(x.metric):'LIVE MEMBER SLOT';card.append(pos,crown,emblem,name,small);podium.append(card);});}
    const realRows=users.slice(3,50);
    function addLeaderboardRow(rankNo,member,tier){
@@ -2745,3 +2745,13 @@ html[data-jod-theme="goldish"] #jodLeaderboardYourRankPanel .jod-yr-position{col
  route();
 })();
 </script>
+
+<style id="jod-neon-podium-wheel-glitch-fix-2027">
+/* The rotating conic fire-wheel and rising spark layer caused the Neon podium star/circle glitch. Keep the Grandmaster card glow static in Neon; Goldish remains untouched. */
+html[data-jod-theme="neon"] #leaderboard .rank-card.first:before{animation:none!important;opacity:.22!important;background:radial-gradient(ellipse at 50% 45%,#45eaff22 0%,transparent 68%)!important;filter:none!important}
+html[data-jod-theme="neon"] #leaderboard .rank-card.first:after{animation:none!important;opacity:.12!important;background:radial-gradient(ellipse at 50% 100%,#45eaff44 0%,transparent 55%)!important;filter:none!important}
+html[data-jod-theme="neon"] #leaderboard .jod-lb-podium.jod-lb-stagger .rank-card{animation-name:jodPodiumReveal!important;animation-duration:.85s!important;animation-timing-function:cubic-bezier(.2,.8,.2,1)!important;animation-iteration-count:1!important}
+html[data-jod-theme="neon"] #leaderboard .jod-lb-podium.jod-lb-stagger .rank-card[data-podium-place="1"]{animation-delay:.15s!important}
+html[data-jod-theme="neon"] #leaderboard .jod-lb-podium.jod-lb-stagger .rank-card[data-podium-place="2"]{animation-delay:1.05s!important}
+html[data-jod-theme="neon"] #leaderboard .jod-lb-podium.jod-lb-stagger .rank-card[data-podium-place="3"]{animation-delay:1.95s!important}
+</style>
