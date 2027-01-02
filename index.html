@@ -2345,7 +2345,7 @@ html[data-jod-theme="goldish"] #jodRankDetailModal.grandmaster #jodRankDetailRew
 html[data-jod-theme="goldish"] #rank-system .jod-rank-system-current{background:linear-gradient(110deg,#fffdf5,#f0e0b8);border-color:#d8b75f;color:#624b1e}
 html[data-jod-theme="goldish"] #rank-system .jod-rank-system-current small{color:#9c7426}
 html[data-jod-theme="goldish"] #rank-system .rank-tier.is-current-rank{border-color:#c79e43!important;box-shadow:0 0 14px #d8b75f44!important}
-#leaderboard .jod-lb-podium.jod-lb-stagger .rank-card{opacity:0;filter:brightness(0);animation:jodPodiumReveal .8s ease-out forwards!important}
+#leaderboard .jod-lb-podium.jod-lb-stagger .rank-card{opacity:0;filter:brightness(0);animation:jodPodiumReveal .8s ease-out 1 both!important}
 #leaderboard .jod-lb-podium.jod-lb-stagger .rank-card[data-podium-place="1"]{animation-delay:.15s!important}
 #leaderboard .jod-lb-podium.jod-lb-stagger .rank-card[data-podium-place="2"]{animation-delay:1.05s!important}
 #leaderboard .jod-lb-podium.jod-lb-stagger .rank-card[data-podium-place="3"]{animation-delay:1.95s!important}
@@ -2371,13 +2371,23 @@ html[data-jod-theme="goldish"] #rank-system .rank-tier.is-current-rank{border-co
    if(!active&&label)label.remove();
   });
  }
- function startPodiumReveal(){
+ let lastPodiumSignature='',podiumRevealTimer=0;
+ function startPodiumReveal(force=false){
   if(!podium)return;
-  podium.querySelectorAll('.rank-card').forEach(card=>{
+  const cards=[...podium.querySelectorAll('.rank-card')];
+  if(!cards.length)return;
+  const signature=cards.map(card=>(card.querySelector('.rank-num')?.textContent||'')+'|'+(card.querySelector('.rank-podium-name')?.textContent||card.querySelector('strong')?.textContent||'')).join('||');
+  if(!force&&signature===lastPodiumSignature&&podium.classList.contains('jod-lb-stagger'))return;
+  lastPodiumSignature=signature;
+  cards.forEach(card=>{
    const place=(card.querySelector('.rank-num')?.textContent.match(/\d+/)||[])[0];
    if(place)card.dataset.podiumPlace=place;
   });
-  podium.classList.remove('jod-lb-stagger');void podium.offsetWidth;podium.classList.add('jod-lb-stagger');
+  podium.classList.remove('jod-lb-stagger');
+  cards.forEach(card=>{card.style.animation='none';card.style.opacity='1';card.style.filter='none';});
+  void podium.offsetWidth;
+  cards.forEach(card=>{card.style.animation='';card.style.opacity='';card.style.filter='';});
+  podium.classList.add('jod-lb-stagger');
  }
  function routeCheck(){
   if(location.hash==='#leaderboard')startPodiumReveal();
@@ -2386,7 +2396,7 @@ html[data-jod-theme="goldish"] #rank-system .rank-tier.is-current-rank{border-co
   syncRankSystem();
  }
  document.addEventListener('click',e=>{if(e.target.closest('a[href="#leaderboard"]'))setTimeout(startPodiumReveal,40);},true);
- if(podium)new MutationObserver(()=>{if(location.hash==='#leaderboard')startPodiumReveal();}).observe(podium,{childList:true});
+ if(podium)new MutationObserver(()=>{if(location.hash==='#leaderboard'){clearTimeout(podiumRevealTimer);podiumRevealTimer=setTimeout(()=>startPodiumReveal(),220);}}).observe(podium,{childList:true,subtree:true});
  window.addEventListener('hashchange',routeCheck);
  const list=document.querySelector('#rank-system .rank-system-list');if(list)new MutationObserver(syncRankSystem).observe(list,{childList:true,subtree:true});
  syncRankSystem();routeCheck();setInterval(syncRankSystem,1300);
