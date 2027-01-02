@@ -2931,3 +2931,13 @@ html[data-jod-theme="goldish"] #jodLeaderboardHeading{color:#91691d!important;te
 #leaderboard .jod-demo-account-row .jod-rank-before-name[data-tier="grandmaster"]{--demo-rank-color:#f5d76d;--demo-rank-bg:#382d16}
 @media(prefers-reduced-motion:reduce){#rank-system .rank-tier.tier-grandmaster,#rank-system .rank-tier.tier-grandmaster:before,#jodLivePodium .rank-card .rank-emblem:before,#jodLivePodium .rank-card .rank-emblem:after{animation:none!important}}
 </style>
+
+<style id="jod-podium-wheel-specificity-override-2027">
+#leaderboard #jodLivePodium .rank-card .rank-emblem{position:relative!important;isolation:isolate!important;z-index:0!important;overflow:visible!important}
+#leaderboard #jodLivePodium .rank-card .rank-emblem:before{content:""!important;position:absolute!important;left:50%!important;top:50%!important;width:clamp(70px,19vw,96px)!important;height:clamp(70px,19vw,96px)!important;border:1.5px solid var(--jod-wheel-color)!important;border-radius:50%!important;transform:translate(-50%,-50%)!important;box-shadow:0 0 10px var(--jod-wheel-color)!important;opacity:.7!important;z-index:-1!important;animation:jodWheelSlow 20s linear infinite!important}
+#leaderboard #jodLivePodium .rank-card .rank-emblem:after{content:""!important;position:absolute!important;left:50%!important;top:50%!important;width:clamp(70px,19vw,96px)!important;height:clamp(70px,19vw,96px)!important;border-radius:50%!important;transform:translate(-50%,-50%)!important;background:repeating-conic-gradient(from 0deg,var(--jod-wheel-color) 0deg 1.8deg,transparent 1.8deg 24deg)!important;mask:radial-gradient(circle,transparent 0 38%,#000 40% 45%,transparent 48%)!important;opacity:.72!important;z-index:-1!important;animation:jodWheelSlow 20s linear infinite!important}
+#leaderboard #jodLivePodium .rank-card.first .rank-emblem:after{background:repeating-conic-gradient(from 0deg,#ffd45e 0deg 2deg,transparent 2deg 18deg)!important;opacity:.92!important;animation-duration:13s!important}
+#leaderboard #jodLivePodium .rank-card.second .rank-emblem:after{background:repeating-conic-gradient(from 0deg,#bce8ff 0deg 1.5deg,transparent 1.5deg 30deg)!important;opacity:.48!important;animation-duration:24s!important}
+#leaderboard #jodLivePodium .rank-card.third .rank-emblem:before{border-style:dashed!important;opacity:.5!important;animation-duration:30s!important}
+#leaderboard #jodLivePodium .rank-card.third .rank-emblem:after{background:repeating-conic-gradient(from 0deg,#e6a078 0deg 1deg,transparent 1deg 40deg)!important;opacity:.32!important;animation-duration:30s!important}
+</style>
