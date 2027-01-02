@@ -1468,7 +1468,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (function(){
  const rankOrder=['BRONZE','SILVER','GOLD','PLATINUM','DIAMOND','HEROIC','MASTER','GRANDMASTER'];
  const medal={BRONZE:'🥉',SILVER:'🥈',GOLD:'🥇',PLATINUM:'💠',DIAMOND:'💎',HEROIC:'🔥',MASTER:'⚔️',GRANDMASTER:'👑'};
- function currentRank(){const el=document.getElementById('myRankLabel');return String(el?.textContent||'BRONZE').toUpperCase().replace(/[^A-Z]/g,'').trim()||'BRONZE';}
+ function currentRank(){const raw=window.jodCurrentRankSnapshot?.rank||document.getElementById('accountRankDisplay')?.textContent||document.getElementById('rankSystemLabel')?.textContent||document.getElementById('myRankLabel')?.textContent||'BRONZE';return String(raw).toUpperCase().replace(/[^A-Z ]/g,'').replace(/\s+/g,' ').trim()||'BRONZE';}
  function closePromotion(){const modal=document.getElementById('jodRankPromotion');if(modal){modal.classList.remove('show');modal.setAttribute('aria-hidden','true');}}
  function apply(){const rank=currentRank();const valid=rankOrder.includes(rank)?rank:'BRONZE';
   const wrap=document.querySelector('.jod-profile-avatar-wrap');if(wrap){let tag=document.getElementById('jodRankAboveHead');if(!tag){tag=document.createElement('div');tag.id='jodRankAboveHead';wrap.appendChild(tag);}tag.textContent=(medal[valid]||'🥉')+' '+valid;tag.className='rank-'+valid.toLowerCase();}
