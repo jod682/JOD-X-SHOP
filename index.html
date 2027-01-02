@@ -2802,3 +2802,76 @@ html[data-jod-theme="goldish"] #jodLeaderboardHeading{color:#91691d!important;te
 @keyframes jodPodiumFerrisWheel{to{rotate:360deg}}
 @media(prefers-reduced-motion:reduce){#leaderboard .jod-lb-podium .rank-card .rank-emblem:before,#leaderboard .jod-lb-podium .rank-card .rank-emblem:after{animation:none!important}}
 </style>
+
+<style id="jod-grandmaster-shared-rainbow-and-floating-rank-2027">
+/* Reuse the animated Grandmaster tier treatment across the account rank and detail surfaces. */
+#rank-system .rank-tier.tier-grandmaster,
+.jod-account-rank-compact.rank-grandmaster,
+.jod-account-rank-compact:has(#accountRankDisplay),
+#jodRankDetailModal.grandmaster .jod-rank-detail-card{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+}
+#rank-system .rank-tier.tier-grandmaster:before,
+.jod-account-rank-compact.rank-grandmaster:before,
+#jodRankDetailModal.grandmaster .jod-rank-detail-card:before{
+ content:""!important;position:absolute!important;inset:-2px!important;z-index:0!important;pointer-events:none!important;border-radius:inherit!important;
+ background:linear-gradient(110deg,#ffd76a,#ff7be5,#55eaff,#8d7aff,#62f4bd,#ffd76a)!important;
+ background-size:320% 100%!important;opacity:.42!important;filter:blur(7px)!important;
+ animation:grandmasterShine 4s linear infinite!important;
+}
+#rank-system .rank-tier.tier-grandmaster:after,
+.jod-account-rank-compact.rank-grandmaster:after,
+#jodRankDetailModal.grandmaster .jod-rank-detail-card:after{
+ content:""!important;position:absolute!important;inset:0!important;z-index:0!important;pointer-events:none!important;border-radius:inherit!important;
+ background:linear-gradient(110deg,transparent 8%,#fff1 35%,#fff9 50%,#fff1 65%,transparent 92%)!important;
+ background-size:230% 100%!important;animation:jodGrandmasterSweep 3.1s linear infinite!important;
+}
+#rank-system .rank-tier.tier-grandmaster>*,
+.jod-account-rank-compact.rank-grandmaster>*,
+#jodRankDetailModal.grandmaster .jod-rank-detail-card>*{position:relative!important;z-index:1!important}
+.jod-account-rank-compact.rank-grandmaster{border:1px solid #f6c95b!important;background:linear-gradient(110deg,#3b2307,#17102c 55%,#082d3d)!important;box-shadow:0 0 18px #ffd35a88,0 0 42px #a64dff55!important;animation:grandmasterAura 2.8s ease-in-out infinite!important}
+.jod-account-rank-compact.rank-grandmaster #accountRankDisplay{color:#ffe39a!important;text-shadow:0 0 10px #ffd45a,0 0 22px #ff9d35!important}
+#jodRankDetailModal.grandmaster.open{display:flex!important;position:fixed!important;inset:0!important;z-index:2147483000!important;width:100vw!important;height:100dvh!important;padding:12px 12px calc(86px + env(safe-area-inset-bottom))!important;align-items:flex-end!important;justify-content:center!important;overflow:hidden!important;background:#030711b8!important;backdrop-filter:blur(9px)!important}
+#jodRankDetailModal.grandmaster .jod-rank-detail-card{width:min(560px,calc(100vw - 24px))!important;min-height:min(520px,calc(100dvh - 125px))!important;max-height:calc(100dvh - 110px - env(safe-area-inset-bottom))!important;height:auto!important;margin:0 auto!important;border:1px solid #f6c95b!important;border-radius:24px!important;padding:34px 22px 22px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:7px!important;text-align:center!important;background:linear-gradient(110deg,#30200b,#17102c 55%,#082d3d)!important;box-shadow:0 0 24px #ffd35a66,0 0 55px #a64dff44,0 20px 65px #000b!important;animation:jodRankDetailFade .25s ease-out,grandmasterAura 2.8s ease-in-out infinite!important}
+#jodRankDetailModal.grandmaster .jod-rank-detail-card:before{opacity:.34!important;filter:none!important}
+#jodRankDetailModal.grandmaster .jod-rank-detail-your-rank{display:inline-flex!important;margin:0 auto 3px!important;order:0!important}
+#jodRankDetailModal.grandmaster .jod-rank-detail-title-row{order:1!important;width:100%!important;min-height:50px!important;padding:0 94px 0 8px!important;position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important}
+#jodRankDetailModal.grandmaster #jodRankDetailTitle{margin:0 auto!important;font-size:clamp(32px,8vw,52px)!important;letter-spacing:2px!important}
+#jodRankDetailModal.grandmaster #jodRankDetailExclusive{display:inline-flex!important;position:absolute!important;right:0!important;top:50%!important;transform:translateY(-50%)!important}
+#jodRankDetailModal.grandmaster .jod-rank-detail-medal{order:2!important;font-size:clamp(76px,19vw,118px)!important;line-height:1.12!important;margin:8px auto!important}
+#jodRankDetailModal.grandmaster .jod-rank-detail-kicker{order:3!important}
+#jodRankDetailModal.grandmaster #jodRankDetailThreshold{order:4!important;margin:2px 0 8px!important}
+#jodRankDetailModal.grandmaster #jodRankDetailReward{order:5!important;width:100%!important}
+#jodRankDetailModal.grandmaster .jod-rank-detail-close-main{order:6!important;max-width:260px!important;margin-top:12px!important}
+#jodLeaderboardYourRankPanel{display:none!important}
+@media(max-width:480px){
+ #jodRankDetailModal.grandmaster.open{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
+ #jodRankDetailModal.grandmaster .jod-rank-detail-card{min-height:min(480px,calc(100dvh - 115px))!important;padding:30px 17px 18px!important}
+ #jodRankDetailModal.grandmaster .jod-rank-detail-title-row{padding-right:82px!important}
+ #jodRankDetailModal.grandmaster #jodRankDetailTitle{font-size:clamp(27px,7vw,40px)!important}
+}
+@media(prefers-reduced-motion:reduce){#rank-system .rank-tier.tier-grandmaster:before,#rank-system .rank-tier.tier-grandmaster:after,.jod-account-rank-compact.rank-grandmaster:before,.jod-account-rank-compact.rank-grandmaster:after,#jodRankDetailModal.grandmaster .jod-rank-detail-card:before{animation:none!important}}
+</style>
+<script id="jod-leaderboard-open-current-rank-floating-modal-2027">
+(function(){
+ if(window.__jodOpenCurrentRankFloating2027)return;window.__jodOpenCurrentRankFloating2027=true;
+ let wasInside=false,opened=false;
+ function inside(){return (location.hash||'').toLowerCase().includes('leaderboard')||document.body.classList.contains('route-leaderboard');}
+ function openCurrent(){
+  const snap=window.jodCurrentRankSnapshot;
+  if(!snap||!snap.key)return false;
+  const host=document.getElementById('leaderboard');if(!host)return false;
+  const b=document.createElement('button');b.type='button';b.hidden=true;b.setAttribute('data-rank-detail',String(snap.key));host.appendChild(b);b.click();b.remove();
+  return true;
+ }
+ function tick(){
+  const now=inside();
+  if(!now){wasInside=false;opened=false;return;}
+  if(!wasInside){wasInside=true;opened=false;}
+  if(!opened&&openCurrent())opened=true;
+ }
+ window.addEventListener('hashchange',()=>setTimeout(tick,180));
+ const ob=new MutationObserver(tick);ob.observe(document.body,{attributes:true,attributeFilter:['class']});
+ setInterval(tick,400);tick();
+})();
+</script>
