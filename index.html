@@ -2087,6 +2087,73 @@ html[data-jod-theme="goldish"] #jodPersonalRankModal .jod-personal-progress{colo
  });
 })();
 </script>
+
+<style id="jod-grandmaster-smooth-multicolor-flow-2027">
+/* Grandmaster: smooth flowing multicolour frame — keep the crown itself steady. */
+.jod-rankup-backdrop.grandmaster .jod-rankup-card,
+.jod-rank-detail-backdrop.grandmaster .jod-rank-detail-card{
+ position:relative!important;
+ isolation:isolate!important;
+ overflow:hidden!important;
+}
+.jod-rankup-backdrop.grandmaster .jod-rankup-card::before,
+.jod-rank-detail-backdrop.grandmaster .jod-rank-detail-card::before{
+ content:"";
+ position:absolute;
+ inset:0;
+ z-index:0;
+ padding:3px;
+ background:conic-gradient(from 0deg,#ff4f9a,#ffcf55,#7cf7d4,#55caff,#a78bfa,#ff4f9a);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+ -webkit-mask-composite:xor;
+ mask-composite:exclude;
+ pointer-events:none;
+ animation:jodGrandmasterColourOrbit 8s linear infinite;
+}
+.jod-rankup-backdrop.grandmaster .jod-rankup-card>*,
+.jod-rank-detail-backdrop.grandmaster .jod-rank-detail-card>*{position:relative;z-index:1}
+.jod-rankup-backdrop.grandmaster .jod-rankup-medal,
+.jod-rank-detail-backdrop.grandmaster .jod-rank-detail-medal,
+.jod-rankup-backdrop.grandmaster .gm-crown-art{
+ animation:jodGrandmasterCrownFloat 3.2s ease-in-out infinite!important;
+ transform-origin:50% 55%;
+}
+.jod-rankup-backdrop.grandmaster .jod-rankup-kicker,
+.jod-rankup-backdrop.grandmaster .jod-rankup-card h2,
+.jod-rank-detail-backdrop.grandmaster .jod-rank-detail-card h2{
+ background:linear-gradient(100deg,#ff78b5 0%,#ffe27a 22%,#7af2d1 45%,#7bcaff 68%,#d4a0ff 86%,#ff78b5 100%)!important;
+ background-size:260% 100%!important;
+ -webkit-background-clip:text!important;background-clip:text!important;
+ color:transparent!important;-webkit-text-fill-color:transparent!important;
+ animation:jodGrandmasterTextFlow 6s ease-in-out infinite!important;
+}
+#account .jod-account-rank-final.rank-grandmaster{
+ border-color:transparent!important;
+ background:linear-gradient(120deg,#0b1b2d,#17152d) padding-box,
+ linear-gradient(100deg,#ff4f9a,#ffcf55,#7cf7d4,#55caff,#a78bfa,#ff4f9a) border-box!important;
+ background-size:100% 100%,260% 100%!important;
+ animation:jodGrandmasterProfileFlow 7s ease-in-out infinite!important;
+}
+#account .jod-account-rank-final.rank-grandmaster .jod-rank-mini-label b{
+ background:linear-gradient(100deg,#ff78b5,#ffe27a,#7af2d1,#7bcaff,#d4a0ff,#ff78b5);
+ background-size:260% 100%;-webkit-background-clip:text;background-clip:text;
+ color:transparent;-webkit-text-fill-color:transparent;
+ animation:jodGrandmasterTextFlow 6s ease-in-out infinite;
+}
+@keyframes jodGrandmasterColourOrbit{to{transform:rotate(360deg)}}
+@keyframes jodGrandmasterCrownFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.035)}}
+@keyframes jodGrandmasterTextFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes jodGrandmasterProfileFlow{0%,100%{background-position:0 0,0% 50%}50%{background-position:0 0,100% 50%}}
+@media(prefers-reduced-motion:reduce){
+ .jod-rankup-backdrop.grandmaster .jod-rankup-card::before,
+ .jod-rank-detail-backdrop.grandmaster .jod-rank-detail-card::before,
+ .jod-rankup-backdrop.grandmaster .jod-rankup-medal,
+ .jod-rank-detail-backdrop.grandmaster .jod-rank-detail-medal,
+ .jod-rankup-backdrop.grandmaster .gm-crown-art,
+ #account .jod-account-rank-final.rank-grandmaster,
+ #account .jod-account-rank-final.rank-grandmaster .jod-rank-mini-label b{animation:none!important}
+}
+</style>
 </body></html>
 
 <style id="jod-buy-now-checkout-theme-isolation">html[data-jod-theme="goldish"] body #checkout .jod-payment-shell{background:linear-gradient(145deg,#fffefa 0%,#f7efd9 52%,#ead8ad 100%)!important;color:#493719!important;border:1px solid #d4b66c!important;box-shadow:0 16px 42px #8c6a241c,inset 0 1px #fff!important;} html[data-jod-theme="goldish"] body #checkout .jod-payment-shell:before{display:none!important;content:none!important;box-shadow:none!important} html[data-jod-theme="goldish"] body #checkout .jod-payment-heading h2{color:#624719!important;text-shadow:none!important} html[data-jod-theme="goldish"] body #checkout .jod-payment-heading p,html[data-jod-theme="goldish"] body #checkout .jod-payment-instruction{color:#756342!important} html[data-jod-theme="goldish"] body #checkout .jod-payment-summary{background:linear-gradient(135deg,#fffdf7,#f0e2bd)!important;border:1px solid #d8bd7b!important;color:#493719!important;box-shadow:inset 0 1px #fff!important} html[data-jod-theme="goldish"] body #checkout .jod-payment-summary small,html[data-jod-theme="goldish"] body #checkout .jod-payment-label{color:#89651e!important} html[data-jod-theme="goldish"] body #checkout .jod-payment-summary strong{color:#493719!important} html[data-jod-theme="goldish"] body #checkout .jod-payment-summary b{color:#986b1d!important;text-shadow:none!important} html[data-jod-theme="goldish"] body #checkout .jod-payment-method{background:linear-gradient(145deg,#fffdf8,#efe2c3)!important;border:1px solid #d8bd7b!important;color:#5a431d!important;box-shadow:0 4px 12px #98752a12!important} html[data-jod-theme="goldish"] body #checkout .jod-payment-method small{color:#806b48!important} html[data-jod-theme="goldish"] body #checkout .jod-payment-method.active{background:linear-gradient(135deg,#e4c779,#fff2cf 55%,#d5b15d)!important;border-color:#b78d39!important;color:#49330e!important;box-shadow:0 5px 16px #b8872e25,inset 0 1px #fff8!important} html[data-jod-theme="goldish"] body #checkout .jod-manual-payment{background:linear-gradient(145deg,#fffdf7,#f2e6cb)!important;border:1px solid #d8bd7b!important;color:#493719!important} html[data-jod-theme="goldish"] body #checkout .jod-merchant-box{background:linear-gradient(135deg,#fffefa,#eee0bd)!important;border:1px solid #d5b66f!important;color:#493719!important} html[data-jod-theme="goldish"] body #checkout .jod-merchant-box small{color:#80612a!important} html[data-jod-theme="goldish"] body #checkout .jod-merchant-box strong{color:#493719!important} html[data-jod-theme="goldish"] body #checkout .jod-payment-security{background:linear-gradient(135deg,#fff8e8,#f0e1bd)!important;border:1px solid #d8bd7b!important;color:#71582b!important;box-shadow:none!important} html[data-jod-theme="goldish"] body #checkout #jodPaymentForm input,html[data-jod-theme="goldish"] body #checkout #jodPaymentForm select,html[data-jod-theme="goldish"] body #checkout #jodPaymentForm textarea{background:#fffefa!important;color:#493719!important;border:1px solid #d8bd7b!important;color-scheme:light!important} html[data-jod-theme="goldish"] body #checkout #jodPaymentForm input::placeholder,html[data-jod-theme="goldish"] body #checkout #jodPaymentForm textarea::placeholder{color:#9a8968!important} html[data-jod-theme="goldish"] body #checkout .jod-payment-submit,html[data-jod-theme="goldish"] body #checkout .jod-payment-shell .jod-checkout-back{background:linear-gradient(110deg,#d7b45f,#fff0c8 52%,#c69a3d)!important;color:#49330e!important;border:1px solid #bd9137!important;box-shadow:0 5px 15px #a77b2922!important;text-shadow:none!important} html[data-jod-theme="neon"] body #checkout .jod-payment-shell{background:linear-gradient(145deg,#0d1a2a,#0a101c 70%)!important;border-color:#28647a!important;color:#f7f9ff!important;box-shadow:0 16px 48px #0008,0 0 24px #25dfff18!important} html[data-jod-theme="neon"] body #checkout .jod-payment-shell:before{display:block!important;content:""!important}</style>
