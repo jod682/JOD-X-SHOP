@@ -3047,3 +3047,70 @@ html[data-jod-theme="goldish"] #jodLeaderboardHeading{color:#91691d!important;te
  },true);
 })();
 </script>
+
+<style id="jod-grandmaster-reward-popup-clean-elegant-2027">
+#jodRankDetailModal.grandmaster.open{align-items:center!important;justify-content:center!important;padding:18px!important;background:rgba(2,7,17,.78)!important;backdrop-filter:blur(9px)!important}
+#jodRankDetailModal.grandmaster .jod-rank-detail-card{
+ width:min(420px,calc(100vw - 36px))!important;min-height:0!important;max-height:calc(100dvh - 48px)!important;
+ height:auto!important;margin:auto!important;padding:25px 20px 21px!important;gap:12px!important;
+ border-radius:22px!important;border:1px solid #d7b85e!important;
+ background:linear-gradient(155deg,#101b2a 0%,#17152b 58%,#102b35 100%)!important;
+ box-shadow:0 18px 60px #000b,0 0 24px #e6c35a22!important;
+ animation:jodGrandRewardAppear .24s ease-out!important;overflow:hidden!important;
+}
+@keyframes jodGrandRewardAppear{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+#jodRankDetailModal.grandmaster .jod-rank-detail-close{top:10px!important;right:12px!important;font-size:24px!important;color:#dce7f4!important}
+#jodRankDetailModal.grandmaster .jod-rank-detail-your-rank,
+#jodRankDetailModal.grandmaster .jod-rank-detail-title-row,
+#jodRankDetailModal.grandmaster #jodRankDetailExclusive,
+#jodRankDetailModal.grandmaster .jod-rank-detail-kicker,
+#jodRankDetailModal.grandmaster #jodRankDetailThreshold{display:none!important}
+#jodRankDetailModal.grandmaster .jod-rank-detail-medal{
+ order:0!important;width:auto!important;height:auto!important;min-height:0!important;margin:0 auto!important;
+ padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;
+ font-size:44px!important;line-height:1.1!important;filter:drop-shadow(0 3px 8px #e6c35a44)!important;animation:none!important;
+}
+#jodRankDetailModal.grandmaster .jod-rank-detail-medal svg{width:66px!important;height:52px!important;display:block!important}
+#jodRankDetailModal.grandmaster .jod-gm-reward-heading{order:1!important;margin:0!important;text-align:center!important;font-size:clamp(23px,6vw,30px)!important;line-height:1.12!important;letter-spacing:1px!important;color:#f4d77c!important;text-shadow:0 0 12px #e8c35b33!important}
+#jodRankDetailModal.grandmaster .jod-gm-reward-subtitle{order:2!important;margin:0!important;text-align:center!important;color:#d4e4f1!important;font-size:13px!important;letter-spacing:1.1px!important;font-weight:900!important}
+#jodRankDetailModal.grandmaster #jodRankDetailReward{order:3!important;width:100%!important;margin:4px 0 0!important;animation:none!important}
+#jodRankDetailModal.grandmaster .jod-gm-reward-list{display:flex!important;flex-direction:column!important;align-items:center!important;gap:11px!important;text-align:center!important}
+#jodRankDetailModal.grandmaster .jod-gm-reward-item{width:100%!important;padding:12px 10px!important;border:1px solid #ffffff18!important;border-radius:13px!important;background:linear-gradient(110deg,#ffffff08,#ffffff03)!important;color:#f3f7ff!important;font-size:14px!important;font-weight:850!important;line-height:1.35!important}
+#jodRankDetailModal.grandmaster .jod-gm-reward-item .jod-gm-reward-separator{display:block!important;margin-top:7px!important;color:#e6c56e!important;font-size:12px!important;font-weight:1000!important;letter-spacing:1.3px!important}
+#jodRankDetailModal.grandmaster .jod-gm-reward-note{margin:9px 2px 0!important;color:#aebdce!important;font-size:10px!important;line-height:1.45!important;text-align:center!important}
+#jodRankDetailModal.grandmaster .jod-rank-detail-close-main{order:4!important;width:100%!important;max-width:220px!important;margin:5px auto 0!important}
+@media(max-width:420px){#jodRankDetailModal.grandmaster .jod-rank-detail-card{padding:23px 15px 18px!important;gap:10px!important}.jod-gm-reward-item{font-size:13px!important}}
+</style>
+<script id="jod-grandmaster-popup-rewards-redesign-2027">
+(function(){
+ if(window.__jodGrandmasterPopupRewards2027)return;window.__jodGrandmasterPopupRewards2027=true;
+ function redesign(){
+  const modal=document.getElementById('jodRankDetailModal');if(!modal)return;
+  const card=modal.querySelector('.jod-rank-detail-card');if(!card)return;
+  if(!modal.classList.contains('grandmaster'))return;
+  card.querySelector('.jod-gm-reward-heading')?.remove();
+  card.querySelector('.jod-gm-reward-subtitle')?.remove();
+  const h=document.createElement('h2');h.className='jod-gm-reward-heading';h.textContent='GRANDMASTER';
+  const sub=document.createElement('div');sub.className='jod-gm-reward-subtitle';sub.textContent='THE FINAL EXCLUSIVE RANK';
+  const reward=card.querySelector('#jodRankDetailReward');
+  if(reward){
+   reward.innerHTML='<div class="jod-gm-reward-list">'+
+    '<div class="jod-gm-reward-item">✓ Verified Grandmaster Badge<span class="jod-gm-reward-separator">/</span></div>'+
+    '<div class="jod-gm-reward-item">Lifetime Free Likes Membership<span class="jod-gm-reward-separator">/</span></div>'+
+    '<div class="jod-gm-reward-item">Exclusive opportunity to appear on the Leaderboard</div>'+
+    '</div><p class="jod-gm-reward-note">Free Likes delivery (220 per day) starts after membership activation by admin.</p>';
+  }
+  const medal=card.querySelector('#jodRankDetailMedal');
+  const close=card.querySelector('.jod-rank-detail-close-main');
+  if(medal){medal.insertAdjacentElement('afterend',h);h.insertAdjacentElement('afterend',sub);}
+  if(close)close.textContent='UNLOCK TO GET REWARDS';
+ }
+ document.addEventListener('click',function(e){
+  const tier=e.target.closest('#rank-system .rank-tier[data-rank-detail]');
+  if(!tier)return;
+  setTimeout(redesign,0);
+ },true);
+ const mo=new MutationObserver(()=>{const m=document.getElementById('jodRankDetailModal');if(m&&m.classList.contains('grandmaster')&&m.classList.contains('open'))redesign();});
+ mo.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+})();
+</script>
