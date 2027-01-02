@@ -2192,6 +2192,102 @@ html[data-jod-theme="goldish"] #jodPersonalRankModal .jod-personal-rank-card{bac
  observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
 })();
 </script>
+
+<style id="jod-live-rank-layout-and-tier-motion-2027">
+/* One persistent YOUR RANK strip: leaderboard and rank-system share the same live data. */
+#jodMyRankOpen,#rankSystemMyRank,#leaderboardMyRank,#jodPersonalRankModal{display:none!important}
+#jodInlineYourRankBar{position:fixed;z-index:2147482000;left:50%;bottom:calc(82px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,calc(100% - 24px));min-height:68px;display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid #48e6ff99;border-radius:17px;background:linear-gradient(110deg,rgba(8,28,44,.98),rgba(20,19,48,.98) 62%,rgba(36,18,47,.98));color:#f4fbff;box-shadow:0 8px 28px #0009,0 0 22px #35dfff2b;backdrop-filter:blur(14px);pointer-events:none}
+#jodInlineYourRankBar[hidden]{display:none!important}
+#jodInlineYourRankBar .jod-inline-rank-medal{width:47px;height:47px;flex:0 0 47px;display:grid;place-items:center;border-radius:14px;background:#172b42;font-size:28px}
+#jodInlineYourRankBar .jod-inline-rank-copy{display:flex;min-width:0;flex:1;flex-direction:column;gap:2px}
+#jodInlineYourRankBar small{font-size:9px;letter-spacing:1.6px;font-weight:1000;color:#77eaff}
+#jodInlineYourRankBar strong{font-size:15px;line-height:1.2}
+#jodInlineYourRankBar span{font-size:10px;color:#a9bfd2}
+#jodInlineYourRankBar .jod-inline-rank-tag{font-size:9px;font-weight:1000;letter-spacing:.8px;color:#d7eaff;text-align:right}
+body.route-leaderboard #jodInlineYourRankBar,body.route-rank-system #jodInlineYourRankBar{display:flex}
+body:not(.jod-customer-authenticated) #jodInlineYourRankBar .jod-inline-rank-medal{filter:grayscale(.65)}
+html[data-jod-theme="goldish"] #jodInlineYourRankBar{background:linear-gradient(110deg,#fffdf4,#f3e4bd 60%,#fffefa);border-color:#d7b65f;color:#60491d;box-shadow:0 8px 25px #0002,0 0 18px #d4b45a22}
+html[data-jod-theme="goldish"] #jodInlineYourRankBar small{color:#9c7426}
+html[data-jod-theme="goldish"] #jodInlineYourRankBar span{color:#806b45}
+html[data-jod-theme="goldish"] #jodInlineYourRankBar .jod-inline-rank-medal{background:#fff4d7}
+body.route-leaderboard,body.route-rank-system{padding-bottom:164px!important}
+
+/* Rank detail opens as a compact Free-Fire-style bottom sheet, never a full-screen takeover. */
+#jodRankDetailModal.jod-rank-detail-backdrop.open{position:fixed!important;inset:0!important;z-index:2147483000!important;display:flex!important;align-items:flex-end!important;justify-content:center!important;padding:12px 12px calc(92px + env(safe-area-inset-bottom))!important;overflow:hidden!important;background:rgba(2,5,15,.72)!important;backdrop-filter:blur(7px)!important}
+#jodRankDetailModal .jod-rank-detail-card{position:relative!important;width:min(560px,100%)!important;max-height:min(76dvh,690px)!important;min-height:0!important;height:auto!important;margin:0 auto!important;overflow:auto!important;border:1px solid #5be7ff88!important;border-radius:25px 25px 18px 18px!important;padding:22px 20px 20px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;background:radial-gradient(ellipse at 50% 0%,#1c3c57,#15152d 60%,#090e1a)!important;box-shadow:0 -10px 38px #0008,0 0 24px #3ce6ff24!important;animation:jodRankSheetIn .32s cubic-bezier(.2,.8,.2,1)!important}
+#jodRankDetailModal .jod-rank-detail-card:after{content:"";position:absolute;top:9px;left:50%;transform:translateX(-50%);width:42px;height:4px;border-radius:9px;background:#9fb6ca66;pointer-events:none}
+#jodRankDetailModal .jod-rank-detail-medal{font-size:clamp(64px,15vw,100px)!important;line-height:1.12!important;margin:8px 0!important}
+#jodRankDetailModal .jod-rank-detail-card h2{font-size:clamp(28px,7vw,42px)!important;margin:7px 0!important}
+#jodRankDetailModal .jod-rank-detail-card #jodRankDetailThreshold{margin:6px 0 10px!important}
+#jodRankDetailModal .jod-rank-detail-card #jodRankDetailReward{width:100%!important}
+#jodRankDetailModal .jod-rank-detail-close-main{max-width:260px!important;margin-top:15px!important}
+@keyframes jodRankSheetIn{from{opacity:0;transform:translateY(35px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+html[data-jod-theme="goldish"] #jodRankDetailModal.jod-rank-detail-backdrop.open{background:rgba(31,23,9,.52)!important}
+html[data-jod-theme="goldish"] #jodRankDetailModal .jod-rank-detail-card{background:radial-gradient(ellipse at 50% 0%,#fff8df,#f3e7c9 65%,#fffdf7)!important;border-color:#d8b75f!important;color:#5d481d!important}
+
+/* Grandmaster has the strongest, Ferris-wheel-like orbit: several illuminated seats rotate around the crown. */
+#jodRankDetailModal.grandmaster .jod-rank-detail-card{border:2px solid transparent!important;background:linear-gradient(145deg,#17162f,#0a1021) padding-box,conic-gradient(#ff5b9e,#ffd36b,#67f1d1,#5abfff,#b18aff,#ff5b9e) border-box!important;box-shadow:0 0 28px #b66cff44,0 0 54px #38dfff25,0 22px 60px #000b!important}
+#jodRankDetailModal.grandmaster .jod-rank-detail-medal{position:relative!important;isolation:isolate!important;display:grid!important;place-items:center!important;width:clamp(142px,37vw,190px)!important;height:clamp(142px,37vw,190px)!important;margin:8px auto 12px!important;font-size:clamp(75px,17vw,112px)!important}
+#jodRankDetailModal.grandmaster .jod-rank-detail-medal:before{content:"";position:absolute;inset:2px;z-index:-1;border:2px solid #ffffff33;border-radius:50%;background:radial-gradient(circle at 50% 0%,#fff 0 3px,transparent 4px),radial-gradient(circle at 85% 15%,#ffd76a 0 4px,transparent 5px),radial-gradient(circle at 100% 50%,#59eaff 0 4px,transparent 5px),radial-gradient(circle at 85% 85%,#ff65b9 0 4px,transparent 5px),radial-gradient(circle at 50% 100%,#8e83ff 0 4px,transparent 5px),radial-gradient(circle at 15% 85%,#63f0b0 0 4px,transparent 5px),radial-gradient(circle at 0 50%,#ffd76a 0 4px,transparent 5px),radial-gradient(circle at 15% 15%,#65dfff 0 4px,transparent 5px);box-shadow:0 0 14px #6beaff66,inset 0 0 16px #b16cff33;animation:jodFerrisWheelOrbit 7s linear infinite}
+#jodRankDetailModal.grandmaster .jod-rank-detail-medal:after{content:"";position:absolute;inset:13px;z-index:-1;border:1px dashed #ffd76a99;border-radius:50%;box-shadow:0 0 18px #ff71b755;animation:jodFerrisWheelOrbit 11s linear infinite reverse}
+#jodRankDetailModal.grandmaster .jod-rank-detail-medal svg{width:78%!important;height:78%!important;overflow:visible!important;filter:drop-shadow(0 0 13px #ffd45a)!important;animation:jodGrandmasterCrownFloat 3.2s ease-in-out infinite!important}
+@keyframes jodFerrisWheelOrbit{to{transform:rotate(360deg)}}
+
+/* Elite Master and Master get restrained rank-specific motion; Grandmaster remains clearly dominant. */
+#rank-system .tier-elite-master{position:relative;overflow:hidden;animation:jodEliteMasterPulse 4.8s ease-in-out infinite!important;border-color:#d2b66d!important}
+#rank-system .tier-elite-master:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 25%,#fff3 50%,transparent 75%);background-size:220% 100%;animation:jodEliteMasterSweep 5.5s ease-in-out infinite}
+#rank-system .tier-master{animation:jodMasterBreath 6s ease-in-out infinite!important}
+#jodLivePodium .rank-card[data-rank-detail="elite-master"]{border-color:#d7bd78!important;box-shadow:0 0 13px #d7bd7830!important;animation:jodEliteMasterPulse 5s ease-in-out infinite}
+#jodLivePodium .rank-card[data-rank-detail="master"]{border-color:#9b77d5!important;box-shadow:0 0 11px #9b77d522!important;animation:jodMasterBreath 6s ease-in-out infinite}
+#jodLivePodium .rank-card[data-rank-detail="grandmaster"]{border:1px solid #ffd76a!important;box-shadow:0 0 20px #ffd45a55,0 0 36px #9b72ff33!important;animation:jodGrandmasterPodiumAura 3.2s ease-in-out infinite!important}
+#jodLivePodium .rank-card[data-rank-detail="grandmaster"]:before{content:"";position:absolute;inset:4px;border:1px solid transparent;border-radius:inherit;background:conic-gradient(#ff5b9e,#ffd36b,#67f1d1,#5abfff,#b18aff,#ff5b9e) border-box;mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none;animation:jodFerrisWheelOrbit 13s linear infinite}
+@keyframes jodEliteMasterPulse{0%,100%{box-shadow:0 0 8px #d7bd7820;filter:brightness(1)}50%{box-shadow:0 0 17px #d7bd7850;filter:brightness(1.07)}}
+@keyframes jodEliteMasterSweep{0%,100%{background-position:130% 0;opacity:.25}50%{background-position:-30% 0;opacity:.65}}
+@keyframes jodMasterBreath{0%,100%{box-shadow:0 0 7px #9b77d522;filter:brightness(1)}50%{box-shadow:0 0 13px #9b77d544;filter:brightness(1.035)}}
+@keyframes jodGrandmasterPodiumAura{0%,100%{box-shadow:0 0 14px #ffd45a44,0 0 24px #9b72ff22}50%{box-shadow:0 0 25px #ffd45a99,0 0 42px #9b72ff55}}
+html[data-jod-theme="goldish"] #rank-system .tier-elite-master{background:linear-gradient(110deg,#fffdf5,#f3e5c3)!important;border-color:#d0ae5a!important}
+html[data-jod-theme="goldish"] #rank-system .tier-master{background:linear-gradient(110deg,#fffefa,#eee6f6)!important;border-color:#ad91d4!important}
+@media(max-width:520px){#jodInlineYourRankBar{min-height:62px;padding:8px 11px}#jodInlineYourRankBar .jod-inline-rank-medal{width:42px;height:42px;flex-basis:42px;font-size:25px}#jodRankDetailModal.jod-rank-detail-backdrop.open{padding:8px 8px calc(88px + env(safe-area-inset-bottom))!important}#jodRankDetailModal .jod-rank-detail-card{padding:20px 15px 16px!important}}
+@media(prefers-reduced-motion:reduce){#jodRankDetailModal .jod-rank-detail-card,#jodRankDetailModal.grandmaster .jod-rank-detail-medal:before,#jodRankDetailModal.grandmaster .jod-rank-detail-medal:after,#jodRankDetailModal.grandmaster .jod-rank-detail-medal svg,#rank-system .tier-elite-master,#rank-system .tier-elite-master:after,#rank-system .tier-master,#jodLivePodium .rank-card[data-rank-detail]{animation:none!important}}
+</style>
+<script id="jod-live-rank-layout-controller-2027">
+(function(){
+ 'use strict';
+ function getBar(){
+  let bar=document.getElementById('jodInlineYourRankBar');if(bar)return bar;
+  bar=document.createElement('aside');bar.id='jodInlineYourRankBar';bar.setAttribute('aria-label','Your live rank');
+  bar.innerHTML='<div class="jod-inline-rank-medal" id="jodInlineRankMedal">🔒</div><div class="jod-inline-rank-copy"><small>YOUR RANK</small><strong id="jodInlineRankName">LOGIN REQUIRED</strong><span id="jodInlineRankValue">লগইন করলে আপনার লাইভ র‍্যাঙ্ক এখানে দেখা যাবে।</span></div><div class="jod-inline-rank-tag" id="jodInlineRankTag">LIVE</div>';
+  document.body.append(bar);return bar;
+ }
+ function sync(){
+  const bar=getBar(),snap=window.jodCurrentRankSnapshot,auth=!!window.jodNeonUser;
+  const medal=bar.querySelector('#jodInlineRankMedal'),name=bar.querySelector('#jodInlineRankName'),value=bar.querySelector('#jodInlineRankValue'),tag=bar.querySelector('#jodInlineRankTag');
+  if(!auth){medal.textContent='🔒';name.textContent='LOGIN REQUIRED';value.textContent='নিজের লাইভ র‍্যাঙ্ক দেখতে লগইন করুন।';tag.textContent='LOCKED';return;}
+  if(!snap){medal.textContent='⏳';name.textContent='RANK LOADING';value.textContent='আপনার লাইভ র‍্যাঙ্ক লোড হচ্ছে…';tag.textContent='LIVE';return;}
+  medal.textContent=snap.medal||'🥉';name.textContent=snap.rank||'BRONZE';value.textContent='লাইভ র‍্যাঙ্ক ভ্যালু: ৳'+Number(snap.amount||0).toLocaleString('en-BD',{maximumFractionDigits:2});
+  tag.textContent=snap.key==='grandmaster'?'EXCLUSIVE':(snap.key==='elite-master'?'ELITE':'LIVE');
+  ['bronze','silver','gold','platinum','diamond','heroic','master','elite-master','grandmaster'].forEach(k=>bar.classList.remove('rank-'+k));bar.classList.add('rank-'+(snap.key||'bronze'));
+ }
+ document.addEventListener('click',function(e){
+  const tier=e.target.closest('#rank-system [data-rank-detail]');
+  if(tier){e.preventDefault();e.stopImmediatePropagation();}
+  if(e.target.closest('#jodMyRankOpen')){e.preventDefault();e.stopImmediatePropagation();}
+ },true);
+ document.addEventListener('click',function(e){
+  const trigger=e.target.closest('#jodLivePodium [data-rank-detail]');
+  if(!trigger)return;
+  setTimeout(function(){
+   const modal=document.getElementById('jodRankDetailModal');if(!modal)return;
+   const key=trigger.getAttribute('data-rank-detail')||'';
+   ['bronze','silver','gold','platinum','diamond','heroic','master','elite-master','grandmaster'].forEach(k=>modal.classList.remove('rank-'+k));
+   modal.classList.add('rank-'+key);
+  },0);
+ });
+ getBar();sync();
+ if(window.MutationObserver)new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});
+ setInterval(sync,1200);
+})();
+</script>
 </body></html>
 
 <style id="jod-buy-now-checkout-theme-isolation">html[data-jod-theme="goldish"] body #checkout .jod-payment-shell{background:linear-gradient(145deg,#fffefa 0%,#f7efd9 52%,#ead8ad 100%)!important;color:#493719!important;border:1px solid #d4b66c!important;box-shadow:0 16px 42px #8c6a241c,inset 0 1px #fff!important;} html[data-jod-theme="goldish"] body #checkout .jod-payment-shell:before{display:none!important;content:none!important;box-shadow:none!important} html[data-jod-theme="goldish"] body #checkout .jod-payment-heading h2{color:#624719!important;text-shadow:none!important} html[data-jod-theme="goldish"] body #checkout .jod-payment-heading p,html[data-jod-theme="goldish"] body #checkout .jod-payment-instruction{color:#756342!important} html[data-jod-theme="goldish"] body #checkout .jod-payment-summary{background:linear-gradient(135deg,#fffdf7,#f0e2bd)!important;border:1px solid #d8bd7b!important;color:#493719!important;box-shadow:inset 0 1px #fff!important} html[data-jod-theme="goldish"] body #checkout .jod-payment-summary small,html[data-jod-theme="goldish"] body #checkout .jod-payment-label{color:#89651e!important} html[data-jod-theme="goldish"] body #checkout .jod-payment-summary strong{color:#493719!important} html[data-jod-theme="goldish"] body #checkout .jod-payment-summary b{color:#986b1d!important;text-shadow:none!important} html[data-jod-theme="goldish"] body #checkout .jod-payment-method{background:linear-gradient(145deg,#fffdf8,#efe2c3)!important;border:1px solid #d8bd7b!important;color:#5a431d!important;box-shadow:0 4px 12px #98752a12!important} html[data-jod-theme="goldish"] body #checkout .jod-payment-method small{color:#806b48!important} html[data-jod-theme="goldish"] body #checkout .jod-payment-method.active{background:linear-gradient(135deg,#e4c779,#fff2cf 55%,#d5b15d)!important;border-color:#b78d39!important;color:#49330e!important;box-shadow:0 5px 16px #b8872e25,inset 0 1px #fff8!important} html[data-jod-theme="goldish"] body #checkout .jod-manual-payment{background:linear-gradient(145deg,#fffdf7,#f2e6cb)!important;border:1px solid #d8bd7b!important;color:#493719!important} html[data-jod-theme="goldish"] body #checkout .jod-merchant-box{background:linear-gradient(135deg,#fffefa,#eee0bd)!important;border:1px solid #d5b66f!important;color:#493719!important} html[data-jod-theme="goldish"] body #checkout .jod-merchant-box small{color:#80612a!important} html[data-jod-theme="goldish"] body #checkout .jod-merchant-box strong{color:#493719!important} html[data-jod-theme="goldish"] body #checkout .jod-payment-security{background:linear-gradient(135deg,#fff8e8,#f0e1bd)!important;border:1px solid #d8bd7b!important;color:#71582b!important;box-shadow:none!important} html[data-jod-theme="goldish"] body #checkout #jodPaymentForm input,html[data-jod-theme="goldish"] body #checkout #jodPaymentForm select,html[data-jod-theme="goldish"] body #checkout #jodPaymentForm textarea{background:#fffefa!important;color:#493719!important;border:1px solid #d8bd7b!important;color-scheme:light!important} html[data-jod-theme="goldish"] body #checkout #jodPaymentForm input::placeholder,html[data-jod-theme="goldish"] body #checkout #jodPaymentForm textarea::placeholder{color:#9a8968!important} html[data-jod-theme="goldish"] body #checkout .jod-payment-submit,html[data-jod-theme="goldish"] body #checkout .jod-payment-shell .jod-checkout-back{background:linear-gradient(110deg,#d7b45f,#fff0c8 52%,#c69a3d)!important;color:#49330e!important;border:1px solid #bd9137!important;box-shadow:0 5px 15px #a77b2922!important;text-shadow:none!important} html[data-jod-theme="neon"] body #checkout .jod-payment-shell{background:linear-gradient(145deg,#0d1a2a,#0a101c 70%)!important;border-color:#28647a!important;color:#f7f9ff!important;box-shadow:0 16px 48px #0008,0 0 24px #25dfff18!important} html[data-jod-theme="neon"] body #checkout .jod-payment-shell:before{display:block!important;content:""!important}</style>
